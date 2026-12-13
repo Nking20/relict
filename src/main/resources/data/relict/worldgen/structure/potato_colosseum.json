@@ -1,0 +1,13 @@
+{
+  "type": "relict:potato_region_site",
+  "kind": "arena",
+  "biomes": [
+    "relict:potato_fields",
+    "relict:potato_arboretum",
+    "relict:potato_corruption",
+    "relict:potato_hash"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

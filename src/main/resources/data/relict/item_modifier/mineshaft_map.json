@@ -1,0 +1,28 @@
+[
+  {
+    "function": "minecraft:exploration_map",
+    "destination": "relict:route_mineshafts",
+    "decoration": "minecraft:red_x",
+    "zoom": 2,
+    "search_radius": 16,
+    "skip_existing_chunks": false
+  },
+  {
+    "function": "minecraft:filtered",
+    "item_filter": {"items": "minecraft:filled_map"},
+    "modifier": {
+      "function": "minecraft:set_name",
+      "name": {"translate": "item.relict.mineshaft_route_map"},
+      "target": "item_name"
+    }
+  },
+  {
+    "function": "minecraft:filtered",
+    "item_filter": {"items": "minecraft:map"},
+    "modifier": {
+      "function": "minecraft:set_lore",
+      "mode": "append",
+      "lore": [{"translate": "item.relict.route_no_target"}]
+    }
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "relict:poisonous_potatoes"
+    }
+  ],
+  "result": {
+    "id": "relict:potato_eye",
+    "count": 2
+  }
+}

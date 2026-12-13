@@ -1,0 +1,18 @@
+{
+  "parent": "relict:old_world/enter",
+  "display": {
+    "icon": {"id": "relict:mob_trophy", "components": {"relict:trophy_data": {"subject": "relict:old_chicken", "grade": "grass", "shiny": false}}},
+    "title": {"translate": "advancements.relict.old_world.first_trophy.title"},
+    "description": {"translate": "advancements.relict.old_world.first_trophy.description"},
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "trophy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "relict:mob_trophy", "predicates": {"relict:trophy": "any"}}]
+      }
+    }
+  }
+}

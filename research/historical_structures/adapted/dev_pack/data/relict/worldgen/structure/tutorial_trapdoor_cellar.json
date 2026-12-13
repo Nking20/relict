@@ -1,0 +1,14 @@
+{
+  "type": "relict:tutorial_ruin",
+  "template": "relict:tutorial/tu9_trapdoor_cellar",
+  "site": "cellar",
+  "biomes": [
+    "relict:old_forest",
+    "relict:old_plains",
+    "relict:old_birch_forest",
+    "relict:leafless_birch_forest"
+  ],
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "foundation_layer": 7
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GGG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "relict:glass"
+    }
+  },
+  "result": {
+    "id": "relict:old_glass_pane",
+    "count": 16
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "parent": "relict:old_world/mega_spud",
+  "display": {
+    "icon": {
+      "id": "relict:potato_staff"
+    },
+    "title": {
+      "translate": "advancement.relict.potato.good_plant"
+    },
+    "description": {
+      "translate": "advancement.relict.potato.good_plant.desc"
+    }
+  },
+  "criteria": {
+    "compost_staff": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

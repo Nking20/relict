@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "relict:taterstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "relict:taterstone_wall"
+  }
+}

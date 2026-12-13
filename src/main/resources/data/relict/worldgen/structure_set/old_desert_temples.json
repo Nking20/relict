@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "relict:old_desert_temple",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 14357617,
+    "spacing": 23,
+    "separation": 8,
+    "frequency": 0.9435196195005946
+  }
+}

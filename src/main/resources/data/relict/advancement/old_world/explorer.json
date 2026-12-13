@@ -1,0 +1,120 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:old_photograph"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.explorer.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.explorer.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "old_village": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "relict:old_world",
+              "structures": [
+                "relict:old_village"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "old_mineshaft": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "relict:old_world",
+              "structures": [
+                "relict:old_mineshaft"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "old_desert_temple": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "relict:old_world",
+              "structures": [
+                "relict:old_desert_temple"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "classic_jungle_temple": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "relict:old_world",
+              "structures": [
+                "relict:classic_jungle_temple"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "shadow_lodge": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "relict:old_world",
+              "structures": [
+                "relict:shadow_lodge"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "old_village"
+    ],
+    [
+      "old_mineshaft"
+    ],
+    [
+      "old_desert_temple"
+    ],
+    [
+      "classic_jungle_temple"
+    ],
+    [
+      "shadow_lodge"
+    ]
+  ],
+  "parent": "relict:old_world/shadow_lodge",
+  "rewards": {
+    "experience": 30
+  }
+}

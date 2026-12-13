@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "P  ",
+    "PP ",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "relict:classic_jungle_planks"
+    }
+  },
+  "result": {
+    "id": "relict:classic_jungle_stairs",
+    "count": 4
+  }
+}

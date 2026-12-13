@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "relict:reserved6"
+    }
+  },
+  "result": {
+    "id": "relict:reserved6_slab",
+    "count": 6
+  }
+}

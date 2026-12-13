@@ -1,0 +1,13 @@
+{
+  "type": "relict:tutorial_ruin",
+  "template": "relict:exploration/bank_ruins",
+  "site": "riverbank",
+  "biomes": [
+    "relict:old_river",
+    "relict:old_forest",
+    "relict:old_plains",
+    "relict:rainforest"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

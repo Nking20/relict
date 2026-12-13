@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {"type":"minecraft:item","name":"minecraft:paper","functions":[
+          {"function":"minecraft:set_name","target":"item_name","name":{"translate":"item.relict.miner_note"}},
+          {"function":"minecraft:set_lore","mode":"append","lore":[{"translate":"item.relict.miner_note.hint"}]}
+        ]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {"type":"minecraft:item","name":"minecraft:ladder","functions":[{"function":"minecraft:set_count","count":{"type":"minecraft:uniform","min":5,"max":9}}]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {"type":"minecraft:item","name":"minecraft:torch","functions":[{"function":"minecraft:set_count","count":{"type":"minecraft:uniform","min":3,"max":5}}]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {"type":"minecraft:item","name":"relict:bread"},
+        {"type":"minecraft:item","name":"relict:apple"}
+      ]
+    }
+  ],
+  "random_sequence": "relict:chests/trail_camp"
+}

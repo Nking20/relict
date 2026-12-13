@@ -1,0 +1,19 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": "relict:iron_ingot"}]}
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "relict:bucket_from_old_iron",
+      "relict:shears_from_old_iron",
+      "relict:shield_from_old_iron",
+      "relict:anvil_from_old_iron",
+      "relict:compass_from_old_iron",
+      "relict:flint_and_steel_from_old_iron"
+    ]
+  }
+}

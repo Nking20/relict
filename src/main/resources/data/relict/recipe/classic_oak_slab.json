@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "relict:oak_planks"
+    }
+  },
+  "result": {
+    "id": "relict:classic_oak_slab",
+    "count": 6
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "type": "relict:tutorial_ruin",
+  "template": "relict:exploration/mining_shelter",
+  "site": "hillside",
+  "biomes": [
+    "relict:old_mountains",
+    "relict:old_forest",
+    "relict:old_birch_forest",
+    "relict:old_snowy_plains",
+    "relict:indev_woods"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "hillside": {
+    "entrance": [
+      0,
+      1,
+      4
+    ],
+    "opens_toward": "west",
+    "cover": [
+      [
+        6,
+        5,
+        4
+      ],
+      [
+        9,
+        5,
+        4
+      ]
+    ]
+  }
+}

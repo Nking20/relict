@@ -1,0 +1,174 @@
+{
+  "technical_pass": true,
+  "art_status": "awaiting_user_review",
+  "native_source": true,
+  "resampling": "none (previews nearest-neighbor only)",
+  "candidates": [
+    {
+      "errors": [],
+      "warnings": [
+        "Edge differences are diagnostic only; inspect the 3x3 repeat"
+      ],
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        255
+      ],
+      "color_count": 4,
+      "components": [
+        256
+      ],
+      "seam_diagnostics": {
+        "horizontal_edge_difference": 2.62,
+        "vertical_edge_difference": 9.75
+      },
+      "technical_pass": true,
+      "art_status": "awaiting_user_review",
+      "id": "candidate_1",
+      "label": "经典细粒",
+      "sha256": "f2aff7b5f7102df6082577f46d7583cef455f01b21b33e55eac3c16990e43830",
+      "engine": "blockpixel",
+      "blockpixel_exit_code": 0
+    },
+    {
+      "errors": [],
+      "warnings": [
+        "Edge differences are diagnostic only; inspect the 3x3 repeat"
+      ],
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        255
+      ],
+      "color_count": 4,
+      "components": [
+        256
+      ],
+      "seam_diagnostics": {
+        "horizontal_edge_difference": 5.79,
+        "vertical_edge_difference": 3.54
+      },
+      "technical_pass": true,
+      "art_status": "awaiting_user_review",
+      "id": "candidate_2",
+      "label": "朴素古矿",
+      "sha256": "eb3e3dfeafc131a0518c335a1cccc7fa3592f92d4d62d05343ab78a4e7baa3af",
+      "engine": "blockpixel",
+      "blockpixel_exit_code": 0
+    },
+    {
+      "errors": [],
+      "warnings": [
+        "Edge differences are diagnostic only; inspect the 3x3 repeat"
+      ],
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        255
+      ],
+      "color_count": 3,
+      "components": [
+        256
+      ],
+      "seam_diagnostics": {
+        "horizontal_edge_difference": 2.25,
+        "vertical_edge_difference": 5.79
+      },
+      "technical_pass": true,
+      "art_status": "awaiting_user_review",
+      "id": "candidate_3",
+      "label": "冷灰层理",
+      "sha256": "aa9961e96f8c379c7ee9905a1ec8cafb834458de955d07404ec02b32960a2cf4",
+      "engine": "blockpixel",
+      "blockpixel_exit_code": 0
+    },
+    {
+      "errors": [],
+      "warnings": [
+        "Edge differences are diagnostic only; inspect the 3x3 repeat"
+      ],
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        255
+      ],
+      "color_count": 3,
+      "components": [
+        256
+      ],
+      "seam_diagnostics": {
+        "horizontal_edge_difference": 3.54,
+        "vertical_edge_difference": 4.5
+      },
+      "technical_pass": true,
+      "art_status": "awaiting_user_review",
+      "id": "candidate_4",
+      "label": "荒野风化",
+      "sha256": "79213674255212eb84dda84ed2c4c6096ba89a8100cae9779d2cce465df99acb",
+      "engine": "blockpixel",
+      "blockpixel_exit_code": 0
+    }
+  ],
+  "design_difference_diagnostics": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "changed_pixels": 65,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "changed_pixels": 72,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "changed_pixels": 64,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "changed_pixels": 77,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "changed_pixels": 75,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "changed_pixels": 76,
+      "needs_visual_review": true
+    }
+  ]
+}

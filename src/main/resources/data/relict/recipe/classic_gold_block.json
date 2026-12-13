@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "relict:gold_ingot"
+    }
+  },
+  "result": {
+    "id": "relict:classic_gold_block",
+    "count": 1
+  }
+}

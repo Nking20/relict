@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": [
+      {
+        "item": "minecraft:dirt"
+      },
+      {
+        "item": "relict:dirt"
+      }
+    ]
+  },
+  "result": {
+    "id": "relict:dirt_slab",
+    "count": 6
+  }
+}

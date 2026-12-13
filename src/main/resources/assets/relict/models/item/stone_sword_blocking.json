@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "relict:item/stone_sword"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        33.8429101,
+        -14.3284259,
+        86.4603546
+      ],
+      "translation": [
+        -5.9537304,
+        2.1000661,
+        3.4994402
+      ],
+      "scale": [
+        0.9375,
+        0.9375,
+        0.9375
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        33.8429101,
+        -14.3284259,
+        86.4603546
+      ],
+      "translation": [
+        -5.9537304,
+        2.1000661,
+        3.4994402
+      ],
+      "scale": [
+        -0.9375,
+        0.9375,
+        0.9375
+      ]
+    }
+  }
+}

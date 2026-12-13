@@ -1,0 +1,38 @@
+{
+  "parent": "relict:classic_achievements/time_to_farm",
+  "display": {
+    "icon": {
+      "id": "relict:bread"
+    },
+    "title": {
+      "translate": "advancements.relict.classic_achievements.bake_bread.title"
+    },
+    "description": {
+      "translate": "advancements.relict.classic_achievements.bake_bread.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "minecraft_bread": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:bread"
+      }
+    },
+    "relict_bread": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "relict:bread"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "minecraft_bread",
+      "relict_bread"
+    ]
+  ]
+}

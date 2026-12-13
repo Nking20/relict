@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "relict:block/classic_birch_planks",
+    "side": "relict:block/classic_birch_planks",
+    "top": "relict:block/classic_birch_planks"
+  }
+}

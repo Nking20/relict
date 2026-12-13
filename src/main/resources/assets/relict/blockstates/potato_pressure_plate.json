@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "relict:block/potato_pressure_plate"
+    },
+    "powered=true": {
+      "model": "relict:block/potato_pressure_plate_down"
+    }
+  }
+}

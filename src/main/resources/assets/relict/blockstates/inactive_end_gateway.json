@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "relict:block/inactive_end_gateway"
+    }
+  }
+}

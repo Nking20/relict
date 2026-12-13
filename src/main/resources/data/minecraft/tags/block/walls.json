@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "relict:potone_wall",
+    "relict:taterstone_wall",
+    "relict:baked_potato_brick_wall",
+    "relict:charred_baked_potato_brick_wall"
+  ]
+}

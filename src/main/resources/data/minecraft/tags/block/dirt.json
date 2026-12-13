@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "relict:dirt",
+    "relict:grass_block",
+    "relict:terre_de_pomme",
+    "relict:peelgrass_block",
+    "relict:corrupted_peelgrass_block"
+  ]
+}

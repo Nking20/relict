@@ -1,0 +1,36 @@
+{
+  "parent": "relict:classic_achievements/time_to_strike",
+  "display": {
+    "icon": {
+      "id": "relict:diamond_sword"
+    },
+    "title": {
+      "translate": "advancements.relict.classic_achievements.overkill.title"
+    },
+    "description": {
+      "translate": "advancements.relict.classic_achievements.overkill.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "strike": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "damage": {
+          "dealt": {
+            "min": 18
+          },
+          "blocked": false,
+          "type": {
+            "direct_entity": {
+              "type": "minecraft:player"
+            }
+          }
+        }
+      }
+    }
+  }
+}

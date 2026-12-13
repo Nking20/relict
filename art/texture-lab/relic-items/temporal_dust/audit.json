@@ -1,0 +1,182 @@
+{
+  "technical_pass": true,
+  "art_status": "awaiting_user_review",
+  "native_source": true,
+  "resampling": "none (previews nearest-neighbor only)",
+  "candidates": [
+    {
+      "errors": [],
+      "warnings": [
+        "Detached opaque clusters: [55, 1, 1, 1]; inspect visually"
+      ],
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        0,
+        255
+      ],
+      "color_count": 5,
+      "components": [
+        55,
+        1,
+        1,
+        1
+      ],
+      "seam_diagnostics": {},
+      "technical_pass": true,
+      "art_status": "awaiting_user_review",
+      "id": "candidate_1",
+      "label": "Low loose pile with drifting grains",
+      "sha256": "7aa749c8df9b4f9e2d82c6897a29289fc678ad4b6b69814105e16ddc7d21ded1",
+      "engine": "blockpixel",
+      "blockpixel_exit_code": 0
+    },
+    {
+      "errors": [],
+      "warnings": [
+        "Detached opaque clusters: [46, 1, 1, 1]; inspect visually"
+      ],
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        0,
+        255
+      ],
+      "color_count": 5,
+      "components": [
+        46,
+        1,
+        1,
+        1
+      ],
+      "seam_diagnostics": {},
+      "technical_pass": true,
+      "art_status": "awaiting_user_review",
+      "id": "candidate_2",
+      "label": "Pair of dust piles",
+      "sha256": "5f3114e43e6c383aba469b46d9f7c322750a58e31d79cba801fd8380d9efedb6",
+      "engine": "blockpixel",
+      "blockpixel_exit_code": 0
+    },
+    {
+      "errors": [],
+      "warnings": [
+        "Detached opaque clusters: [35, 1, 1, 1, 1, 1]; inspect visually"
+      ],
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        0,
+        255
+      ],
+      "color_count": 5,
+      "components": [
+        35,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "seam_diagnostics": {},
+      "technical_pass": true,
+      "art_status": "awaiting_user_review",
+      "id": "candidate_3",
+      "label": "Rising trail",
+      "sha256": "f1d4ea93c9f09f7b2bc0e9fdb2cd84224ad8a1da34e86c0d667be3fe9f4ae0a0",
+      "engine": "blockpixel",
+      "blockpixel_exit_code": 0
+    },
+    {
+      "errors": [],
+      "warnings": [
+        "Detached opaque clusters: [23, 14, 1, 1, 1, 1]; inspect visually"
+      ],
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        0,
+        255
+      ],
+      "color_count": 5,
+      "components": [
+        23,
+        14,
+        1,
+        1,
+        1,
+        1
+      ],
+      "seam_diagnostics": {},
+      "technical_pass": true,
+      "art_status": "awaiting_user_review",
+      "id": "candidate_4",
+      "label": "Spread of coarse grains",
+      "sha256": "c69ee108e3dde05e4ab49408155e3e51aa0e7e1aa70e55494057854f44a9cb3d",
+      "engine": "blockpixel",
+      "blockpixel_exit_code": 0
+    }
+  ],
+  "design_difference_diagnostics": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "changed_pixels": 62,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "changed_pixels": 53,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "changed_pixels": 57,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "changed_pixels": 60,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "changed_pixels": 46,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "changed_pixels": 52,
+      "needs_visual_review": true
+    }
+  ]
+}

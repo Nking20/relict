@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "relict:classic_sandstone"
+  },
+  "result": {
+    "id": "relict:classic_chiseled_sandstone",
+    "count": 1
+  }
+}

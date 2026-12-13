@@ -1,0 +1,10 @@
+{
+  "description": {"translate": "enchantment.relict.nostalgia"},
+  "supported_items": "#relict:nostalgia_equipment",
+  "weight": 1,
+  "max_level": 2,
+  "min_cost": {"base": 12, "per_level_above_first": 10},
+  "max_cost": {"base": 32, "per_level_above_first": 10},
+  "anvil_cost": 4,
+  "slots": ["hand", "armor"]
+}

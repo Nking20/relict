@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "relict:item/wooden_sword"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "relict:blocking": 1
+      },
+      "model": "relict:item/wooden_sword_blocking"
+    }
+  ]
+}

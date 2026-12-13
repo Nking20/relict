@@ -1,0 +1,63 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      {
+        "item": "relict:potato_peels"
+      },
+      {
+        "item": "relict:orange_potato_peels"
+      },
+      {
+        "item": "relict:magenta_potato_peels"
+      },
+      {
+        "item": "relict:light_blue_potato_peels"
+      },
+      {
+        "item": "relict:yellow_potato_peels"
+      },
+      {
+        "item": "relict:lime_potato_peels"
+      },
+      {
+        "item": "relict:pink_potato_peels"
+      },
+      {
+        "item": "relict:gray_potato_peels"
+      },
+      {
+        "item": "relict:light_gray_potato_peels"
+      },
+      {
+        "item": "relict:cyan_potato_peels"
+      },
+      {
+        "item": "relict:purple_potato_peels"
+      },
+      {
+        "item": "relict:blue_potato_peels"
+      },
+      {
+        "item": "relict:brown_potato_peels"
+      },
+      {
+        "item": "relict:green_potato_peels"
+      },
+      {
+        "item": "relict:red_potato_peels"
+      },
+      {
+        "item": "relict:black_potato_peels"
+      }
+    ],
+    {
+      "item": "minecraft:light_gray_dye"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "relict:light_gray_potato_peels"
+  }
+}

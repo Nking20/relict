@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "top": "relict:block/classic_sandstone_top",
+    "bottom": "relict:block/classic_sandstone_bottom",
+    "side": "relict:block/classic_sandstone"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "relict:lost_traces",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

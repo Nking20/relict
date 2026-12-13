@@ -1,0 +1,102 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:fire_item"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.relic.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.relic.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "fire_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "relict:fire_item"
+            ]
+          }
+        ]
+      }
+    },
+    "soul_fire_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "relict:soul_fire_item"
+            ]
+          }
+        ]
+      }
+    },
+    "stationary_water_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "relict:stationary_water_item"
+            ]
+          }
+        ]
+      }
+    },
+    "stationary_lava_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "relict:stationary_lava_item"
+            ]
+          }
+        ]
+      }
+    },
+    "piston_head_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "relict:piston_head_item"
+            ]
+          }
+        ]
+      }
+    },
+    "moving_piston_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "relict:moving_piston_item"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fire_item",
+      "soul_fire_item",
+      "stationary_water_item",
+      "stationary_lava_item",
+      "piston_head_item",
+      "moving_piston_item"
+    ]
+  ],
+  "parent": "relict:old_world/dust"
+}

@@ -1,0 +1,174 @@
+{
+  "technical_pass": true,
+  "art_status": "awaiting_user_review",
+  "native_source": true,
+  "resampling": "none (previews nearest-neighbor only)",
+  "candidates": [
+    {
+      "errors": [],
+      "warnings": [
+        "Edge differences are diagnostic only; inspect the 3x3 repeat"
+      ],
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        255
+      ],
+      "color_count": 8,
+      "components": [
+        256
+      ],
+      "seam_diagnostics": {
+        "horizontal_edge_difference": 60.4,
+        "vertical_edge_difference": 96.56
+      },
+      "technical_pass": true,
+      "art_status": "awaiting_user_review",
+      "id": "1",
+      "label": "Broad wooden rim",
+      "sha256": "efad29c8fe64163a332401f766b8efc9d254ed7f18c7f2f9ad7531f0c222ce7b",
+      "engine": "blockpixel",
+      "blockpixel_exit_code": 0
+    },
+    {
+      "errors": [],
+      "warnings": [
+        "Edge differences are diagnostic only; inspect the 3x3 repeat"
+      ],
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        255
+      ],
+      "color_count": 9,
+      "components": [
+        256
+      ],
+      "seam_diagnostics": {
+        "horizontal_edge_difference": 60.4,
+        "vertical_edge_difference": 96.56
+      },
+      "technical_pass": true,
+      "art_status": "awaiting_user_review",
+      "id": "2",
+      "label": "Inset caption rim",
+      "sha256": "54ce5b8043f02c8efbd7ac9a9e301cd9ddbb49a854c82f460fc965db1033e8f1",
+      "engine": "blockpixel",
+      "blockpixel_exit_code": 0
+    },
+    {
+      "errors": [],
+      "warnings": [
+        "Edge differences are diagnostic only; inspect the 3x3 repeat"
+      ],
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        255
+      ],
+      "color_count": 9,
+      "components": [
+        256
+      ],
+      "seam_diagnostics": {
+        "horizontal_edge_difference": 60.4,
+        "vertical_edge_difference": 96.56
+      },
+      "technical_pass": true,
+      "art_status": "awaiting_user_review",
+      "id": "3",
+      "label": "Worn inset frame",
+      "sha256": "1487821e9c71fa5ec604e07e56f24ba7fa2fea81ef945952a68f113e943d7740",
+      "engine": "blockpixel",
+      "blockpixel_exit_code": 0
+    },
+    {
+      "errors": [],
+      "warnings": [
+        "Edge differences are diagnostic only; inspect the 3x3 repeat"
+      ],
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        255
+      ],
+      "color_count": 9,
+      "components": [
+        256
+      ],
+      "seam_diagnostics": {
+        "horizontal_edge_difference": 60.4,
+        "vertical_edge_difference": 96.56
+      },
+      "technical_pass": true,
+      "art_status": "awaiting_user_review",
+      "id": "4",
+      "label": "Thin paper surround",
+      "sha256": "d51301e218eceb4ff23c0a1338df16e54e6faedcf7a8dc79912e295bbcfa8d7a",
+      "engine": "blockpixel",
+      "blockpixel_exit_code": 0
+    }
+  ],
+  "design_difference_diagnostics": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "changed_pixels": 91,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "changed_pixels": 2,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "changed_pixels": 103,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "changed_pixels": 91,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "changed_pixels": 138,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "changed_pixels": 103,
+      "needs_visual_review": true
+    }
+  ]
+}

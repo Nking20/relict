@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:potato_staff"
+    },
+    "title": {
+      "translate": "advancement.relict.mega_spud"
+    },
+    "description": {
+      "translate": "advancement.relict.mega_spud.desc"
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "defeat": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "relict:mega_spud"
+        }
+      }
+    }
+  }
+}

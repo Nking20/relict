@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "relict:block/classic_birch_log_top",
+    "side": "relict:block/classic_birch_log"
+  }
+}

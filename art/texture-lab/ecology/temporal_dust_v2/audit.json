@@ -1,0 +1,180 @@
+{
+  "technical_pass": true,
+  "art_status": "awaiting_user_review",
+  "native_source": true,
+  "resampling": "none (previews nearest-neighbor only)",
+  "candidates": [
+    {
+      "errors": [],
+      "warnings": [
+        "Detached opaque clusters: [62, 1, 1, 1]; inspect visually"
+      ],
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        0,
+        255
+      ],
+      "color_count": 3,
+      "components": [
+        62,
+        1,
+        1,
+        1
+      ],
+      "seam_diagnostics": {},
+      "technical_pass": true,
+      "art_status": "awaiting_user_review",
+      "id": "candidate_1",
+      "label": "Loose grain mound",
+      "sha256": "56c7236ad89ec958bfb58703fb574f73cd24d5b7aa40db02f8076ba9503f8f10",
+      "engine": "blockpixel",
+      "blockpixel_exit_code": 0
+    },
+    {
+      "errors": [],
+      "warnings": [
+        "Detached opaque clusters: [41, 1, 1, 1]; inspect visually"
+      ],
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        0,
+        255
+      ],
+      "color_count": 3,
+      "components": [
+        41,
+        1,
+        1,
+        1
+      ],
+      "seam_diagnostics": {},
+      "technical_pass": true,
+      "art_status": "awaiting_user_review",
+      "id": "candidate_2",
+      "label": "Diagonal scattered trail",
+      "sha256": "560f82b75a3a4b0816cfa19dafdeda72f96f8cbab4a5721bd52f08b1b0c353c3",
+      "engine": "blockpixel",
+      "blockpixel_exit_code": 0
+    },
+    {
+      "errors": [],
+      "warnings": [
+        "Detached opaque clusters: [19, 11, 1, 1, 1]; inspect visually"
+      ],
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        0,
+        255
+      ],
+      "color_count": 3,
+      "components": [
+        19,
+        11,
+        1,
+        1,
+        1
+      ],
+      "seam_diagnostics": {},
+      "technical_pass": true,
+      "art_status": "awaiting_user_review",
+      "id": "candidate_3",
+      "label": "Two separated piles",
+      "sha256": "a79fc71cdfe1698b824ecfba69f49a998584a1ed0ef1e70c8d8e22c4a0830fc7",
+      "engine": "blockpixel",
+      "blockpixel_exit_code": 0
+    },
+    {
+      "errors": [],
+      "warnings": [
+        "Detached opaque clusters: [25, 11, 1, 1, 1]; inspect visually"
+      ],
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        0,
+        255
+      ],
+      "color_count": 3,
+      "components": [
+        25,
+        11,
+        1,
+        1,
+        1
+      ],
+      "seam_diagnostics": {},
+      "technical_pass": true,
+      "art_status": "awaiting_user_review",
+      "id": "candidate_4",
+      "label": "Falling grain plume",
+      "sha256": "c848540962e2be6d887ae5c282992b7dbae7d9334c4a1915ad301597d3437cf9",
+      "engine": "blockpixel",
+      "blockpixel_exit_code": 0
+    }
+  ],
+  "design_difference_diagnostics": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "changed_pixels": 57,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "changed_pixels": 56,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "changed_pixels": 68,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "changed_pixels": 60,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "changed_pixels": 71,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "changed_pixels": 51,
+      "needs_visual_review": true
+    }
+  ]
+}

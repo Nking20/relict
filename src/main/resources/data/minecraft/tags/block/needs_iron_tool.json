@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "relict:gold_ore",
+    "relict:redstone_ore",
+    "relict:diamond_ore",
+    "relict:ruby_ore",
+    "relict:classic_gold_block",
+    "relict:classic_diamond_block",
+    "relict:ruby_block",
+    "relict:amber_block",
+    "relict:potone_diamond_ore",
+    "relict:potone_gold_ore",
+    "relict:potone_redstone_ore"
+  ]
+}

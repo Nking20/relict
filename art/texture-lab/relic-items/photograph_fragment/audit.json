@@ -1,0 +1,161 @@
+{
+  "technical_pass": true,
+  "art_status": "awaiting_user_review",
+  "native_source": true,
+  "resampling": "none (previews nearest-neighbor only)",
+  "candidates": [
+    {
+      "errors": [],
+      "warnings": [],
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        0,
+        255
+      ],
+      "color_count": 8,
+      "components": [
+        77
+      ],
+      "seam_diagnostics": {},
+      "technical_pass": true,
+      "art_status": "awaiting_user_review",
+      "id": "candidate_1",
+      "label": "Corner with a split tear",
+      "sha256": "7a8f7f6302738f0849806fe46b4e13a222598e2bced0e3d0730b63f612ed68b0",
+      "engine": "blockpixel",
+      "blockpixel_exit_code": 0
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        0,
+        255
+      ],
+      "color_count": 8,
+      "components": [
+        77
+      ],
+      "seam_diagnostics": {},
+      "technical_pass": true,
+      "art_status": "awaiting_user_review",
+      "id": "candidate_2",
+      "label": "Long lower edge",
+      "sha256": "8fc7bda06f4be97802ebe201f7d3b30f541ab5b57e1d857fe62e0d6cd962244c",
+      "engine": "blockpixel",
+      "blockpixel_exit_code": 0
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        0,
+        255
+      ],
+      "color_count": 8,
+      "components": [
+        61
+      ],
+      "seam_diagnostics": {},
+      "technical_pass": true,
+      "art_status": "awaiting_user_review",
+      "id": "candidate_3",
+      "label": "Folded upright scrap",
+      "sha256": "dc98de22c02f7085cfe73a886b91a202d693d117215f36b1d9ee9bc1e7523b60",
+      "engine": "blockpixel",
+      "blockpixel_exit_code": 0
+    },
+    {
+      "errors": [],
+      "warnings": [
+        "Detached opaque clusters: [44, 19]; inspect visually"
+      ],
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        0,
+        255
+      ],
+      "color_count": 7,
+      "components": [
+        44,
+        19
+      ],
+      "seam_diagnostics": {},
+      "technical_pass": true,
+      "art_status": "awaiting_user_review",
+      "id": "candidate_4",
+      "label": "Two separated scraps",
+      "sha256": "02efc5bcd94226c9132e18e6d4a8f430dd475ed9ca77712bffd56e4f0021e04a",
+      "engine": "blockpixel",
+      "blockpixel_exit_code": 0
+    }
+  ],
+  "design_difference_diagnostics": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "changed_pixels": 69,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "changed_pixels": 67,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "changed_pixels": 79,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "changed_pixels": 80,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "changed_pixels": 87,
+      "needs_visual_review": true
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "changed_pixels": 70,
+      "needs_visual_review": true
+    }
+  ]
+}

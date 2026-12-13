@@ -1,0 +1,78 @@
+{
+  "has_precipitation": true,
+  "temperature": 2.0,
+  "downfall": 0.5,
+  "effects": {
+    "fog_color": 8157780,
+    "foliage_color": 4056583,
+    "grass_color": 5105159,
+    "particle": {
+      "options": {
+        "type": "minecraft:dripping_honey"
+      },
+      "probability": 0.001
+    },
+    "sky_color": 4456378,
+    "water_color": 5105159,
+    "water_fog_color": 4056583
+  },
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [
+      {
+        "type": "relict:old_skeleton",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 5
+      },
+      {
+        "type": "relict:toxifin",
+        "maxCount": 4,
+        "minCount": 1,
+        "weight": 25
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [
+      "relict:potato_geode"
+    ],
+    [],
+    [],
+    [],
+    [
+      "relict:potato_ore_amber",
+      "relict:potato_ore_copper_small",
+      "relict:potato_ore_diamond",
+      "relict:potato_ore_diamond_buried",
+      "relict:potato_ore_diamond_large",
+      "relict:potato_ore_gold_above_zero",
+      "relict:potato_ore_gravtater",
+      "relict:potato_ore_iron_middle",
+      "relict:potato_ore_iron_small",
+      "relict:potato_ore_iron_upper",
+      "relict:potato_ore_lapis",
+      "relict:potato_ore_lapis_buried",
+      "relict:potato_ore_poisonous_potato",
+      "relict:potato_ore_redstone",
+      "relict:potato_ore_redstone_lower",
+      "relict:potato_ore_tatterstone"
+    ],
+    [],
+    [],
+    [
+      "relict:potato_region_vegetation"
+    ],
+    []
+  ]
+}

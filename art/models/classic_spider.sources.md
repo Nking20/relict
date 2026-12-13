@@ -1,0 +1,8 @@
+# Classic Spider sources and limits
+
+- Appearance target: brown, striped-leg spider shown during 0.26 SURVIVAL TEST development, before the publicly released black texture. The brown PNG here is a **reconstruction**, not a recovered development-client asset. It uses the local official release-1.0 `mob/spider.png` UV template, a brown palette, striped legs and dark non-emissive eyes. No community recreation PNG is copied.
+- Model: original three-body/eight-leg box layout, reproduced by Minecraft's native SpiderModel layer. Editable pose and UVs are in `classic_spider.bbmodel`.
+- Historical primary references: [2009-10-24 release announcement](https://blog.omniarchive.net/post/221349730/survival-mode-updated-free-testing-for-everyone/) records jumping; [2010-02-14 update](https://blog.omniarchive.net/post/387901149/that-was-a-lot-of-work-but-it-should-behave/) records adding glowing eyes and daytime calmness, which are deliberately absent here.
+- Audio: local PCL `assets/indexes/pre-1.6.json`, `newsound/mob/spider1–4.ogg` and `spiderdeath.ogg`. Files are copied verbatim and SHA-1 checked. These are available historical sounds, **not claimed to be authenticated 2009 development recordings**. No modern spider step event is used.
+- Requested mechanics: 20 HP; ordinary ground movement; direct simple pursuit and grounded forward leaps; no wall climbing, spider jockey, potion bonus, venom or spider-eye loot. Earliest-style loot is 0–2 brown mushrooms, with no XP reward.
+- Natural spawning: only `relict:old_world`; existing spider weights/group sizes and spawn costs retained in all seven own biomes. Vanilla registrations and overworld spawn tables are unchanged.

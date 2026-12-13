@@ -1,0 +1,6 @@
+{
+  "parent": "relict:block/mob_trophy_base",
+  "textures": {
+    "material": "minecraft:block/stone"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "temperature": 0.6,
+  "downfall": 0.6,
+  "has_precipitation": true,
+  "effects": {
+    "sky_color": 8624863,
+    "fog_color": 11911129,
+    "water_color": 3492073,
+    "water_fog_color": 856114,
+    "grass_color": 10199403,
+    "foliage_color": 8491088,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "creature_spawn_probability": 0.175,
+  "spawners": {
+    "creature": [
+      {
+        "type": "relict:old_sheep",
+        "weight": 12,
+        "minCount": 2,
+        "maxCount": 3
+      },
+      {
+        "type": "relict:old_pig",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 3
+      },
+      {
+        "type": "relict:old_chicken",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 3
+      },
+      {
+        "type": "relict:old_cow",
+        "weight": 8,
+        "minCount": 2,
+        "maxCount": 3
+      },
+      {
+        "type": "relict:moobloom",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "monster": [
+      {
+        "type": "relict:old_zombie",
+        "weight": 95,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "relict:old_skeleton",
+        "weight": 100,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "minecraft:creeper",
+        "weight": 100,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "relict:classic_spider",
+        "weight": 100,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "minecraft:enderman",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ]
+  },
+  "spawn_costs": {
+    "relict:old_sheep": {
+      "energy_budget": 0.75,
+      "charge": 1.0
+    },
+    "relict:old_pig": {
+      "energy_budget": 0.75,
+      "charge": 1.0
+    },
+    "relict:old_chicken": {
+      "energy_budget": 0.75,
+      "charge": 1.0
+    },
+    "relict:old_cow": {
+      "energy_budget": 0.75,
+      "charge": 1.0
+    },
+    "relict:moobloom": {
+      "energy_budget": 0.546,
+      "charge": 1.0
+    }
+  },
+  "carvers": {
+    "air": [
+      "relict:old_cave",
+      "relict:old_canyon"
+    ]
+  },
+  "features": [
+    [],
+    [
+      "relict:lake_lava_sparse"
+    ],
+    [],
+    [
+      "relict:old_dungeon"
+    ],
+    [],
+    [],
+    [
+      "relict:ore_coal",
+      "relict:ore_iron",
+      "relict:ore_gold",
+      "relict:ore_redstone",
+      "relict:ore_lapis",
+      "relict:ore_diamond",
+      "relict:ore_ruby",
+      "relict:ore_cobblestone",
+      "relict:ore_mossy_cobblestone",
+      "relict:ore_gravel"
+    ],
+    [
+      "relict:old_update_ore"
+    ],
+    [
+      "relict:spring_lava_sparse"
+    ],
+    [
+      "relict:leafless_birch_grove",
+      "relict:patch_short_grass",
+      "relict:patch_dandelion",
+      "relict:patch_poppy",
+      "relict:old_reeds",
+      "relict:old_pumpkin_patch",
+      "relict:old_melon_patch",
+      "relict:patch_paeonia",
+      "relict:patch_buttercup"
+    ],
+    []
+  ]
+}

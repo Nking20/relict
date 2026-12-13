@@ -1,0 +1,109 @@
+{
+  "name": "temporal_dust",
+  "kind": "item",
+  "size": 16,
+  "brief": "Muted bronze dust, brighter grains toward the upper left with a broken, speckled outline.",
+  "palette": {
+    "o": "#534038",
+    "d": "#795A49",
+    "m": "#A17859",
+    "l": "#C89E71",
+    "h": "#F0C697",
+    "r": "#A98873"
+  },
+  "candidates": [
+    {
+      "id": "candidate_1",
+      "label": "Low loose pile with drifting grains",
+      "design": "Low loose pile with drifting grains",
+      "pixels": [
+        "................",
+        "................",
+        "................",
+        ".........m......",
+        ".....h..........",
+        "...........l....",
+        "........hm......",
+        ".....hlmm.l.....",
+        "....mlhlmlm.....",
+        ".....lhmlmmdo...",
+        "...dlmldmldmdo..",
+        "..omdldmddod.m..",
+        "...oddomodoo....",
+        ".....o..d.......",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "id": "candidate_2",
+      "label": "Pair of dust piles",
+      "design": "Pair of dust piles",
+      "pixels": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "....l...........",
+        "..........l.....",
+        ".....hm.h.......",
+        "...l.mld.lhd....",
+        "...lhmmdmlmdo...",
+        "..mlmldo.mldo...",
+        "..odddo.odmdo...",
+        "...oo..ooo.o....",
+        "...........d....",
+        "................",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "id": "candidate_3",
+      "label": "Rising trail",
+      "design": "Rising trail",
+      "pixels": [
+        "................",
+        "................",
+        "...........h....",
+        "........l.......",
+        "..........m.....",
+        ".......hl.......",
+        "......hlm.l.....",
+        ".....hlmm.......",
+        "....mlmld.......",
+        "....lmldm.......",
+        "...mldldo.......",
+        "...omdodo.m.....",
+        "....ddo.........",
+        ".....o..........",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "id": "candidate_4",
+      "label": "Spread of coarse grains",
+      "design": "Spread of coarse grains",
+      "pixels": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "...l.....m......",
+        "........h.......",
+        ".....md...l.....",
+        ".....hlm..md....",
+        "..m.hmld.hlm....",
+        "..dlmd.o.lmdo...",
+        "...omd.d.odm....",
+        "....o.dm..o.....",
+        "......o....m....",
+        "................",
+        "................",
+        "................"
+      ]
+    }
+  ]
+}
+

@@ -1,0 +1,38 @@
+{
+  "type": "relict:tutorial_ruin",
+  "template": "relict:exploration/hill_shrine",
+  "site": "hillside",
+  "biomes": [
+    "relict:old_mountains",
+    "relict:old_forest",
+    "relict:old_birch_forest",
+    "relict:rainforest"
+  ],
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "hillside": {
+    "entrance": [
+      5,
+      7,
+      0
+    ],
+    "opens_toward": "north",
+    "cover": [
+      [
+        5,
+        9,
+        5
+      ],
+      [
+        6,
+        6,
+        10
+      ],
+      [
+        7,
+        6,
+        12
+      ]
+    ]
+  }
+}

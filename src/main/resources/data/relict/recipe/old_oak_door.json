@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["PP", "PP", "PP"],
+  "key": {
+    "P": {"tag": "relict:wood_planks"}
+  },
+  "result": {"id": "relict:old_oak_door", "count": 1}
+}

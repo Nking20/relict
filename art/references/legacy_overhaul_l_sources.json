@@ -1,0 +1,15 @@
+{
+  "terrain": "Beta 1.8.1 rj/adp/lh/ag from user PCL client",
+  "terrain_sha1": "6b562463ccc2c7ff12ff350a2b04a67b3adcd37b",
+  "metal_version": "1.0",
+  "metal_jar_sha1": "b679fea27f2284836202e9365e13a82552092e5d",
+  "temple_palette": "1.0 TNT, 1.5.2 cut/chiseled sandstone and orange/blue wool",
+  "adaptations": [
+    "historical sea level63 restored in N",
+    "island land chance1/3 instead1/10",
+    "taiga ID5 mapped to PRIM birch; swamp ID6 to forest",
+    "patchy submerged sand/gravel rather than material height bands",
+    "existing dry carvers and independent vegetation",
+    "classic pyramid body without archaeology"
+  ]
+}

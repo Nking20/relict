@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 5,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "relict:poisonous_potato"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:rail"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "relict:iron_ingot"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "relict:potato_planks"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "relict:temporal_dust"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "size": [
+    16,
+    16
+  ],
+  "asset_class": "item",
+  "prior": null,
+  "nontransparent_pixels": 195,
+  "occupancy": 0.76171875,
+  "unique_nontransparent_rgb": 7,
+  "partial_alpha_pixels": 0,
+  "alpha_components": 1,
+  "largest_component_ratio": 1.0,
+  "border_visible_ratio": 0.0,
+  "edge_pixel_ratio": 0.26153846153846155,
+  "edge_luminance": 0.7276629757785467,
+  "interior_luminance": 0.6810594008714597,
+  "edge_minus_interior_luminance": 0.046603574907087,
+  "exact_nearest_upscale_factor": 1,
+  "macro_uniformity_2x": 0.109375,
+  "macro_uniformity_4x": 0.0,
+  "macro_uniformity_8x": 0.0,
+  "rare_color_pixel_ratio": 0.0,
+  "soft_palette_warning_limit": 40,
+  "failures": [],
+  "warnings": [
+    "isolated object occupies unusually much of the canvas; inspect negative space"
+  ]
+}

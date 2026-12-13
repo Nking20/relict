@@ -1,0 +1,121 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.9,
+  "downfall": 0.5,
+  "effects": {
+    "fog_color": 9821879,
+    "grass_color": 6017107,
+    "sky_color": 4652998,
+    "water_color": 4187298,
+    "water_fog_color": 740644
+  },
+  "spawners": {
+    "ambient": [
+      {
+        "type": "relict:batato",
+        "maxCount": 16,
+        "minCount": 8,
+        "weight": 13
+      }
+    ],
+    "axolotls": [],
+    "creature": [
+      {
+        "type": "relict:old_sheep",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 12
+      },
+      {
+        "type": "relict:old_pig",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 10
+      },
+      {
+        "type": "relict:old_chicken",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 10
+      },
+      {
+        "type": "relict:old_cow",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 8
+      },
+      {
+        "type": "relict:classic_wolf",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 2
+      }
+    ],
+    "misc": [],
+    "monster": [
+      {
+        "type": "relict:classic_spider",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 100
+      },
+      {
+        "type": "relict:old_zombie",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 95
+      },
+      {
+        "type": "relict:poisonous_potato_zombie",
+        "maxCount": 4,
+        "minCount": 1,
+        "weight": 50
+      },
+      {
+        "type": "relict:old_skeleton",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 100
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [
+      "relict:potato_geode"
+    ],
+    [],
+    [],
+    [],
+    [
+      "relict:potato_ore_amber",
+      "relict:potato_ore_copper_small",
+      "relict:potato_ore_diamond",
+      "relict:potato_ore_diamond_buried",
+      "relict:potato_ore_diamond_large",
+      "relict:potato_ore_gold_above_zero",
+      "relict:potato_ore_gravtater",
+      "relict:potato_ore_iron_middle",
+      "relict:potato_ore_iron_small",
+      "relict:potato_ore_iron_upper",
+      "relict:potato_ore_lapis",
+      "relict:potato_ore_lapis_buried",
+      "relict:potato_ore_poisonous_potato",
+      "relict:potato_ore_redstone",
+      "relict:potato_ore_redstone_lower",
+      "relict:potato_ore_tatterstone"
+    ],
+    [],
+    [],
+    [
+      "relict:potato_region_vegetation"
+    ],
+    []
+  ]
+}

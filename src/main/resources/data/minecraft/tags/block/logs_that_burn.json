@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "relict:classic_spruce_log",
+    "relict:classic_birch_log",
+    "relict:oak_log",
+    "relict:classic_jungle_log",
+    "relict:potato_stem"
+  ]
+}

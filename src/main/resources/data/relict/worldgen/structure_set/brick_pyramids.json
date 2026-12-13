@@ -1,0 +1,11 @@
+{
+  "structures": [
+    {
+      "structure": "relict:brick_pyramid",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "relict:infdev_grid"
+  }
+}

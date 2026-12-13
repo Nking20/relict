@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": { "item": "relict:classic_mutton" },
+  "result": { "id": "relict:classic_cooked_mutton", "count": 1 },
+  "experience": 0.35,
+  "cookingtime": 100
+}

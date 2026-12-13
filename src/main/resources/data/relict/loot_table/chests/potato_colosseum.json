@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 4,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "relict:potato_eye"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "relict:poisonous_potato"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "relict:iron_ingot"
+        }
+      ]
+    }
+  ]
+}

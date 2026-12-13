@@ -1,0 +1,112 @@
+{
+  "name": "old_photograph",
+  "kind": "item",
+  "size": 16,
+  "brief": "Native 16px faded old-world landscape, warm paper, simple old wood; no text or modern UI",
+  "palette": {
+    "w": "#e5d7ae",
+    "p": "#cfc09a",
+    "e": "#a89a79",
+    "s": "#bcb594",
+    "m": "#8e927b",
+    "t": "#686e5b",
+    "b": "#6b5036",
+    "d": "#403729",
+    "h": "#98754c",
+    "l": "#c1a074"
+  },
+  "candidates": [
+    {
+      "id": "1",
+      "label": "Landscape print",
+      "design": "Landscape print",
+      "pixels": [
+        "................",
+        "................",
+        ".wwwwwwwwwwwww..",
+        ".wwwwwwwwwwwwwe.",
+        ".wwsssssssssswe.",
+        ".wwstttsssssmwe.",
+        ".wwstttssssmmwe.",
+        ".wwstttmsmmmmwe.",
+        ".wwsmbmmmmmmmwe.",
+        ".wwmmbmmmmmmmwe.",
+        ".wwsssssssssmwe.",
+        ".wwwwwwwwwwwwwe.",
+        ".wpppppppppppwe.",
+        "..eeeeeeeeeeeee.",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "id": "2",
+      "label": "Portrait print",
+      "design": "Portrait print",
+      "pixels": [
+        "................",
+        "...wwwwwwwww....",
+        "...wwwwwwwwwe...",
+        "...wwsssssswe...",
+        "...wwsssssmwe...",
+        "...wwsssmsmwe...",
+        "...wwsttmmmwe...",
+        "...wwsttmmmwe...",
+        "...wwsttmmmwe...",
+        "...wwsttmmmwe...",
+        "...wwmttmmmwe...",
+        "...wwsssssmwe...",
+        "...wwwwwwwwwe...",
+        "...wpppppppwe...",
+        "....eeeeeeeee...",
+        "................"
+      ]
+    },
+    {
+      "id": "3",
+      "label": "Torn corner print",
+      "design": "Torn corner print",
+      "pixels": [
+        "................",
+        "................",
+        ".....wwwwwwwww..",
+        "....wwwwwwwwwwe.",
+        "...wssssssssswe.",
+        "..wwssssssssmwe.",
+        "..wwsssmssttmwe.",
+        "..wwssmtttmmmwe.",
+        "..wwsttmmmmmmwe.",
+        "..wwsmmmmmmmmwe.",
+        "..wwmmmmmmmmmwe.",
+        "..wwssssssssmwe.",
+        "..wwwwwwwwwwwwe.",
+        "..wppppppppppwe.",
+        "...eeeeeeeeeeee.",
+        "................"
+      ]
+    },
+    {
+      "id": "4",
+      "label": "Folded corner print",
+      "design": "Folded corner print",
+      "pixels": [
+        "................",
+        ".wwwwwwwwwwwppp.",
+        ".wwwwwwwwwwwwpp.",
+        ".wwsssssssssswp.",
+        ".wwstttsssssmwe.",
+        ".wwstttssssmmwe.",
+        ".wwstttmsmmmmwe.",
+        ".wwssbmmmmmmmwe.",
+        ".wwsmbmmmmmmmwe.",
+        ".wwsmbmmmmmmmwe.",
+        ".wwmmbmmmmmmmwe.",
+        ".wwsssssssssmwe.",
+        ".wwwwwwwwwwwwwe.",
+        ".wpppppppppppwe.",
+        "..eeeeeeeeeeeee.",
+        "................"
+      ]
+    }
+  ]
+}

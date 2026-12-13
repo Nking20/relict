@@ -1,0 +1,39 @@
+{
+  "structures": [
+    {
+      "structure": "relict:tutorial_tree_stash",
+      "weight": 35
+    },
+    {
+      "structure": "relict:tutorial_swamp_ruins",
+      "weight": 40
+    },
+    {
+      "structure": "relict:tutorial_mining_shelter",
+      "weight": 25
+    },
+    {
+      "structure": "relict:tutorial_roadside_cache",
+      "weight": 25
+    },
+    {
+      "structure": "relict:tutorial_ruined_reactor",
+      "weight": 16
+    },
+    {
+      "structure": "relict:tutorial_desert_altar",
+      "weight": 12
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 8,
+    "separation": 4,
+    "frequency": 0.84,
+    "salt": 15602471,
+    "exclusion_zone": {
+      "other_set": "relict:old_villages",
+      "chunk_count": 3
+    }
+  }
+}

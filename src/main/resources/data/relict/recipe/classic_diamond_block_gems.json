@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "relict:classic_diamond_block"
+    }
+  ],
+  "result": {
+    "id": "relict:diamond",
+    "count": 9
+  }
+}

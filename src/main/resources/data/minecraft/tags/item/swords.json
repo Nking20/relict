@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "relict:wooden_sword",
+    "relict:stone_sword",
+    "relict:iron_sword",
+    "relict:diamond_sword"
+  ]
+}

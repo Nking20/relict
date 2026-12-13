@@ -1,0 +1,10 @@
+{
+  "type": "relict:heritage_site",
+  "kind": 4,
+  "biomes": [
+    "relict:old_ocean"
+  ],
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

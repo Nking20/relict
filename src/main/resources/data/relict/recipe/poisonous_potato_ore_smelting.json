@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "relict:poisonous_potato_ore"
+  },
+  "result": {
+    "id": "relict:poisonous_potato"
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}

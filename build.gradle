@@ -1,0 +1,247 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.140'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+version = project.mod_version
+group = project.mod_group_id
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+    maven { url = 'https://maven.neoforged.net/releases' }
+    maven { url = 'https://maven.parchmentmc.org' }
+}
+
+base {
+    archivesName = project.mod_id
+}
+
+def jungleGameTest = providers.gradleProperty('primJungleGameTest').isPresent()
+def useHistoricalPack = !providers.gradleProperty('primNoHistoricalPack').isPresent()
+def tutorialRuinsGameTest = providers.gradleProperty('relictTutorialRuinsTest').isPresent()
+def tutorialRuinsSource = file('research/historical_structures/adapted')
+def tutorialRuinsPack = layout.buildDirectory.dir('relict-local/tutorial-ruins')
+def prepareTutorialRuins = tasks.register('prepareDevTutorialRuins', Sync) {
+    from(new File(tutorialRuinsSource, 'dev_pack')) {
+        include 'pack.mcmeta'
+    }
+    from(new File(tutorialRuinsSource, 'templates')) {
+        include 'tu*.nbt'
+        into 'data/relict/structure/tutorial'
+    }
+    into tutorialRuinsPack
+}
+def localHistoricalPack = layout.buildDirectory.file('prim-local/PRIM-Historical-Local.zip')
+def prepareHistoricalPack = tasks.register('preparePrimHistoricalPack', Exec) {
+    workingDir projectDir
+    commandLine 'python', 'tools/prepare_april_historical_pack.py', '--output', localHistoricalPack.get().asFile
+    doFirst {
+        if (!['in-20100129-1452', '1.5.1', '1.7.10', '13w36a', '15w14a', '19w34a', '24w14potato', '25w14craftmine']
+                .every { file("research/historical_assets/${it}.jar").isFile() }) {
+            providers.exec {
+                commandLine 'python', 'tools/fetch_prim_historical_clients.py'
+                ignoreExitValue = true
+            }.result.get()
+        }
+    }
+}
+if (jungleGameTest) {
+    sourceSets.main.java.srcDir 'tools/gametest/java'
+    sourceSets.main.resources.srcDir 'tools/gametest/resources'
+}
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+            systemProperty 'relict.devTutorialRuinsPack', tutorialRuinsPack.get().asFile.absolutePath
+            if (useHistoricalPack) {
+                systemProperty 'relict.devHistoricalPack', localHistoricalPack.get().asFile.absolutePath
+            }
+            if (providers.gradleProperty('primQaDir').isPresent()) {
+                gameDirectory = file(providers.gradleProperty('primQaDir').get())
+                def qaWorld = providers.gradleProperty('primQaWorld')
+                if (qaWorld.isPresent()) {
+                    programArguments.addAll '--quickPlaySingleplayer', qaWorld.get()
+                }
+            }
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        server {
+            server()
+            systemProperty 'relict.devTutorialRuinsPack', tutorialRuinsPack.get().asFile.absolutePath
+            def surveyDir = providers.gradleProperty('primFlowerSurveyDir')
+            gameDirectory = file(jungleGameTest && surveyDir.isPresent() ? surveyDir.get() : 'run-server')
+            if (jungleGameTest && surveyDir.isPresent()) {
+                systemProperty 'relict.qa.flowerSurvey', 'true'
+            }
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        data {
+            data()
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+        if (jungleGameTest) {
+            jungleTest {
+                type = 'gameTestServer'
+                if (tutorialRuinsGameTest) {
+                    systemProperty 'relict.devTutorialRuinsPack', tutorialRuinsPack.get().asFile.absolutePath
+                }
+                gameDirectory = providers.gradleProperty('primGameTestDir').isPresent()
+                        ? file(providers.gradleProperty('primGameTestDir').get())
+                        : layout.buildDirectory.dir('jungle-gametest').get().asFile
+                systemProperty 'neoforge.enabledGameTestNamespaces', providers.gradleProperty('primGameTestNamespaces')
+                        .getOrElse("${project.mod_id},minecraft,relict_survival_test")
+            }
+        }
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${project.mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+tasks.named('runClient').configure { dependsOn prepareTutorialRuins }
+tasks.named('runServer').configure { dependsOn prepareTutorialRuins }
+if (jungleGameTest && tutorialRuinsGameTest) {
+    tasks.named('runJungleTest').configure { dependsOn prepareTutorialRuins }
+}
+
+if (useHistoricalPack) {
+    tasks.named('runClient').configure { dependsOn prepareHistoricalPack }
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+var replaceProperties = [
+        minecraft_version      : minecraft_version,
+        minecraft_version_range: minecraft_version_range,
+        neo_version            : neo_version,
+        neo_version_range      : neo_version_range,
+        loader_version_range   : loader_version_range,
+        mod_id                 : mod_id,
+        mod_name               : mod_name,
+        mod_license            : mod_license,
+        mod_version            : mod_version,
+        mod_authors            : mod_authors,
+        mod_description        : mod_description
+]
+
+processResources {
+    filteringCharset = 'UTF-8'
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+def baseModJar = tasks.named('jar', Jar)
+baseModJar.configure {
+    exclude 'com/foam/relict/client/DevHistoricalPack*.class', 'com/foam/relict/qa/**',
+            'com/foam/relict/world/DevTutorialRuinsPack*.class', 'com/foam/relict/world/TutorialRuinsGameTest*.class',
+            'com/foam/relict/world/ReleaseValidationGameTest*.class', 'data/relict_*_test/**',
+            'data/minecraft/worldgen/world_preset/flat.json'
+    if (jungleGameTest) {
+        doFirst { throw new GradleException('Build the mod JAR without -PprimJungleGameTest to exclude test fixtures.') }
+    }
+}
+def soundDefinitionsPath = 'assets/relict/sounds.json'
+def combinedSounds = layout.buildDirectory.file('prim-local/embedded/sounds.json')
+def mergeHistoricalSounds = tasks.register('mergeLocalHistoricalSounds') {
+    dependsOn baseModJar, prepareHistoricalPack
+    inputs.file(baseModJar.flatMap { it.archiveFile })
+    inputs.file(localHistoricalPack)
+    outputs.file(combinedSounds)
+
+    doLast {
+        def parser = new groovy.json.JsonSlurper()
+        def events = new java.util.zip.ZipFile(baseModJar.get().archiveFile.get().asFile).withCloseable { jar ->
+            jar.getInputStream(jar.getEntry(soundDefinitionsPath)).withCloseable { parser.parse(it, 'UTF-8') }
+        }
+        new java.util.zip.ZipFile(localHistoricalPack.get().asFile).withCloseable { pack ->
+            def override = pack.getEntry(soundDefinitionsPath)
+            if (override != null) {
+                pack.getInputStream(override).withCloseable { events.putAll(parser.parse(it, 'UTF-8')) }
+            }
+        }
+        def output = combinedSounds.get().asFile
+        output.parentFile.mkdirs()
+        output.setText(groovy.json.JsonOutput.toJson(events), 'UTF-8')
+    }
+}
+tasks.register('exportLocalJar', Zip) {
+    group = 'build'
+    description = 'Builds a self-contained mod JAR with all assets from the local historical resource pack.'
+    dependsOn mergeHistoricalSounds, prepareTutorialRuins
+    archiveBaseName = project.mod_id
+    archiveVersion = project.version.toString()
+    archiveClassifier = 'local'
+    archiveExtension = 'jar'
+    destinationDirectory = layout.buildDirectory.dir('local-export')
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    def historicalPaths = new HashSet<String>([soundDefinitionsPath])
+    from({ zipTree(localHistoricalPack.get().asFile) }) {
+        include 'assets/**'
+        exclude soundDefinitionsPath
+    }
+    from(combinedSounds) {
+        into 'assets/relict'
+    }
+    from(tutorialRuinsPack) {
+        include 'data/**'
+    }
+    from({ zipTree(baseModJar.get().archiveFile.get().asFile) }) {
+        eachFile { entry ->
+            if (historicalPaths.contains(entry.path)) entry.exclude()
+        }
+    }
+
+    doFirst {
+        if (jungleGameTest) {
+            throw new GradleException('Run exportLocalJar without -PprimJungleGameTest to exclude test fixtures.')
+        }
+        new java.util.zip.ZipFile(localHistoricalPack.get().asFile).withCloseable { pack ->
+            def requiredArt = [
+                'assets/relict/textures/item/potato_peeler.png',
+                'assets/relict/textures/item/amber_gem.png',
+                'assets/relict/textures/item/lashing_potato.png',
+                'assets/relict/textures/block/potato_island/potone_copper_ore.png',
+                'assets/relict/textures/block/classic_poppy.png',
+                'assets/relict/textures/block/wax_block.png',
+                'assets/relict/textures/item/crystallized_honey.png',
+                'assets/relict/textures/item/springstep_boots.png'
+            ]
+            def missing = requiredArt.findAll { pack.getEntry(it) == null }
+            if (!missing.isEmpty()) {
+                throw new GradleException("Local historical assets are incomplete: ${missing.join(', ')}")
+            }
+            pack.entries().each { entry ->
+                if (!entry.directory && entry.name.startsWith('assets/')) {
+                    historicalPaths.add(entry.name)
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [{"item": "relict:iron_ingot"}, {"item": "minecraft:flint"}],
+  "result": {"id": "minecraft:flint_and_steel", "count": 1}
+}

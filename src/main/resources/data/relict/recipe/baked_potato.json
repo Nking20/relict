@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "relict:potato"
+  },
+  "result": {
+    "id": "relict:baked_potato"
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}

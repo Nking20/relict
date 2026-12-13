@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "grade=grass": {
+      "model": "relict:block/mob_trophy_grass"
+    },
+    "grade=stone": {
+      "model": "relict:block/mob_trophy_stone"
+    },
+    "grade=gold": {
+      "model": "relict:block/mob_trophy_gold"
+    },
+    "grade=diamond": {
+      "model": "relict:block/mob_trophy_diamond"
+    },
+    "grade=netherite": {
+      "model": "relict:block/mob_trophy_netherite"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:enchanted_golden_apple"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.golden_apples.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.golden_apples.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "apples": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "relict:golden_apple"
+            ]
+          },
+          {
+            "items": [
+              "relict:enchanted_golden_apple"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "apples"
+    ]
+  ],
+  "parent": "relict:old_world/diamond_pickaxe",
+  "rewards": {
+    "experience": 10
+  }
+}

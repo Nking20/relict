@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "relict:poisonous_potato_block"
+    },
+    {
+      "item": "relict:toxic_resin"
+    },
+    {
+      "item": "minecraft:lead"
+    }
+  ],
+  "result": {
+    "id": "relict:lashing_potato",
+    "count": 1
+  }
+}

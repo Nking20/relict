@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "relict:old_cow",
+    "relict:old_pig",
+    "relict:old_chicken",
+    "relict:old_sheep",
+    "relict:old_zombie",
+    "relict:old_skeleton",
+    "relict:classic_spider",
+    "relict:classic_cave_spider",
+    "relict:classic_wolf",
+    "relict:skeleton_wolf",
+    "relict:human_npc",
+    "relict:human",
+    "relict:low_head_steve",
+    "relict:mine_sprite",
+    "relict:moobloom",
+    "relict:diamond_chicken"
+  ]
+}

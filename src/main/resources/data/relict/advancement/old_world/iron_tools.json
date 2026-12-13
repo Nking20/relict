@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:iron_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.iron_tools.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.iron_tools.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "iron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "relict:iron_ingot"
+            ]
+          },
+          {
+            "items": [
+              "relict:iron_pickaxe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "iron"
+    ]
+  ],
+  "parent": "relict:old_world/stone_tools"
+}

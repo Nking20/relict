@@ -1,0 +1,232 @@
+{
+  "human_trade": {
+    "sounds": [
+      "relict:human/trade"
+    ]
+  },
+  "classic_door_open": {
+    "subtitle": "subtitles.block.door.toggle",
+    "sounds": [
+      "relict:block/classic_door_open"
+    ]
+  },
+  "classic_door_close": {
+    "subtitle": "subtitles.block.door.toggle",
+    "sounds": [
+      "relict:block/classic_door_close"
+    ]
+  },
+  "old_world_music": {
+    "sounds": [
+      {
+        "name": "minecraft:music/game/creative/haunt_muskie",
+        "type": "file",
+        "stream": true,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:music/game/mice_on_venus",
+        "type": "file",
+        "stream": true,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:music/game/subwoofer_lullaby",
+        "type": "file",
+        "stream": true,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:music/game/wet_hands",
+        "type": "file",
+        "stream": true,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:music/game/sweden",
+        "type": "file",
+        "stream": true,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:music/game/living_mice",
+        "type": "file",
+        "stream": true,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:music/game/clark",
+        "type": "file",
+        "stream": true,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:music/game/haggstrom",
+        "type": "file",
+        "stream": true,
+        "weight": 1
+      }
+    ]
+  },
+  "classic_spider_ambient": {
+    "subtitle": "subtitles.relict.classic_spider_ambient",
+    "sounds": [
+      "relict:classic/spider/say1",
+      "relict:classic/spider/say2",
+      "relict:classic/spider/say3",
+      "relict:classic/spider/say4"
+    ]
+  },
+  "classic_spider_death": {
+    "subtitle": "subtitles.relict.classic_spider_death",
+    "sounds": [
+      "relict:classic/spider/death"
+    ]
+  },
+  "beta_cow_ambient": {
+    "subtitle": "subtitles.relict.beta_cow_ambient",
+    "sounds": [
+      {
+        "name": "relict:beta/cow/cow1",
+        "volume": 0.8
+      },
+      {
+        "name": "relict:beta/cow/cow2",
+        "volume": 0.8
+      },
+      {
+        "name": "relict:beta/cow/cow3",
+        "volume": 0.8
+      },
+      {
+        "name": "relict:beta/cow/cow4",
+        "volume": 0.8
+      }
+    ]
+  },
+  "beta_cow_hurt": {
+    "subtitle": "subtitles.relict.beta_cow_hurt",
+    "sounds": [
+      {
+        "name": "relict:beta/cow/cowhurt1",
+        "volume": 0.65
+      },
+      {
+        "name": "relict:beta/cow/cowhurt2",
+        "volume": 0.65
+      },
+      {
+        "name": "relict:beta/cow/cowhurt3",
+        "volume": 0.65
+      }
+    ]
+  },
+  "entity.iceologer.ambient": {
+    "sounds": [
+      "minecraft:mob/evocation_illager/idle1",
+      "minecraft:mob/evocation_illager/idle2",
+      "minecraft:mob/evocation_illager/idle3",
+      "minecraft:mob/evocation_illager/idle4"
+    ],
+    "subtitle": "subtitles.relict.entity.iceologer.ambient"
+  },
+  "entity.iceologer.hurt": {
+    "sounds": [
+      "minecraft:mob/evocation_illager/hurt1",
+      "minecraft:mob/evocation_illager/hurt2"
+    ],
+    "subtitle": "subtitles.relict.entity.iceologer.hurt"
+  },
+  "entity.iceologer.death": {
+    "sounds": [
+      "minecraft:mob/evocation_illager/death1",
+      "minecraft:mob/evocation_illager/death2"
+    ],
+    "subtitle": "subtitles.relict.entity.iceologer.death"
+  },
+  "entity.iceologer.cast_spell": {
+    "sounds": [
+      "minecraft:mob/evocation_illager/cast1",
+      "minecraft:mob/evocation_illager/cast2"
+    ],
+    "subtitle": "subtitles.relict.entity.iceologer.cast_spell"
+  },
+  "entity.iceologer.prepare_attack": {
+    "sounds": [
+      "minecraft:mob/evocation_illager/prepare_attack1",
+      "minecraft:mob/evocation_illager/prepare_attack2"
+    ],
+    "subtitle": "subtitles.relict.entity.iceologer.prepare_attack"
+  },
+  "entity.iceologer.celebrate": {
+    "sounds": [
+      "minecraft:mob/evocation_illager/celebrate",
+      "minecraft:mob/evocation_illager/idle1",
+      "minecraft:mob/evocation_illager/idle2"
+    ],
+    "subtitle": "subtitles.relict.entity.iceologer.celebrate"
+  },
+  "entity.megaspud.idle": {
+    "subtitle": "subtitles.relict.entity.megaspud.idle",
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.squish",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.megaspud.hurt": {
+    "subtitle": "subtitles.relict.entity.megaspud.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.megaspud.death": {
+    "subtitle": "subtitles.relict.entity.megaspud.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.megaspud.summon": {
+    "subtitle": "subtitles.relict.entity.megaspud.summon",
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.prepare_summon",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.megaspud.fireball": {
+    "subtitle": "subtitles.relict.entity.megaspud.fireball",
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.shoot",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.toxifin.ambient": {
+    "subtitle": "subtitles.relict.entity.toxifin.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.guardian.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.plaguewhale.ambient": {
+    "subtitle": "subtitles.relict.entity.plaguewhale.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.elder_guardian.ambient",
+        "type": "event"
+      }
+    ]
+  }
+}

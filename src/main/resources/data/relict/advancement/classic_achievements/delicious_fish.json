@@ -1,0 +1,38 @@
+{
+  "parent": "relict:classic_achievements/hot_topic",
+  "display": {
+    "icon": {
+      "id": "minecraft:cooked_cod"
+    },
+    "title": {
+      "translate": "advancements.relict.classic_achievements.delicious_fish.title"
+    },
+    "description": {
+      "translate": "advancements.relict.classic_achievements.delicious_fish.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "minecraft_cooked_cod": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:cooked_cod"
+      }
+    },
+    "minecraft_cooked_salmon": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:cooked_salmon"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "minecraft_cooked_cod",
+      "minecraft_cooked_salmon"
+    ]
+  ]
+}

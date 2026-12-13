@@ -1,0 +1,7 @@
+{
+  "type": "relict:classic_jungle_temple",
+  "biomes": "relict:classic_jungle",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

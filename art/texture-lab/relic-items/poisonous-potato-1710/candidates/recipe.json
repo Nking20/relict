@@ -1,0 +1,112 @@
+{
+  "name": "Classic poisonous potato",
+  "kind": "item",
+  "size": 16,
+  "brief": "Early 1.6.4 and 1.7.10 look, squat shape, off-center cream highlight, and olive green peel.",
+  "palette": {
+    "o": "#706831",
+    "g": "#819029",
+    "s": "#A4A83C",
+    "m": "#BDB759",
+    "y": "#E1CA71",
+    "c": "#F0DB90",
+    "h": "#FAEDB2",
+    "w": "#FFF5CB",
+    "b": "#A88B45",
+    "d": "#95783A"
+  },
+  "candidates": [
+    {
+      "id": "candidate_1",
+      "label": "Low oval with a blunt green tip",
+      "design": "Low oval with a blunt green tip",
+      "pixels": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "......mmss......",
+        "....myccyss.....",
+        "...syhhcmyss....",
+        "..mchwhyyymgs...",
+        "..mcwhchcymssg..",
+        ".smchhbyymsgg...",
+        ".smycchybdgs....",
+        "..gmyycbddgs....",
+        "...gmbbmsgs.....",
+        "....ggmsg.......",
+        ".....ogg........",
+        "................"
+      ]
+    },
+    {
+      "id": "candidate_2",
+      "label": "Potato with a green shoulder and a low left lobe",
+      "design": "Potato with a green shoulder and a low left lobe",
+      "pixels": [
+        "................",
+        "................",
+        "................",
+        "................",
+        ".......mmsg.....",
+        ".....mhccmss....",
+        "....yhwhhymss...",
+        "...mchwchbymgs..",
+        "..schhhcyymssg..",
+        "..mchchyybysgg..",
+        "..gmyycbddgs....",
+        "..gsmcbbdgos....",
+        "...ggbbgg.......",
+        "....oggo........",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "id": "candidate_3",
+      "label": "Round potato with a recessed eye",
+      "design": "Round potato with a recessed eye",
+      "pixels": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "......mysm......",
+        "....myhcmyss....",
+        "...myhwcbyms....",
+        "...mhwhchcymg...",
+        "..smchhcyymss...",
+        "..mmyccybmsg....",
+        "..gsmyybddsg....",
+        "...gsbbbmsg.....",
+        "....ggmgoo......",
+        "................",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "id": "candidate_4",
+      "label": "Wide oval with green peel along the lower edge",
+      "design": "Wide oval with green peel along the lower edge",
+      "pixels": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "......myss......",
+        "....myhcymss....",
+        "...mchwhcysms...",
+        "..mywhcbyymss...",
+        ".smchhcycymssg..",
+        ".smyhcybyyssg...",
+        "..gmyycbydssg...",
+        "...gsmbbdmsg....",
+        "....oggssgo.....",
+        "................",
+        "................",
+        "................"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_post",
+  "textures": {
+    "wall": "relict:block/potato_island/baked_potato_bricks"
+  }
+}

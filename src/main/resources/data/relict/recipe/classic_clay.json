@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "relict:classic_clay_ball"
+    }
+  },
+  "result": {
+    "id": "relict:classic_clay",
+    "count": 1
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "#surface",
+    "surface": "relict:technical/shulker"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 1, 16],
+      "faces": {
+        "up": {"texture": "#surface", "uv": [8, 7, 12, 11]}
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#surface",
+          "uv": [
+            4.0,
+            7.0,
+            8.0,
+            11.0
+          ]
+        },
+        "down": {
+          "texture": "#surface",
+          "uv": [
+            8.0,
+            11.0,
+            12.0,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#surface",
+          "uv": [
+            0.0,
+            11.0,
+            4.0,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#surface",
+          "uv": [
+            4.0,
+            11.0,
+            8.0,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#surface",
+          "uv": [
+            8.0,
+            11.0,
+            12.0,
+            13.0
+          ]
+        },
+        "north": {
+          "texture": "#surface",
+          "uv": [
+            12.0,
+            11.0,
+            16.0,
+            13.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        12,
+        0
+      ],
+      "to": [
+        16,
+        24,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#surface",
+          "uv": [
+            4.0,
+            0.0,
+            8.0,
+            4.0
+          ],
+          "rotation": 270
+        },
+        "down": {
+          "texture": "#surface",
+          "uv": [
+            8.0,
+            4.0,
+            12.0,
+            0.0
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#surface",
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            7.0
+          ]
+        },
+        "east": {
+          "texture": "#surface",
+          "uv": [
+            4.0,
+            4.0,
+            8.0,
+            7.0
+          ]
+        },
+        "north": {
+          "texture": "#surface",
+          "uv": [
+            8.0,
+            4.0,
+            12.0,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#surface",
+          "uv": [
+            12.0,
+            4.0,
+            16.0,
+            7.0
+          ]
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -2,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

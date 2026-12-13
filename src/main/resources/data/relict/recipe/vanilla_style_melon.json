@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "relict:classic_melon_slice"
+    },
+    {
+      "item": "relict:classic_melon_slice"
+    },
+    {
+      "item": "relict:classic_melon_slice"
+    },
+    {
+      "item": "relict:classic_melon_slice"
+    },
+    {
+      "item": "relict:classic_melon_slice"
+    },
+    {
+      "item": "relict:classic_melon_slice"
+    },
+    {
+      "item": "relict:classic_melon_slice"
+    },
+    {
+      "item": "relict:classic_melon_slice"
+    },
+    {
+      "item": "relict:classic_melon_slice"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "relict:classic_melon"
+  }
+}

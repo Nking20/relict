@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:iron_sword"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.shadow_defeated.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.shadow_defeated.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "relict:low_head_steve"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "kill"
+    ]
+  ],
+  "parent": "relict:old_world/shadow_lodge",
+  "rewards": {
+    "experience": 10
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "relict:ruined_portatol",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 27,
+    "separation": 13,
+    "salt": 24142027,
+    "exclusion_zone": {
+      "other_set": "relict:potato_colosseum",
+      "chunk_count": 4
+    }
+  }
+}

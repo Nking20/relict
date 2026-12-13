@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [{
+        "type": "minecraft:item",
+        "name": "minecraft:map",
+        "functions": [
+          {
+            "function": "minecraft:exploration_map",
+            "destination": "relict:snow_route_mining_shelters",
+            "decoration": "minecraft:red_x",
+            "zoom": 2,
+            "search_radius": 4,
+            "skip_existing_chunks": false
+          },
+          {
+            "function": "minecraft:filtered",
+            "item_filter": {"items": "minecraft:filled_map"},
+            "modifier": {
+              "function": "minecraft:set_name",
+              "name": {"translate": "item.relict.snow_route_map"},
+              "target": "item_name"
+            }
+          },
+          {
+            "function": "minecraft:filtered",
+            "item_filter": {"items": "minecraft:map"},
+            "modifier": {"function": "minecraft:reference", "name": "relict:mineshaft_map"}
+          }
+        ]
+      }]
+    },
+    {
+      "rolls": 1,
+      "entries": [{
+        "type": "minecraft:item",
+        "name": "minecraft:ladder",
+        "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 4, "max": 6}}]
+      }]
+    }
+  ],
+  "random_sequence": "relict:chests/exploration_watchroom_route"
+}

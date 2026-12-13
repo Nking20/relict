@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "relict:block/taterstone_slab"
+    },
+    "type=double": {
+      "model": "relict:block/taterstone"
+    },
+    "type=top": {
+      "model": "relict:block/taterstone_slab_top"
+    }
+  }
+}

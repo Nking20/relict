@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:stonecutting",
+  "category": "building",
+  "ingredient": {"item": "minecraft:lapis_block"},
+  "result": {"id": "relict:classic_lapis_block", "count": 1}
+}

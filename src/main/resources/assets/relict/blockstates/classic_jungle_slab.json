@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "relict:block/classic_jungle_slab"
+    },
+    "type=double": {
+      "model": "relict:block/classic_jungle_planks"
+    },
+    "type=top": {
+      "model": "relict:block/classic_jungle_slab_top"
+    }
+  }
+}

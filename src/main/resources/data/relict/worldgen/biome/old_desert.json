@@ -1,0 +1,106 @@
+{
+  "temperature": 2.0,
+  "downfall": 0.0,
+  "has_precipitation": false,
+  "effects": {
+    "sky_color": 7975935,
+    "fog_color": 13754105,
+    "water_color": 2645247,
+    "water_fog_color": 464712,
+    "grass_color": 12564309,
+    "foliage_color": 11380277,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "creature_spawn_probability": 0.092162269,
+  "spawners": {
+    "creature": [],
+    "monster": [
+      {
+        "type": "relict:skeleton_wolf",
+        "weight": 8,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "relict:old_zombie",
+        "weight": 95,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "relict:old_skeleton",
+        "weight": 100,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "minecraft:creeper",
+        "weight": 100,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "relict:classic_spider",
+        "weight": 100,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "minecraft:enderman",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ]
+  },
+  "spawn_costs": {},
+  "carvers": {
+    "air": [
+      "relict:old_cave",
+      "relict:old_canyon"
+    ]
+  },
+  "features": [
+    [],
+    [
+      "relict:lake_lava_sparse"
+    ],
+    [],
+    [
+      "relict:old_dungeon"
+    ],
+    [
+      "relict:old_desert_well",
+      "relict:desert_oasis"
+    ],
+    [],
+    [
+      "relict:ore_coal",
+      "relict:ore_iron",
+      "relict:ore_gold",
+      "relict:ore_redstone",
+      "relict:ore_lapis",
+      "relict:ore_diamond",
+      "relict:ore_ruby",
+      "relict:ore_cobblestone",
+      "relict:ore_mossy_cobblestone",
+      "relict:ore_gravel"
+    ],
+    [
+      "relict:old_update_ore"
+    ],
+    [
+      "relict:spring_lava_sparse"
+    ],
+    [
+      "relict:old_reeds",
+      "relict:old_cactus"
+    ],
+    []
+  ]
+}

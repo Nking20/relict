@@ -1,0 +1,30 @@
+{
+  "parent": "relict:classic_achievements/time_to_strike",
+  "display": {
+    "icon": {
+      "id": "minecraft:leather"
+    },
+    "title": {
+      "translate": "advancements.relict.classic_achievements.cow_tipper.title"
+    },
+    "description": {
+      "translate": "advancements.relict.classic_achievements.cow_tipper.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "obtained": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:leather"
+          }
+        ]
+      }
+    }
+  }
+}

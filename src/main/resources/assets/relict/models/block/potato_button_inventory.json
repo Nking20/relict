@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button_inventory",
+  "textures": {
+    "texture": "relict:block/potato_island/potato_planks"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "# #",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "relict:wood_planks"
+    }
+  },
+  "result": {
+    "id": "relict:classic_chest",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "relict:tutorial_ruin",
+  "template": "relict:tutorial/tu69_underwater_wreck",
+  "site": "seabed",
+  "biomes": [
+    "relict:old_ocean",
+    "relict:old_river"
+  ],
+  "step": "underground_structures",
+  "spawn_overrides": {}
+}

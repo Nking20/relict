@@ -1,0 +1,17 @@
+{
+  "values": [
+    "#relict:nostalgia_weapons",
+    "#minecraft:enchantable/mining",
+    "#minecraft:enchantable/armor",
+    "relict:wooden_shovel",
+    "relict:stone_shovel",
+    "relict:iron_shovel",
+    "relict:diamond_shovel",
+    "relict:wooden_hoe",
+    "relict:stone_hoe",
+    "relict:iron_hoe",
+    "relict:diamond_hoe",
+    "relict:iron_pickaxe",
+    "relict:diamond_pickaxe"
+  ]
+}

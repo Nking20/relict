@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "relict:classic_sandstone_slab",
+    "relict:dirt_slab",
+    "relict:classic_spruce_slab"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "relict:classic_achievements/time_to_mine",
+  "display": {
+    "icon": {
+      "id": "minecraft:furnace"
+    },
+    "title": {
+      "translate": "advancements.relict.classic_achievements.hot_topic.title"
+    },
+    "description": {
+      "translate": "advancements.relict.classic_achievements.hot_topic.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "minecraft_furnace": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:furnace"
+      }
+    },
+    "relict_furnace": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "relict:furnace_from_old_cobblestone"
+      }
+    }
+  },
+  "requirements": [["minecraft_furnace", "relict_furnace"]]
+}

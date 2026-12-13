@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:classic_bricks"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.pyramid.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.pyramid.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "visit": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "relict:old_world",
+              "structures": [
+                "relict:brick_pyramid"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit"
+    ]
+  ],
+  "parent": "relict:old_world/desert_temple",
+  "rewards": {
+    "experience": 10
+  }
+}

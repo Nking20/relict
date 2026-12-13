@@ -1,0 +1,177 @@
+{
+  "repository": "https://github.com/Loweredgames/Tutorial-World-Collection-of-the-Legacy-Console-Edition",
+  "commit": "7520bfe100314d267227247264b716b7ab9ca257",
+  "regions": [
+    {
+      "tu": 5,
+      "file": "source_regions/TU5/r.-1.-1.mca",
+      "upstream_path": "Java Edition [1.13.2+]/TU5 Tutorial World [JE 1.13.2+]/region/r.-1.-1.mca",
+      "url": "https://raw.githubusercontent.com/Loweredgames/Tutorial-World-Collection-of-the-Legacy-Console-Edition/7520bfe100314d267227247264b716b7ab9ca257/Java%20Edition%20%5B1.13.2%2B%5D/TU5%20Tutorial%20World%20%5BJE%201.13.2%2B%5D/region/r.-1.-1.mca",
+      "git_blob_sha1": "1cc1910b5aadef35750bcf9238a7d181220c36f7",
+      "bytes": 3551232,
+      "sha256": "1d9e0180970bbd0818bafeaa3eee0699c1dc83df1713f0509b4d2cf68f492204"
+    },
+    {
+      "tu": 5,
+      "file": "source_regions/TU5/r.-1.0.mca",
+      "upstream_path": "Java Edition [1.13.2+]/TU5 Tutorial World [JE 1.13.2+]/region/r.-1.0.mca",
+      "url": "https://raw.githubusercontent.com/Loweredgames/Tutorial-World-Collection-of-the-Legacy-Console-Edition/7520bfe100314d267227247264b716b7ab9ca257/Java%20Edition%20%5B1.13.2%2B%5D/TU5%20Tutorial%20World%20%5BJE%201.13.2%2B%5D/region/r.-1.0.mca",
+      "git_blob_sha1": "c2c43b8677ae14f543300646ef10fbf73cf25485",
+      "bytes": 3584000,
+      "sha256": "09ec22c73b6c750635a5a860a8c0d3b29a4c470a8af6da4748f09836997ea7a3"
+    },
+    {
+      "tu": 5,
+      "file": "source_regions/TU5/r.0.-1.mca",
+      "upstream_path": "Java Edition [1.13.2+]/TU5 Tutorial World [JE 1.13.2+]/region/r.0.-1.mca",
+      "url": "https://raw.githubusercontent.com/Loweredgames/Tutorial-World-Collection-of-the-Legacy-Console-Edition/7520bfe100314d267227247264b716b7ab9ca257/Java%20Edition%20%5B1.13.2%2B%5D/TU5%20Tutorial%20World%20%5BJE%201.13.2%2B%5D/region/r.0.-1.mca",
+      "git_blob_sha1": "d6035caebb572668c50ab084e011382e380fc9c1",
+      "bytes": 3702784,
+      "sha256": "49bc89e3509dc22225ae5886eca7ee13d4ecca0f20ed0a3b1d68d558c26f1445"
+    },
+    {
+      "tu": 5,
+      "file": "source_regions/TU5/r.0.0.mca",
+      "upstream_path": "Java Edition [1.13.2+]/TU5 Tutorial World [JE 1.13.2+]/region/r.0.0.mca",
+      "url": "https://raw.githubusercontent.com/Loweredgames/Tutorial-World-Collection-of-the-Legacy-Console-Edition/7520bfe100314d267227247264b716b7ab9ca257/Java%20Edition%20%5B1.13.2%2B%5D/TU5%20Tutorial%20World%20%5BJE%201.13.2%2B%5D/region/r.0.0.mca",
+      "git_blob_sha1": "248e841c860f5cc10e565e731c7f52755007edee",
+      "bytes": 3145728,
+      "sha256": "3413974c181aa9cf017451ed09949b36faec9f553a8e325fbbe80b9189a55eb8"
+    },
+    {
+      "tu": 9,
+      "file": "source_regions/TU9/r.-1.0.mca",
+      "upstream_path": "Java Edition [1.13.2+]/TU9 Tutorial World [JE 1.13.2+]/region/r.-1.0.mca",
+      "url": "https://raw.githubusercontent.com/Loweredgames/Tutorial-World-Collection-of-the-Legacy-Console-Edition/7520bfe100314d267227247264b716b7ab9ca257/Java%20Edition%20%5B1.13.2%2B%5D/TU9%20Tutorial%20World%20%5BJE%201.13.2%2B%5D/region/r.-1.0.mca",
+      "git_blob_sha1": "c85ca5a7eebc2b30c78b9c025914b7791134ae96",
+      "bytes": 3272704,
+      "sha256": "4a24c7803acd7b40d0cd0f376f78b13ddcedd970bc955add9dfecc68d91ee792"
+    },
+    {
+      "tu": 9,
+      "file": "source_regions/TU9/r.0.0.mca",
+      "upstream_path": "Java Edition [1.13.2+]/TU9 Tutorial World [JE 1.13.2+]/region/r.0.0.mca",
+      "url": "https://raw.githubusercontent.com/Loweredgames/Tutorial-World-Collection-of-the-Legacy-Console-Edition/7520bfe100314d267227247264b716b7ab9ca257/Java%20Edition%20%5B1.13.2%2B%5D/TU9%20Tutorial%20World%20%5BJE%201.13.2%2B%5D/region/r.0.0.mca",
+      "git_blob_sha1": "9e18f7cb3c164829a10f39ea533432dee79c33bb",
+      "bytes": 3768320,
+      "sha256": "d9b73978dea0e1d1b6a9c0c34bdbeb64b6337ef1b172bf654323880af6cb5963"
+    },
+    {
+      "tu": 12,
+      "file": "source_regions/TU12/r.-1.-1.mca",
+      "upstream_path": "Java Edition [1.13.2+]/TU12 Tutorial World [JE 1.13.2+]/region/r.-1.-1.mca",
+      "url": "https://raw.githubusercontent.com/Loweredgames/Tutorial-World-Collection-of-the-Legacy-Console-Edition/7520bfe100314d267227247264b716b7ab9ca257/Java%20Edition%20%5B1.13.2%2B%5D/TU12%20Tutorial%20World%20%5BJE%201.13.2%2B%5D/region/r.-1.-1.mca",
+      "git_blob_sha1": "3ef9d6d8c1fa484abb34f6357bc2d5d09be231fd",
+      "bytes": 3399680,
+      "sha256": "f745ccdaa21675a5be277a54ade1715cf7310df18f93e11a1e857a85b351570d"
+    },
+    {
+      "tu": 12,
+      "file": "source_regions/TU12/r.-1.0.mca",
+      "upstream_path": "Java Edition [1.13.2+]/TU12 Tutorial World [JE 1.13.2+]/region/r.-1.0.mca",
+      "url": "https://raw.githubusercontent.com/Loweredgames/Tutorial-World-Collection-of-the-Legacy-Console-Edition/7520bfe100314d267227247264b716b7ab9ca257/Java%20Edition%20%5B1.13.2%2B%5D/TU12%20Tutorial%20World%20%5BJE%201.13.2%2B%5D/region/r.-1.0.mca",
+      "git_blob_sha1": "222dda83a2f185f77892a4075bd6b4fc8d27ffde",
+      "bytes": 3940352,
+      "sha256": "21a2ae1726b24757a7970fb4657b84d22b12c8d13d3c30bcd92cc9f0685d7607"
+    },
+    {
+      "tu": 12,
+      "file": "source_regions/TU12/r.0.-1.mca",
+      "upstream_path": "Java Edition [1.13.2+]/TU12 Tutorial World [JE 1.13.2+]/region/r.0.-1.mca",
+      "url": "https://raw.githubusercontent.com/Loweredgames/Tutorial-World-Collection-of-the-Legacy-Console-Edition/7520bfe100314d267227247264b716b7ab9ca257/Java%20Edition%20%5B1.13.2%2B%5D/TU12%20Tutorial%20World%20%5BJE%201.13.2%2B%5D/region/r.0.-1.mca",
+      "git_blob_sha1": "71f3f629e626ccf22200c6db7312d126d518b96b",
+      "bytes": 3670016,
+      "sha256": "70fb8f53f66a1ef7602be8f665eef427487233d9f0853a717cf454ab769bafe3"
+    },
+    {
+      "tu": 12,
+      "file": "source_regions/TU12/r.0.0.mca",
+      "upstream_path": "Java Edition [1.13.2+]/TU12 Tutorial World [JE 1.13.2+]/region/r.0.0.mca",
+      "url": "https://raw.githubusercontent.com/Loweredgames/Tutorial-World-Collection-of-the-Legacy-Console-Edition/7520bfe100314d267227247264b716b7ab9ca257/Java%20Edition%20%5B1.13.2%2B%5D/TU12%20Tutorial%20World%20%5BJE%201.13.2%2B%5D/region/r.0.0.mca",
+      "git_blob_sha1": "ed1af00f20f379cb39b7f455da9ff3b43b581913",
+      "bytes": 4632576,
+      "sha256": "d4f046a4546a51e798a9a82c5dc184edd276f6b5e62e55daaa0890750fa644df"
+    },
+    {
+      "tu": 14,
+      "file": "source_regions/TU14/r.-1.-1.mca",
+      "upstream_path": "Java Edition [1.13.2+]/TU14 Tutorial World [JE 1.13.2+]/region/r.-1.-1.mca",
+      "url": "https://raw.githubusercontent.com/Loweredgames/Tutorial-World-Collection-of-the-Legacy-Console-Edition/7520bfe100314d267227247264b716b7ab9ca257/Java%20Edition%20%5B1.13.2%2B%5D/TU14%20Tutorial%20World%20%5BJE%201.13.2%2B%5D/region/r.-1.-1.mca",
+      "git_blob_sha1": "3e337fd217004b70d5bb0959789da796476e7223",
+      "bytes": 3403776,
+      "sha256": "e36da0b1cbbde7ed0e5dbb38c793b3ce5a05a641c309a0a41a5c61d3b9d4b3fc"
+    },
+    {
+      "tu": 14,
+      "file": "source_regions/TU14/r.-1.0.mca",
+      "upstream_path": "Java Edition [1.13.2+]/TU14 Tutorial World [JE 1.13.2+]/region/r.-1.0.mca",
+      "url": "https://raw.githubusercontent.com/Loweredgames/Tutorial-World-Collection-of-the-Legacy-Console-Edition/7520bfe100314d267227247264b716b7ab9ca257/Java%20Edition%20%5B1.13.2%2B%5D/TU14%20Tutorial%20World%20%5BJE%201.13.2%2B%5D/region/r.-1.0.mca",
+      "git_blob_sha1": "6f45b8c89159f6861191d0ef73736f09699cd806",
+      "bytes": 3899392,
+      "sha256": "9b566f8d82d435774e7c5133d523401c5bc51a1098964b4913ac13bb16c24db5"
+    },
+    {
+      "tu": 14,
+      "file": "source_regions/TU14/r.0.-1.mca",
+      "upstream_path": "Java Edition [1.13.2+]/TU14 Tutorial World [JE 1.13.2+]/region/r.0.-1.mca",
+      "url": "https://raw.githubusercontent.com/Loweredgames/Tutorial-World-Collection-of-the-Legacy-Console-Edition/7520bfe100314d267227247264b716b7ab9ca257/Java%20Edition%20%5B1.13.2%2B%5D/TU14%20Tutorial%20World%20%5BJE%201.13.2%2B%5D/region/r.0.-1.mca",
+      "git_blob_sha1": "532cfd72ceb3a31b4c45990813addea8687be93f",
+      "bytes": 3731456,
+      "sha256": "f94afe2bf019488580cd44626a1a22a5a85ccf10135bfa3d7c64efa10b4cdcdf"
+    },
+    {
+      "tu": 14,
+      "file": "source_regions/TU14/r.0.0.mca",
+      "upstream_path": "Java Edition [1.13.2+]/TU14 Tutorial World [JE 1.13.2+]/region/r.0.0.mca",
+      "url": "https://raw.githubusercontent.com/Loweredgames/Tutorial-World-Collection-of-the-Legacy-Console-Edition/7520bfe100314d267227247264b716b7ab9ca257/Java%20Edition%20%5B1.13.2%2B%5D/TU14%20Tutorial%20World%20%5BJE%201.13.2%2B%5D/region/r.0.0.mca",
+      "git_blob_sha1": "6c03879943f007b9aec5468749fa1a24eb069741",
+      "bytes": 4677632,
+      "sha256": "72e999b27a1a29b6f78410c198dc5ee1ec27c7d4ecd11aeefefc1f75f7da1347"
+    },
+    {
+      "tu": 19,
+      "file": "source_regions/TU19/r.0.-1.mca",
+      "upstream_path": "Java Edition [1.13.2+]/TU19 Tutorial World [JE 1.13.2+]/region/r.0.-1.mca",
+      "url": "https://raw.githubusercontent.com/Loweredgames/Tutorial-World-Collection-of-the-Legacy-Console-Edition/7520bfe100314d267227247264b716b7ab9ca257/Java%20Edition%20%5B1.13.2%2B%5D/TU19%20Tutorial%20World%20%5BJE%201.13.2%2B%5D/region/r.0.-1.mca",
+      "git_blob_sha1": "d4e058a1a58e59cde935ca5bb2b7229b812e70df",
+      "bytes": 4493312,
+      "sha256": "457304d67587b8e8a55428ec73ef469e14261f92d1cef18c2f88157c1d6683ed"
+    },
+    {
+      "tu": 46,
+      "file": "source_regions/TU46/r.0.-1.mca",
+      "upstream_path": "Java Edition [1.13.2+]/TU46 Tutorial World [JE 1.13.2+]/region/r.0.-1.mca",
+      "url": "https://raw.githubusercontent.com/Loweredgames/Tutorial-World-Collection-of-the-Legacy-Console-Edition/7520bfe100314d267227247264b716b7ab9ca257/Java%20Edition%20%5B1.13.2%2B%5D/TU46%20Tutorial%20World%20%5BJE%201.13.2%2B%5D/region/r.0.-1.mca",
+      "git_blob_sha1": "fe18e9431e8bc2d2bd53f9c209d9a5563270d76e",
+      "bytes": 5795840,
+      "sha256": "4fe819465b7818b16f7214bc2709aec269a3a93bc3e04fa7a938e37433ab018c"
+    },
+    {
+      "tu": 69,
+      "file": "source_regions/TU69/r.-1.-1.mca",
+      "upstream_path": "Java Edition [1.13.2+]/TU69 Tutorial World [JE 1.13.2+]/region/r.-1.-1.mca",
+      "url": "https://raw.githubusercontent.com/Loweredgames/Tutorial-World-Collection-of-the-Legacy-Console-Edition/7520bfe100314d267227247264b716b7ab9ca257/Java%20Edition%20%5B1.13.2%2B%5D/TU69%20Tutorial%20World%20%5BJE%201.13.2%2B%5D/region/r.-1.-1.mca",
+      "git_blob_sha1": "a2c207b096a02cad27451f279c05e230a5aaf3f5",
+      "bytes": 6238208,
+      "sha256": "3921c0b37153ef8db969f5421bc9233f8138f2a0b0dbbe58b8f515f8afe06c2a"
+    },
+    {
+      "tu": 69,
+      "file": "source_regions/TU69/r.0.-1.mca",
+      "upstream_path": "Java Edition [1.13.2+]/TU69 Tutorial World [JE 1.13.2+]/region/r.0.-1.mca",
+      "url": "https://raw.githubusercontent.com/Loweredgames/Tutorial-World-Collection-of-the-Legacy-Console-Edition/7520bfe100314d267227247264b716b7ab9ca257/Java%20Edition%20%5B1.13.2%2B%5D/TU69%20Tutorial%20World%20%5BJE%201.13.2%2B%5D/region/r.0.-1.mca",
+      "git_blob_sha1": "ee24de942260079ae560d1990cca21e08f446d2e",
+      "bytes": 6180864,
+      "sha256": "84f50cd11ddbea1ffe1561ff3f64c7a340e8ea627edb966fa7cd1d0a8afa2f21"
+    },
+    {
+      "tu": 69,
+      "file": "source_regions/TU69/r.0.0.mca",
+      "upstream_path": "Java Edition [1.13.2+]/TU69 Tutorial World [JE 1.13.2+]/region/r.0.0.mca",
+      "url": "https://raw.githubusercontent.com/Loweredgames/Tutorial-World-Collection-of-the-Legacy-Console-Edition/7520bfe100314d267227247264b716b7ab9ca257/Java%20Edition%20%5B1.13.2%2B%5D/TU69%20Tutorial%20World%20%5BJE%201.13.2%2B%5D/region/r.0.0.mca",
+      "git_blob_sha1": "dabfcdf9720976a08449b37376e1dfbb5fd260fd",
+      "bytes": 5324800,
+      "sha256": "76e9ff9ba44aaf99fa79f5d33e76e06650590d1cb1fe497cb0c0526a3c60fe2a"
+    }
+  ]
+}

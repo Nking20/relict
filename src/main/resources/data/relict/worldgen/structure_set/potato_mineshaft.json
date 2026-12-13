@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "relict:potato_mineshaft",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 32,
+    "separation": 18,
+    "salt": 24142026,
+    "exclusion_zone": {
+      "other_set": "relict:potato_colosseum",
+      "chunk_count": 4
+    }
+  }
+}

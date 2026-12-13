@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "#": {
+      "item": "relict:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "relict:classic_iron_boots",
+    "count": 1
+  }
+}

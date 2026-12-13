@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "PRIM Iceologer",
+  "description": "Cold mountain illager in a muted ice-blue winter robe and dark boots; grey skin, green eyes, plain brow and no emissive markings.",
+  "layout": "illager",
+  "asset": "relict:entity/iceologer",
+  "palette": {
+    "skin": "#9bacae",
+    "robe": "#587f91",
+    "trim": "#bfd9db",
+    "dark": "#304a5b",
+    "eyes": "#54904e",
+    "boots": "#303638"
+  },
+  "layers": [
+    { "op": "fill", "target": "all", "color": "skin" },
+    { "op": "clear", "target": "hat" },
+    { "op": "fill", "target": "hat.top+back+left+right", "color": "dark" },
+    { "op": "rect", "target": "hat.front", "y": 0, "h": 2, "color": "dark" },
+    {
+      "op": "face",
+      "target": "head.front",
+      "skin": "skin",
+      "eyes": "eyes",
+      "eyeStyle": "normal",
+      "mouth": "none",
+      "brows": "dark"
+    },
+    { "op": "fill", "target": "body+jacket+arm+armsMiddle+freeArm", "color": "robe" },
+    { "op": "rect", "target": ["freeArm.sides", "arm.sides"], "y": -3, "color": "skin" },
+    { "op": "rect", "target": "jacket.front", "x": 3, "w": 2, "color": "dark" },
+    { "op": "rect", "target": "jacket.sides", "y": -2, "color": "trim" },
+    { "op": "rect", "target": "armsMiddle.front", "y": 0, "h": 1, "color": "trim" },
+    { "op": "fill", "target": "leg", "color": "dark" },
+    { "op": "rect", "target": "leg.sides+bottom", "y": -3, "color": "boots" },
+    { "op": "lighting", "strength": 0.5 }
+  ]
+}

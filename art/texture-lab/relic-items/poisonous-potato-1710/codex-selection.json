@@ -1,0 +1,7 @@
+{
+  "selected_by": "Codex",
+  "candidate": "candidate_4",
+  "reference": "Mojang 1.6.4 and 1.7.10 clients, assets/minecraft/textures/items/potato_poisonous.png",
+  "reason": "Wide squat silhouette with left-biased cream highlights and olive green on the right and bottom.",
+  "installed": "src/main/resources/assets/relict/textures/item/poisonous_potato.png"
+}

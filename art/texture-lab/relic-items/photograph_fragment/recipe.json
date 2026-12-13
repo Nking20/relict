@@ -1,0 +1,110 @@
+{
+  "name": "photograph_fragment",
+  "kind": "item",
+  "size": 16,
+  "brief": "A torn scrap of the sepia landscape photograph, with light paper and a small tree.",
+  "palette": {
+    "o": "#655542",
+    "p": "#A18E68",
+    "f": "#D5BD8B",
+    "h": "#EDD9AA",
+    "s": "#ABA785",
+    "t": "#535847",
+    "l": "#767D63",
+    "b": "#705542"
+  },
+  "candidates": [
+    {
+      "id": "candidate_1",
+      "label": "Corner with a split tear",
+      "design": "Corner with a split tear",
+      "pixels": [
+        "................",
+        "................",
+        "...ooooo........",
+        "..ohhhffo.......",
+        "..ohssspfo......",
+        "..ohstlso.......",
+        "..oflttlsfo.....",
+        "..oflblllsfo....",
+        "..oflbllsfp.....",
+        "..ofllsffo......",
+        "..offfffo.......",
+        "...oppfo........",
+        "......oo........",
+        "................",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "id": "candidate_2",
+      "label": "Long lower edge",
+      "design": "Long lower edge",
+      "pixels": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "..oo..oo........",
+        "..ofoofpooo.....",
+        "..ohslslstlpo...",
+        "..ofltlllttlo...",
+        "..ofllsllblfo...",
+        "..offfslblsfo...",
+        "..opfffffffo....",
+        "...oooooooooo...",
+        "................",
+        "................",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "id": "candidate_3",
+      "label": "Folded upright scrap",
+      "design": "Folded upright scrap",
+      "pixels": [
+        "................",
+        "................",
+        ".....ooo........",
+        "....ohffo.......",
+        "...ohssfp.......",
+        "...oflsto.......",
+        "...oflttpo......",
+        "...oflblsfo.....",
+        "....oofblsfo....",
+        "......oflsfo....",
+        ".....oflffo.....",
+        ".....opfo.......",
+        "......oo........",
+        "................",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "id": "candidate_4",
+      "label": "Two separated scraps",
+      "design": "Two separated scraps",
+      "pixels": [
+        "................",
+        "................",
+        "................",
+        "...oooooo.......",
+        "..ohhhhhfo......",
+        "..ohsssfo.......",
+        "..oflstlpo......",
+        "..offllfoo......",
+        "...ooffo........",
+        ".....oo.........",
+        ".........ooo....",
+        "........ohffo...",
+        "........oflfo...",
+        "........opfo....",
+        ".........oo.....",
+        "................"
+      ]
+    }
+  ]
+}

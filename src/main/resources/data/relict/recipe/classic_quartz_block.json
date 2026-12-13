@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "relict:old_quartz"
+    }
+  },
+  "result": {
+    "id": "relict:classic_quartz_block",
+    "count": 1
+  }
+}

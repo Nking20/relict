@@ -1,0 +1,110 @@
+{
+  "name": "poisonous_potato",
+  "kind": "item",
+  "size": 16,
+  "brief": "A pale oval early-era potato with moss-green skin, hand drawn from the 1.5.1 silhouette and shade families.",
+  "palette": {
+    "o": "#777026",
+    "s": "#8F982E",
+    "m": "#AFB64A",
+    "l": "#D9CE63",
+    "c": "#F1DD8B",
+    "h": "#FFF1B2",
+    "b": "#AD8541",
+    "d": "#85652F"
+  },
+  "candidates": [
+    {
+      "id": "candidate_1",
+      "label": "Pale oval with green patches",
+      "design": "Pale oval with green patches",
+      "pixels": [
+        "................",
+        "................",
+        "................",
+        ".......ssmo.....",
+        ".....ssmclm.....",
+        "....smlhcclms...",
+        "....mlhhcllms...",
+        "...smchhcblms...",
+        "...smlccllmbs...",
+        "...omlcblcbs....",
+        "....ssclbbso....",
+        "....osmlbso.....",
+        ".....ossso......",
+        "................",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "id": "candidate_2",
+      "label": "Round potato with bright flesh",
+      "design": "Round potato with bright flesh",
+      "pixels": [
+        "................",
+        "................",
+        "................",
+        "......ssmm......",
+        "....msclmms.....",
+        "....mlhcclms....",
+        "...smhhcblms....",
+        "...slhclllms....",
+        "...omlcclbbs....",
+        "...osmlcbbso....",
+        "....obbbmso.....",
+        "......osso......",
+        "................",
+        "................",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "id": "candidate_3",
+      "label": "Long potato tilted right",
+      "design": "Long potato tilted right",
+      "pixels": [
+        "................",
+        "................",
+        ".........mso....",
+        ".......smlcms...",
+        "......smlhcls...",
+        ".....smlhccls...",
+        ".....mlhcclbs...",
+        "....smlcclbs....",
+        "...smlcllbo.....",
+        "...smllbbso.....",
+        "...omlbso.......",
+        "....osso........",
+        "................",
+        "................",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "id": "candidate_4",
+      "label": "Small oval with dark skin spots",
+      "design": "Small oval with dark skin spots",
+      "pixels": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "......ssmo......",
+        ".....smlhcls....",
+        "....smlhcclms...",
+        "...smlhclbms....",
+        "...smccllbms....",
+        "...omlclbbso....",
+        "....ssmbsso.....",
+        ".....ooso.......",
+        "................",
+        "................",
+        "................",
+        "................"
+      ]
+    }
+  ]
+}

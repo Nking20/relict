@@ -1,0 +1,32 @@
+{
+  "variants": {
+    "facing=north,half=lower": {
+      "model": "relict:block/album_portal"
+    },
+    "facing=north,half=upper": {
+      "model": "relict:block/album_portal"
+    },
+    "facing=east,half=lower": {
+      "model": "relict:block/album_portal",
+      "y": 90
+    },
+    "facing=east,half=upper": {
+      "model": "relict:block/album_portal",
+      "y": 90
+    },
+    "facing=south,half=lower": {
+      "model": "relict:block/album_portal"
+    },
+    "facing=south,half=upper": {
+      "model": "relict:block/album_portal"
+    },
+    "facing=west,half=lower": {
+      "model": "relict:block/album_portal",
+      "y": 90
+    },
+    "facing=west,half=upper": {
+      "model": "relict:block/album_portal",
+      "y": 90
+    }
+  }
+}

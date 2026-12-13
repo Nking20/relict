@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "relict:oak_planks",
+    "relict:classic_birch_planks",
+    "relict:classic_jungle_planks",
+    "relict:potato_planks",
+    "relict:classic_spruce_planks"
+  ]
+}

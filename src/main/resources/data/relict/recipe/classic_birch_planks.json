@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "relict:classic_birch_log"
+    }
+  ],
+  "result": {
+    "id": "relict:classic_birch_planks",
+    "count": 4
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:buttercup"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.moobloom.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.moobloom.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "wheat": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:wheat"
+          ]
+        },
+        "entity": {
+          "type": "relict:moobloom"
+        }
+      }
+    },
+    "shears": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:shears"
+          ]
+        },
+        "entity": {
+          "type": "relict:moobloom"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wheat",
+      "shears"
+    ]
+  ],
+  "parent": "relict:old_world/buttercup"
+}

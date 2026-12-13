@@ -1,0 +1,23 @@
+{
+  "structures": [
+    {
+      "structure": "relict:tutorial_trapdoor_cellar",
+      "weight": 18
+    },
+    {
+      "structure": "relict:tutorial_hill_shrine",
+      "weight": 15
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 10,
+    "separation": 5,
+    "frequency": 0.32,
+    "salt": 15602477,
+    "exclusion_zone": {
+      "other_set": "relict:tutorial_surface_ruins",
+      "chunk_count": 3
+    }
+  }
+}

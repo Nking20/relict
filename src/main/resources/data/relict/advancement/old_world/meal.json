@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:classic_cooked_porkchop"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.meal.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.meal.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "classic_cooked_porkchop": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "relict:classic_cooked_porkchop"
+          ]
+        }
+      }
+    },
+    "classic_cooked_beef": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "relict:classic_cooked_beef"
+          ]
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "classic_cooked_porkchop",
+      "classic_cooked_beef"
+    ]
+  ],
+  "parent": "relict:old_world/crops"
+}

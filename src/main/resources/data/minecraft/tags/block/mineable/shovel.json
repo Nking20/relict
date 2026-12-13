@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "relict:old_soul_sand",
+    "relict:dirt",
+    "relict:dirt_slab",
+    "relict:grass_block",
+    "relict:sand",
+    "relict:gravel",
+    "relict:farmland",
+    "relict:classic_snow",
+    "relict:terre_de_pomme",
+    "relict:peelgrass_block",
+    "relict:corrupted_peelgrass_block",
+    "relict:gravtater",
+    "relict:poison_farmland",
+    "relict:classic_clay",
+    "relict:grass_slab"
+  ]
+}

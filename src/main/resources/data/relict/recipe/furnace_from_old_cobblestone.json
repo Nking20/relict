@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "furnace",
+  "pattern": ["CCC", "C C", "CCC"],
+  "key": { "C": { "item": "relict:cobblestone" } },
+  "result": { "id": "minecraft:furnace", "count": 1 }
+}

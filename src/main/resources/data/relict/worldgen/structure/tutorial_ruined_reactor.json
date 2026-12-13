@@ -1,0 +1,14 @@
+{
+  "type": "relict:tutorial_ruin",
+  "template": "relict:exploration/ruined_reactor",
+  "site": "woods",
+  "biomes": [
+    "relict:old_plains",
+    "relict:old_forest",
+    "relict:old_birch_forest",
+    "relict:old_mountains",
+    "relict:old_snowy_plains"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

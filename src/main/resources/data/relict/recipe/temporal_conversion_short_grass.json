@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "relict.temporal_conversion",
+  "ingredients": [
+    {"type": "neoforge:components", "items": "relict:short_grass", "components": {}, "strict": true},
+    {"type": "neoforge:components", "items": "relict:short_grass", "components": {}, "strict": true},
+    {"type": "neoforge:components", "items": "relict:short_grass", "components": {}, "strict": true},
+    {"type": "neoforge:components", "items": "relict:short_grass", "components": {}, "strict": true},
+    {"type": "neoforge:components", "items": "relict:temporal_dust", "components": {}, "strict": true}
+  ],
+  "result": {"id": "minecraft:short_grass", "count": 4}
+}

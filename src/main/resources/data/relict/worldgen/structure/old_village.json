@@ -1,0 +1,11 @@
+{
+  "type": "relict:old_village",
+  "biomes": [
+    "relict:old_plains",
+    "relict:old_desert",
+    "relict:old_snowy_plains"
+  ],
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

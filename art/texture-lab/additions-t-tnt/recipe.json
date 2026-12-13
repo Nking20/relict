@@ -1,0 +1,110 @@
+{
+  "name": "矿掘 TNT",
+  "kind": "block",
+  "size": 16,
+  "brief": "旧式炸药筒；原生16像素、绿色筒体、可辨认的采矿标记，不使用现代机械装饰。",
+  "palette": {
+    "g": "#4e7950",
+    "h": "#698e50",
+    "s": "#304c38",
+    "d": "#25332c",
+    "w": "#e8dec5",
+    "i": "#bdc8bc",
+    "b": "#695039",
+    "o": "#b8904a"
+  },
+  "candidates": [
+    {
+      "id": "candidate_1",
+      "label": "白带铁镐",
+      "design": "白带铁镐",
+      "pixels": [
+        "hggshggshggshggs",
+        "hggshggshggshggs",
+        "hggshggshggshggs",
+        "hggshggshggshggs",
+        "hggshggshggshggs",
+        "wwwwwwwwwwwwwwww",
+        "wwwwddddddddwwww",
+        "wwwwiiiiiiiiwwww",
+        "wwwwwwwwwbwiwwww",
+        "wwwwwwwwbwwwwwww",
+        "wwwwwwwbwwwwwwww",
+        "wwwwwwbwwwwwwwww",
+        "hggshbgshggshggs",
+        "hggshggshggshggs",
+        "hggshggshggshggs",
+        "hggshggshggshggs"
+      ]
+    },
+    {
+      "id": "candidate_2",
+      "label": "交叉束带",
+      "design": "交叉束带",
+      "pixels": [
+        "ddgshggshggshgdd",
+        "dddshggshggshddd",
+        "hdddhggshggsddds",
+        "hgdddggshggdddgs",
+        "hggdddgshgdddggs",
+        "hggsdwwwwwwdhggs",
+        "hggshwwowwwshggs",
+        "hggshwooowwshggs",
+        "hggshwwoowwshggs",
+        "hggshwwwowwshggs",
+        "hggsdwwwwwwdhggs",
+        "hggdddgshgdddggs",
+        "hgdddggshggdddgs",
+        "hdddhggshggsddds",
+        "dddshggshggshddd",
+        "ddgshggshggshgdd"
+      ]
+    },
+    {
+      "id": "candidate_3",
+      "label": "木匣矿标",
+      "design": "木匣矿标",
+      "pixels": [
+        "bbgshggshggshgbb",
+        "bbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbb",
+        "bbgshggshggshgbb",
+        "bbgshggshggshgbb",
+        "bbgsississishgbb",
+        "bbgsssississhgbb",
+        "bbgssississihgbb",
+        "bbgsississishgbb",
+        "bbgsssississhgbb",
+        "bbgssississihgbb",
+        "bbgshggshggshgbb",
+        "bbgshggshggshgbb",
+        "bbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbb",
+        "bbgshggshggshgbb"
+      ]
+    },
+    {
+      "id": "candidate_4",
+      "label": "双带矿钻",
+      "design": "双带矿钻",
+      "pixels": [
+        "hggshggshggshggs",
+        "hggshggshggshggs",
+        "dddddddddddddddd",
+        "dddddddddddddddd",
+        "hggshggshggshggs",
+        "hggshgwwwwgshggs",
+        "hggshgwowwgshggs",
+        "hggshgwowwgshggs",
+        "hggshgwowwgshggs",
+        "hggshgwowwgshggs",
+        "hggshgwdwwgshggs",
+        "hggshggshggshggs",
+        "dddddddddddddddd",
+        "dddddddddddddddd",
+        "hggshggshggshggs",
+        "hggshggshggshggs"
+      ]
+    }
+  ]
+}

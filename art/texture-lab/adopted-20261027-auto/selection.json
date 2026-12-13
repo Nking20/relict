@@ -1,0 +1,23 @@
+{
+  "selected_by": "Codex",
+  "authorization": "User authorized autonomous selection and replacement during the existing overhaul task.",
+  "integrated_into_mod": true,
+  "selections": [
+    {
+      "asset": "primordial_steel_ingot",
+      "candidate": 2,
+      "source": "../overhaul-20261027-v2/ingot/candidate_2.png",
+      "target": "src/main/resources/assets/relict/textures/item/primordial_steel_ingot.png",
+      "backup": "primordial_steel_ingot.before.png",
+      "reason": "Rectangular billet silhouette with distinct top and side planes; reads as worked metal at inventory size."
+    },
+    {
+      "asset": "primordial_steel_pickaxe",
+      "candidate": 1,
+      "source": "../overhaul-20261027-v2/pickaxe/candidate_1.png",
+      "target": "src/main/resources/assets/relict/textures/item/primordial_steel_pickaxe.png",
+      "backup": "primordial_steel_pickaxe.before.png",
+      "reason": "Classic narrow pick head and brown wooden handle; shared metal palette with the chosen ingot."
+    }
+  ]
+}

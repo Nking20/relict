@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "moisture=0": {
+      "model": "relict:block/poison_farmland"
+    },
+    "moisture=1": {
+      "model": "relict:block/poison_farmland"
+    },
+    "moisture=2": {
+      "model": "relict:block/poison_farmland"
+    },
+    "moisture=3": {
+      "model": "relict:block/poison_farmland"
+    },
+    "moisture=4": {
+      "model": "relict:block/poison_farmland"
+    },
+    "moisture=5": {
+      "model": "relict:block/poison_farmland"
+    },
+    "moisture=6": {
+      "model": "relict:block/poison_farmland"
+    },
+    "moisture=7": {
+      "model": "relict:block/poison_farmland_moist"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [{"item": "minecraft:sponge"}],
+  "result": {"id": "relict:classic_sponge", "count": 1}
+}

@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:old_oak_door"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.village.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.village.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "visit": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "relict:old_world",
+              "structures": [
+                "relict:old_village"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit"
+    ]
+  ],
+  "parent": "relict:old_world/enter",
+  "rewards": {
+    "experience": 10
+  }
+}

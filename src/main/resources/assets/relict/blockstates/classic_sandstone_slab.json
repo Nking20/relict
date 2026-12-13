@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "relict:block/classic_sandstone_slab"
+    },
+    "type=top": {
+      "model": "relict:block/classic_sandstone_slab_top"
+    },
+    "type=double": {
+      "model": "relict:block/classic_sandstone"
+    }
+  }
+}

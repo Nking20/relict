@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "relict:old_stronghold",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 14560473,
+    "spacing": 52,
+    "separation": 24
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RRR",
+    "RRR",
+    "RRR"
+  ],
+  "key": {
+    "R": {
+      "item": "relict:ruby"
+    }
+  },
+  "result": {
+    "id": "relict:ruby_block",
+    "count": 1
+  }
+}

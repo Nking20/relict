@@ -1,0 +1,80 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "up"
+      },
+      "apply": {
+        "model": "relict:block/classic_gear"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "north"
+          },
+          {
+            "north": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "relict:block/classic_gear",
+        "x": 90,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "east"
+          },
+          {
+            "east": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "relict:block/classic_gear_reverse",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "south"
+          },
+          {
+            "south": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "relict:block/classic_gear_reverse",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "west"
+          },
+          {
+            "west": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "relict:block/classic_gear",
+        "x": 90,
+        "y": 270
+      }
+    }
+  ]
+}

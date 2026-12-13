@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "relict:block/moving_piston_item",
+      "x": 180
+    },
+    "facing=up": {
+      "model": "relict:block/moving_piston_item"
+    },
+    "facing=north": {
+      "model": "relict:block/moving_piston_item",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "relict:block/moving_piston_item",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "relict:block/moving_piston_item",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "relict:block/moving_piston_item",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

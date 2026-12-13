@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "relict:classic_lapis_block"
+    }
+  ],
+  "result": {
+    "id": "minecraft:lapis_lazuli",
+    "count": 9
+  }
+}

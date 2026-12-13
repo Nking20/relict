@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_toxic_resin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "relict:toxic_resin"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_toxic_resin"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "relict:lashing_potato"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "relict:classic_birch_planks"
+    }
+  },
+  "result": {
+    "id": "relict:classic_birch_slab",
+    "count": 6
+  }
+}

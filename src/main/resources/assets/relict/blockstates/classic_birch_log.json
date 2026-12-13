@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "relict:block/classic_birch_log"
+    },
+    "axis=x": {
+      "model": "relict:block/classic_birch_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "relict:block/classic_birch_log",
+      "x": 90
+    }
+  }
+}

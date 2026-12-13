@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "relict:block/burnt_out_torch"
+    },
+    "facing=east": {
+      "model": "relict:block/burnt_out_torch_wall"
+    },
+    "facing=north": {
+      "model": "relict:block/burnt_out_torch_wall",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "relict:block/burnt_out_torch_wall",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "relict:block/burnt_out_torch_wall",
+      "y": 180
+    }
+  }
+}

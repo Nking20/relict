@@ -1,0 +1,6 @@
+Unmodified asset: assets/tsitems/textures/block/uptate_block.png
+Source: Tutes & Sweetink's Items 1.2.0beta, NeoForge 1.21.1
+Authors: Tutes_cn, SWEETINK6015
+Source JAR SHA256: 74911267db7cd24efffa3f0689fcede7633a2ca9495e844caa6241f4c956a742
+License declared by source mod: LGPLv3. This PNG retains LGPLv3; it is not relicensed.
+Preferred source is the unchanged PNG itself. Other PRIM files are not derived from tsitems code.

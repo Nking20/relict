@@ -1,0 +1,2475 @@
+[
+  {
+    "tu": 5,
+    "id": "cliff_fortress",
+    "title": "山体堡垒",
+    "anchor": [
+      11,
+      88,
+      -22
+    ],
+    "min": [
+      -56,
+      74,
+      -86
+    ],
+    "max": [
+      44,
+      98,
+      -12
+    ],
+    "priority": "C",
+    "status": "direct_extraction",
+    "gameplay": "主廊、楼梯、书房、床位房、活塞密室和下界门。保留山壁的内嵌布局。",
+    "boundary_note": "保留堡垒主体与机关，天然山体外缘按方框截取。",
+    "markers": [
+      {
+        "xyz": [
+          30,
+          90,
+          -60
+        ],
+        "role": "密室拉杆",
+        "block": "minecraft:lever",
+        "local_xyz": [
+          86,
+          16,
+          26
+        ],
+        "state_properties": {
+          "face": "wall",
+          "facing": "north",
+          "powered": "false"
+        }
+      },
+      {
+        "xyz": [
+          38,
+          85,
+          -63
+        ],
+        "role": "下界门",
+        "block": "minecraft:nether_portal",
+        "local_xyz": [
+          94,
+          11,
+          23
+        ],
+        "state_properties": {
+          "axis": "z"
+        }
+      },
+      {
+        "xyz": [
+          11,
+          88,
+          -22
+        ],
+        "role": "床位房宝箱",
+        "block": "minecraft:chest",
+        "local_xyz": [
+          67,
+          14,
+          64
+        ],
+        "state_properties": {
+          "facing": "south",
+          "type": "single",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    "nbt": "templates/tu5_cliff_fortress.nbt",
+    "size_xyz": [
+      101,
+      25,
+      75
+    ],
+    "data_version": 1631,
+    "materials": {
+      "minecraft:stone": 96263,
+      "minecraft:air": 76161,
+      "minecraft:dirt": 9425,
+      "minecraft:gravel": 2229,
+      "minecraft:grass_block": 1757,
+      "minecraft:stone_bricks": 1259,
+      "minecraft:coal_ore": 1120,
+      "minecraft:stone_slab": 516,
+      "minecraft:oak_leaves": 144,
+      "minecraft:redstone_wire": 76,
+      "minecraft:netherrack": 60,
+      "minecraft:bookshelf": 54,
+      "minecraft:fire": 52,
+      "minecraft:glass": 48,
+      "minecraft:stone_brick_stairs": 46,
+      "minecraft:obsidian": 22,
+      "minecraft:repeater": 19,
+      "minecraft:grass": 15,
+      "minecraft:dandelion": 14,
+      "minecraft:wall_torch": 14,
+      "minecraft:sticky_piston": 10,
+      "minecraft:piston_head": 10,
+      "minecraft:cobblestone": 9,
+      "minecraft:piston": 8,
+      "minecraft:stone_brick_slab": 8,
+      "minecraft:redstone_wall_torch": 6,
+      "minecraft:nether_portal": 6,
+      "minecraft:oak_log": 5,
+      "minecraft:red_bed": 4,
+      "minecraft:lava": 3,
+      "minecraft:water": 3,
+      "minecraft:oak_planks": 2,
+      "minecraft:chest": 2,
+      "minecraft:torch": 2,
+      "minecraft:lever": 1,
+      "minecraft:stone_button": 1,
+      "minecraft:spruce_log": 1
+    },
+    "block_entities": [
+      {
+        "id": "minecraft:chest",
+        "xyz": [
+          36,
+          82,
+          -61
+        ],
+        "items": [
+          {
+            "slot": 0,
+            "id": "minecraft:music_disc_ward",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "minecraft:diamond_shovel",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "minecraft:chest",
+        "xyz": [
+          11,
+          88,
+          -22
+        ],
+        "items": [
+          {
+            "slot": 0,
+            "id": "minecraft:music_disc_blocks",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "minecraft:iron_helmet",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "minecraft:iron_chestplate",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "minecraft:iron_leggings",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:iron_boots",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "minecraft:bed",
+        "xyz": [
+          9,
+          88,
+          -21
+        ]
+      },
+      {
+        "id": "minecraft:bed",
+        "xyz": [
+          9,
+          88,
+          -22
+        ]
+      },
+      {
+        "id": "minecraft:bed",
+        "xyz": [
+          8,
+          88,
+          -21
+        ]
+      },
+      {
+        "id": "minecraft:bed",
+        "xyz": [
+          8,
+          88,
+          -22
+        ]
+      }
+    ],
+    "display_entities": {
+      "minecraft:painting": 1
+    },
+    "sha256": "52bc1e4d30bccd63514fcff929e2b1c43fafac0a87c89b87d74ccb46248ad419"
+  },
+  {
+    "tu": 5,
+    "id": "well_room",
+    "title": "井下密室",
+    "anchor": [
+      -195,
+      56,
+      -36
+    ],
+    "min": [
+      -217,
+      54,
+      -47
+    ],
+    "max": [
+      -183,
+      63,
+      -30
+    ],
+    "priority": "A",
+    "status": "direct_extraction",
+    "gameplay": "水位下的石砖房间和向西北折返的照明通道。",
+    "boundary_note": "下层房间及通道，裁掉相邻村庄建筑。",
+    "markers": [
+      {
+        "xyz": [
+          -195,
+          56,
+          -36
+        ],
+        "role": "房间宝箱",
+        "block": "minecraft:chest",
+        "local_xyz": [
+          22,
+          2,
+          11
+        ],
+        "state_properties": {
+          "facing": "east",
+          "type": "single",
+          "waterlogged": "false"
+        }
+      },
+      {
+        "xyz": [
+          -213,
+          60,
+          -44
+        ],
+        "role": "岸壁一侧的通道墙炬",
+        "block": "minecraft:wall_torch",
+        "local_xyz": [
+          4,
+          6,
+          3
+        ],
+        "state_properties": {
+          "facing": "east"
+        }
+      }
+    ],
+    "nbt": "templates/tu5_well_room.nbt",
+    "size_xyz": [
+      35,
+      10,
+      18
+    ],
+    "data_version": 1631,
+    "materials": {
+      "minecraft:water": 4121,
+      "minecraft:stone": 775,
+      "minecraft:air": 370,
+      "minecraft:stone_bricks": 341,
+      "minecraft:dirt": 240,
+      "minecraft:oak_planks": 184,
+      "minecraft:petrified_oak_slab": 135,
+      "minecraft:sand": 75,
+      "minecraft:grass_block": 21,
+      "minecraft:clay": 10,
+      "minecraft:oak_log": 8,
+      "minecraft:wall_torch": 7,
+      "minecraft:stone_brick_stairs": 6,
+      "minecraft:coal_ore": 5,
+      "minecraft:chest": 1,
+      "minecraft:stone_slab": 1
+    },
+    "block_entities": [
+      {
+        "id": "minecraft:chest",
+        "xyz": [
+          -195,
+          56,
+          -36
+        ],
+        "items": [
+          {
+            "slot": 0,
+            "id": "minecraft:music_disc_chirp",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "minecraft:golden_helmet",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "minecraft:golden_chestplate",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "minecraft:golden_leggings",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:golden_boots",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "display_entities": {},
+    "sha256": "826b7ec5448484a7c7ecdebd893df2b008817a22275835e571b1c0795902ea73"
+  },
+  {
+    "tu": 5,
+    "id": "tree_stash",
+    "title": "古树藏匿点",
+    "anchor": [
+      166,
+      85,
+      -164
+    ],
+    "min": [
+      165,
+      76,
+      -181
+    ],
+    "max": [
+      188,
+      93,
+      -154
+    ],
+    "priority": "B",
+    "status": "direct_extraction",
+    "gameplay": "树干外的梯道、树冠夹层、顶部木板般的石化橡木台阶平台。",
+    "boundary_note": "文献定位点与存档实箱相差 8 格东、6 格北。裁切范围含树冠邻接植被。",
+    "markers": [
+      {
+        "xyz": [
+          177,
+          77,
+          -170
+        ],
+        "role": "树干梯道底端",
+        "block": "minecraft:ladder",
+        "local_xyz": [
+          12,
+          1,
+          11
+        ],
+        "state_properties": {
+          "facing": "north"
+        }
+      },
+      {
+        "xyz": [
+          174,
+          85,
+          -170
+        ],
+        "role": "实箱位置",
+        "block": "minecraft:chest",
+        "local_xyz": [
+          9,
+          9,
+          11
+        ],
+        "state_properties": {
+          "facing": "east",
+          "type": "single"
+        }
+      },
+      {
+        "xyz": [
+          177,
+          92,
+          -167
+        ],
+        "role": "树上平台火把",
+        "block": "minecraft:torch",
+        "local_xyz": [
+          12,
+          16,
+          14
+        ],
+        "state_properties": {}
+      }
+    ],
+    "nbt": "templates/tu5_tree_stash.nbt",
+    "size_xyz": [
+      24,
+      18,
+      28
+    ],
+    "data_version": 1631,
+    "materials": {
+      "minecraft:air": 9087,
+      "minecraft:oak_leaves": 1893,
+      "minecraft:grass_block": 510,
+      "minecraft:dirt": 201,
+      "minecraft:oak_log": 185,
+      "minecraft:birch_leaves": 85,
+      "minecraft:grass": 64,
+      "minecraft:petrified_oak_slab": 38,
+      "minecraft:ladder": 16,
+      "minecraft:birch_log": 12,
+      "minecraft:torch": 4,
+      "minecraft:chest": 1
+    },
+    "block_entities": [
+      {
+        "id": "minecraft:chest",
+        "xyz": [
+          174,
+          85,
+          -170
+        ],
+        "items": [
+          {
+            "slot": 0,
+            "id": "minecraft:music_disc_mellohi",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "minecraft:diamond_axe",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "display_entities": {},
+    "sha256": "03bd068cae1c53efacc6cee80c67453d96b8eb5ae3b1fae17ad610a43daa762b"
+  },
+  {
+    "tu": 9,
+    "id": "mining_shelter",
+    "title": "废弃采矿庇护所",
+    "anchor": [
+      106,
+      74,
+      165
+    ],
+    "min": [
+      103,
+      72,
+      160
+    ],
+    "max": [
+      121,
+      82,
+      172
+    ],
+    "priority": "B",
+    "status": "direct_extraction",
+    "gameplay": "城墙边的小庇护所，保留墙炬、走道与相连门洞。",
+    "boundary_note": "只保留庇护所所在的城墙局部。独立花园里的另一只宝箱排除。",
+    "markers": [
+      {
+        "xyz": [
+          105,
+          75,
+          164
+        ],
+        "role": "内侧照明",
+        "block": "minecraft:wall_torch",
+        "local_xyz": [
+          2,
+          3,
+          4
+        ],
+        "state_properties": {
+          "facing": "south"
+        }
+      },
+      {
+        "xyz": [
+          106,
+          74,
+          165
+        ],
+        "role": "庇护所宝箱",
+        "block": "minecraft:chest",
+        "local_xyz": [
+          3,
+          2,
+          5
+        ],
+        "state_properties": {
+          "facing": "east",
+          "type": "single",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    "nbt": "templates/tu9_mining_shelter.nbt",
+    "size_xyz": [
+      19,
+      11,
+      13
+    ],
+    "data_version": 1631,
+    "materials": {
+      "minecraft:air": 1449,
+      "minecraft:stone": 446,
+      "minecraft:cobblestone": 297,
+      "minecraft:dirt": 283,
+      "minecraft:grass_block": 144,
+      "minecraft:grass": 23,
+      "minecraft:stone_bricks": 22,
+      "minecraft:stone_slab": 19,
+      "minecraft:oak_planks": 15,
+      "minecraft:gravel": 6,
+      "minecraft:wall_torch": 4,
+      "minecraft:infested_stone_bricks": 4,
+      "minecraft:netherrack": 2,
+      "minecraft:fire": 2,
+      "minecraft:chest": 1
+    },
+    "block_entities": [
+      {
+        "id": "minecraft:chest",
+        "xyz": [
+          106,
+          74,
+          165
+        ],
+        "items": [
+          {
+            "slot": 0,
+            "id": "minecraft:music_disc_13",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "minecraft:jukebox",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "minecraft:bow",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "minecraft:arrow",
+            "count": 20
+          }
+        ]
+      }
+    ],
+    "display_entities": {},
+    "sha256": "58485660b7795e1fa221252a40924531f0d2d38b453d6b03aa7ae2585e3e11dd"
+  },
+  {
+    "tu": 9,
+    "id": "trapdoor_cellar",
+    "title": "活板门地下室",
+    "anchor": [
+      -42,
+      56,
+      247
+    ],
+    "min": [
+      -46,
+      54,
+      243
+    ],
+    "max": [
+      -35,
+      71,
+      254
+    ],
+    "priority": "A",
+    "status": "direct_extraction",
+    "gameplay": "小屋入口通向室内活板门，梯道下接石砖房。保留小屋、烟囱和地下室。",
+    "boundary_note": "建筑外围留一格上下文。",
+    "markers": [
+      {
+        "xyz": [
+          -37,
+          63,
+          248
+        ],
+        "role": "小屋门",
+        "block": "minecraft:oak_door",
+        "local_xyz": [
+          9,
+          9,
+          5
+        ],
+        "state_properties": {
+          "facing": "west",
+          "half": "lower",
+          "hinge": "left",
+          "open": "false",
+          "powered": "true"
+        }
+      },
+      {
+        "xyz": [
+          -39,
+          63,
+          252
+        ],
+        "role": "室内活板门",
+        "block": "minecraft:oak_trapdoor",
+        "local_xyz": [
+          7,
+          9,
+          9
+        ],
+        "state_properties": {
+          "facing": "north",
+          "half": "bottom",
+          "open": "true",
+          "powered": "false",
+          "waterlogged": "false"
+        }
+      },
+      {
+        "xyz": [
+          -39,
+          56,
+          252
+        ],
+        "role": "梯道底端",
+        "block": "minecraft:ladder",
+        "local_xyz": [
+          7,
+          2,
+          9
+        ],
+        "state_properties": {
+          "facing": "south",
+          "waterlogged": "false"
+        }
+      },
+      {
+        "xyz": [
+          -42,
+          56,
+          247
+        ],
+        "role": "地下室宝箱",
+        "block": "minecraft:chest",
+        "local_xyz": [
+          4,
+          2,
+          4
+        ],
+        "state_properties": {
+          "facing": "south",
+          "type": "single",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    "nbt": "templates/tu9_trapdoor_cellar.nbt",
+    "size_xyz": [
+      12,
+      18,
+      12
+    ],
+    "data_version": 1631,
+    "materials": {
+      "minecraft:air": 1080,
+      "minecraft:stone": 512,
+      "minecraft:dirt": 362,
+      "minecraft:oak_planks": 117,
+      "minecraft:stone_bricks": 86,
+      "minecraft:oak_stairs": 77,
+      "minecraft:gravel": 73,
+      "minecraft:cobblestone": 70,
+      "minecraft:grass_block": 59,
+      "minecraft:oak_log": 32,
+      "minecraft:mossy_stone_bricks": 27,
+      "minecraft:glass_pane": 20,
+      "minecraft:cracked_stone_bricks": 16,
+      "minecraft:coal_ore": 12,
+      "minecraft:mossy_cobblestone": 7,
+      "minecraft:wall_torch": 7,
+      "minecraft:ladder": 7,
+      "minecraft:bookshelf": 6,
+      "minecraft:vine": 6,
+      "minecraft:water": 3,
+      "minecraft:grass": 3,
+      "minecraft:red_bed": 2,
+      "minecraft:oak_door": 2,
+      "minecraft:chest": 1,
+      "minecraft:crafting_table": 1,
+      "minecraft:furnace": 1,
+      "minecraft:oak_fence": 1,
+      "minecraft:oak_trapdoor": 1,
+      "minecraft:oak_pressure_plate": 1
+    },
+    "block_entities": [
+      {
+        "id": "minecraft:bed",
+        "xyz": [
+          -38,
+          63,
+          246
+        ]
+      },
+      {
+        "id": "minecraft:bed",
+        "xyz": [
+          -38,
+          63,
+          245
+        ]
+      },
+      {
+        "id": "minecraft:chest",
+        "xyz": [
+          -42,
+          56,
+          247
+        ],
+        "items": [
+          {
+            "slot": 0,
+            "id": "minecraft:music_disc_cat",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "minecraft:iron_boots",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "minecraft:furnace",
+        "xyz": [
+          -44,
+          63,
+          249
+        ]
+      }
+    ],
+    "display_entities": {},
+    "sha256": "2cc14feaef6f4a8e41ff8ba0d06d87c5a622fe238276118b0f2ab98eeead40be"
+  },
+  {
+    "tu": 12,
+    "id": "lava_mechanism",
+    "title": "岩浆机关洞穴",
+    "anchor": [
+      -205,
+      63,
+      -41
+    ],
+    "min": [
+      -208,
+      59,
+      -57
+    ],
+    "max": [
+      -185,
+      68,
+      -37
+    ],
+    "priority": "A",
+    "status": "direct_extraction",
+    "gameplay": "入口拉杆连到岩浆下红石。保留 6 个黏性活塞、24 格红石线、5 个中继器和渡岩浆路线。",
+    "boundary_note": "按保存状态提取，机关线路有方块证据，未模拟通电运行。",
+    "markers": [
+      {
+        "xyz": [
+          -190,
+          63,
+          -54
+        ],
+        "role": "入口拉杆",
+        "block": "minecraft:lever",
+        "local_xyz": [
+          18,
+          4,
+          3
+        ],
+        "state_properties": {
+          "face": "wall",
+          "facing": "east",
+          "powered": "false"
+        }
+      },
+      {
+        "xyz": [
+          -200,
+          60,
+          -41
+        ],
+        "role": "路线末端黏性活塞",
+        "block": "minecraft:sticky_piston",
+        "local_xyz": [
+          8,
+          1,
+          16
+        ],
+        "state_properties": {
+          "extended": "false",
+          "facing": "up"
+        }
+      },
+      {
+        "xyz": [
+          -205,
+          63,
+          -41
+        ],
+        "role": "洞底宝箱",
+        "block": "minecraft:chest",
+        "local_xyz": [
+          3,
+          4,
+          16
+        ],
+        "state_properties": {
+          "facing": "east",
+          "type": "single"
+        }
+      }
+    ],
+    "nbt": "templates/tu12_lava_mechanism.nbt",
+    "size_xyz": [
+      24,
+      10,
+      21
+    ],
+    "data_version": 1631,
+    "materials": {
+      "minecraft:stone": 2261,
+      "minecraft:air": 1742,
+      "minecraft:dirt": 470,
+      "minecraft:grass_block": 222,
+      "minecraft:sand": 91,
+      "minecraft:lava": 81,
+      "minecraft:gravel": 54,
+      "minecraft:grass": 36,
+      "minecraft:redstone_wire": 24,
+      "minecraft:water": 14,
+      "minecraft:coal_ore": 12,
+      "minecraft:chiseled_stone_bricks": 6,
+      "minecraft:sticky_piston": 6,
+      "minecraft:sandstone": 5,
+      "minecraft:repeater": 5,
+      "minecraft:iron_ore": 4,
+      "minecraft:torch": 3,
+      "minecraft:bricks": 1,
+      "minecraft:lever": 1,
+      "minecraft:chest": 1,
+      "minecraft:wall_torch": 1
+    },
+    "block_entities": [
+      {
+        "id": "minecraft:chest",
+        "xyz": [
+          -205,
+          63,
+          -41
+        ],
+        "items": [
+          {
+            "slot": 0,
+            "id": "minecraft:music_disc_mellohi",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "minecraft:iron_sword",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "display_entities": {},
+    "sha256": "a0c039868e51cfeeba1c7d6336304e13cc567c1da1976b69b99bf606825c383a"
+  },
+  {
+    "tu": 12,
+    "id": "lake_cave",
+    "title": "湖底洞穴",
+    "anchor": [
+      0,
+      54,
+      153
+    ],
+    "min": [
+      -10,
+      51,
+      135
+    ],
+    "max": [
+      9,
+      70,
+      156
+    ],
+    "priority": "A",
+    "status": "direct_extraction",
+    "gameplay": "湖面小亭、竖向联通、石砖楼梯和水下主室。",
+    "boundary_note": "截取小亭和连续的主室。更深的离散石砖不在本模板。",
+    "markers": [
+      {
+        "xyz": [
+          -2,
+          65,
+          137
+        ],
+        "role": "湖面小亭萤石",
+        "block": "minecraft:glowstone",
+        "local_xyz": [
+          8,
+          14,
+          2
+        ],
+        "state_properties": {}
+      },
+      {
+        "xyz": [
+          0,
+          53,
+          149
+        ],
+        "role": "主室楼梯",
+        "block": "minecraft:stone_brick_stairs",
+        "local_xyz": [
+          10,
+          2,
+          14
+        ],
+        "state_properties": {
+          "facing": "south",
+          "half": "bottom",
+          "shape": "straight"
+        }
+      },
+      {
+        "xyz": [
+          0,
+          54,
+          153
+        ],
+        "role": "主室宝箱",
+        "block": "minecraft:chest",
+        "local_xyz": [
+          10,
+          3,
+          18
+        ],
+        "state_properties": {
+          "facing": "north",
+          "type": "single"
+        }
+      }
+    ],
+    "nbt": "templates/tu12_lake_cave.nbt",
+    "size_xyz": [
+      20,
+      20,
+      22
+    ],
+    "data_version": 1631,
+    "materials": {
+      "minecraft:air": 3975,
+      "minecraft:stone": 1353,
+      "minecraft:water": 1029,
+      "minecraft:dirt": 871,
+      "minecraft:sand": 562,
+      "minecraft:stone_bricks": 373,
+      "minecraft:vine": 160,
+      "minecraft:stone_brick_stairs": 112,
+      "minecraft:mossy_stone_bricks": 94,
+      "minecraft:cracked_stone_bricks": 80,
+      "minecraft:coal_ore": 74,
+      "minecraft:chiseled_stone_bricks": 43,
+      "minecraft:iron_ore": 27,
+      "minecraft:gravel": 26,
+      "minecraft:wall_torch": 8,
+      "minecraft:glowstone": 8,
+      "minecraft:clay": 4,
+      "minecraft:chest": 1
+    },
+    "block_entities": [
+      {
+        "id": "minecraft:chest",
+        "xyz": [
+          0,
+          54,
+          153
+        ],
+        "items": [
+          {
+            "slot": 0,
+            "id": "minecraft:music_disc_blocks",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "minecraft:iron_helmet",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "display_entities": {},
+    "sha256": "48eb98a9e558cb1214ba10207b08e42fa663f4f65bf8cadb7f75bc19de098ba8"
+  },
+  {
+    "tu": 12,
+    "id": "spider_lair",
+    "title": "蜘蛛巢穴",
+    "anchor": [
+      367,
+      75,
+      -57
+    ],
+    "min": [
+      347,
+      68,
+      -70
+    ],
+    "max": [
+      381,
+      83,
+      -52
+    ],
+    "priority": "A",
+    "status": "direct_extraction",
+    "gameplay": "山洞横向通道密布蛛网，中心保存蜘蛛刷怪笼及宝箱。",
+    "boundary_note": "保留蛛网覆盖范围与两端洞缘。天然洞口在方框外仍可能延伸。",
+    "markers": [
+      {
+        "xyz": [
+          365,
+          74,
+          -57
+        ],
+        "role": "蜘蛛刷怪笼",
+        "block": "minecraft:spawner",
+        "local_xyz": [
+          18,
+          6,
+          13
+        ],
+        "state_properties": {}
+      },
+      {
+        "xyz": [
+          367,
+          75,
+          -57
+        ],
+        "role": "巢穴宝箱",
+        "block": "minecraft:chest",
+        "local_xyz": [
+          20,
+          7,
+          13
+        ],
+        "state_properties": {
+          "facing": "west",
+          "type": "single"
+        }
+      }
+    ],
+    "nbt": "templates/tu12_spider_lair.nbt",
+    "size_xyz": [
+      35,
+      16,
+      19
+    ],
+    "data_version": 1631,
+    "materials": {
+      "minecraft:air": 4801,
+      "minecraft:stone": 3730,
+      "minecraft:dirt": 1248,
+      "minecraft:grass_block": 606,
+      "minecraft:cobweb": 137,
+      "minecraft:coal_ore": 60,
+      "minecraft:grass": 34,
+      "minecraft:gravel": 19,
+      "minecraft:dandelion": 3,
+      "minecraft:spawner": 1,
+      "minecraft:chest": 1
+    },
+    "block_entities": [
+      {
+        "id": "minecraft:chest",
+        "xyz": [
+          367,
+          75,
+          -57
+        ],
+        "items": [
+          {
+            "slot": 0,
+            "id": "minecraft:music_disc_11",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "minecraft:bow",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "minecraft:mob_spawner",
+        "xyz": [
+          365,
+          74,
+          -57
+        ],
+        "spawn_data": "{id:\"minecraft:spider\"}"
+      }
+    ],
+    "display_entities": {},
+    "sha256": "6905406bce5befe0ce0f7cdc8c0b2563396355cd207eb653aea950296b71b8ff"
+  },
+  {
+    "tu": 14,
+    "id": "swamp_ruins",
+    "title": "沼泽遗迹",
+    "anchor": [
+      -15,
+      63,
+      -371
+    ],
+    "min": [
+      -20,
+      61,
+      -376
+    ],
+    "max": [
+      4,
+      68,
+      -352
+    ],
+    "priority": "B",
+    "status": "direct_extraction",
+    "gameplay": "地表低矮、分散的苔石砖残墙或基座。中心萤石和边缘宝箱构成探索提示。",
+    "boundary_note": "选区覆盖全部已识别的苔石砖遗迹。",
+    "markers": [
+      {
+        "xyz": [
+          -8,
+          63,
+          -364
+        ],
+        "role": "遗迹中心萤石",
+        "block": "minecraft:glowstone",
+        "local_xyz": [
+          12,
+          2,
+          12
+        ],
+        "state_properties": {}
+      },
+      {
+        "xyz": [
+          -15,
+          63,
+          -371
+        ],
+        "role": "遗迹宝箱",
+        "block": "minecraft:chest",
+        "local_xyz": [
+          5,
+          2,
+          5
+        ],
+        "state_properties": {
+          "facing": "east",
+          "type": "single"
+        }
+      }
+    ],
+    "nbt": "templates/tu14_swamp_ruins.nbt",
+    "size_xyz": [
+      25,
+      8,
+      25
+    ],
+    "data_version": 1631,
+    "materials": {
+      "minecraft:air": 3392,
+      "minecraft:dirt": 672,
+      "minecraft:grass_block": 565,
+      "minecraft:vine": 189,
+      "minecraft:mossy_stone_bricks": 104,
+      "minecraft:oak_leaves": 45,
+      "minecraft:grass": 14,
+      "minecraft:gravel": 11,
+      "minecraft:water": 5,
+      "minecraft:sand": 1,
+      "minecraft:chest": 1,
+      "minecraft:glowstone": 1
+    },
+    "block_entities": [
+      {
+        "id": "minecraft:chest",
+        "xyz": [
+          -15,
+          63,
+          -371
+        ],
+        "items": [
+          {
+            "slot": 0,
+            "id": "minecraft:music_disc_ward",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "minecraft:iron_pickaxe",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "display_entities": {},
+    "sha256": "018659b143844073433c40c9c90d57203ec9c817be418f2994bee24c1a5e2e24"
+  },
+  {
+    "tu": 14,
+    "id": "hill_shrine",
+    "title": "山丘神龛",
+    "anchor": [
+      0,
+      51,
+      344
+    ],
+    "min": [
+      -8,
+      49,
+      321
+    ],
+    "max": [
+      8,
+      71,
+      347
+    ],
+    "priority": "A",
+    "status": "direct_extraction",
+    "gameplay": "坡面神龛由石英柱和石砖标示，阶梯不断下降到山内的宝箱房。",
+    "boundary_note": "保留正面门廊、阶梯、室内照明和最下层房间。",
+    "markers": [
+      {
+        "xyz": [
+          -2,
+          62,
+          327
+        ],
+        "role": "门廊石英柱",
+        "block": "minecraft:quartz_pillar",
+        "local_xyz": [
+          6,
+          13,
+          6
+        ],
+        "state_properties": {
+          "axis": "y"
+        }
+      },
+      {
+        "xyz": [
+          0,
+          51,
+          339
+        ],
+        "role": "向内台阶",
+        "block": "minecraft:stone_brick_stairs",
+        "local_xyz": [
+          8,
+          2,
+          18
+        ],
+        "state_properties": {
+          "facing": "north",
+          "half": "bottom",
+          "shape": "straight"
+        }
+      },
+      {
+        "xyz": [
+          0,
+          51,
+          344
+        ],
+        "role": "内室宝箱",
+        "block": "minecraft:chest",
+        "local_xyz": [
+          8,
+          2,
+          23
+        ],
+        "state_properties": {
+          "facing": "north",
+          "type": "single"
+        }
+      }
+    ],
+    "nbt": "templates/tu14_hill_shrine.nbt",
+    "size_xyz": [
+      17,
+      23,
+      27
+    ],
+    "data_version": 1631,
+    "materials": {
+      "minecraft:stone": 6886,
+      "minecraft:air": 1176,
+      "minecraft:dirt": 1134,
+      "minecraft:stone_bricks": 408,
+      "minecraft:grass_block": 160,
+      "minecraft:coal_ore": 123,
+      "minecraft:oak_leaves": 95,
+      "minecraft:vine": 80,
+      "minecraft:sand": 77,
+      "minecraft:gravel": 70,
+      "minecraft:chiseled_stone_bricks": 57,
+      "minecraft:water": 51,
+      "minecraft:mossy_stone_bricks": 44,
+      "minecraft:stone_brick_stairs": 43,
+      "minecraft:iron_ore": 40,
+      "minecraft:grass": 39,
+      "minecraft:cracked_stone_bricks": 18,
+      "minecraft:wall_torch": 13,
+      "minecraft:quartz_pillar": 12,
+      "minecraft:jungle_log": 9,
+      "minecraft:clay": 9,
+      "minecraft:jungle_leaves": 5,
+      "minecraft:fern": 5,
+      "minecraft:torch": 2,
+      "minecraft:chest": 1
+    },
+    "block_entities": [
+      {
+        "id": "minecraft:chest",
+        "xyz": [
+          0,
+          51,
+          344
+        ],
+        "items": [
+          {
+            "slot": 0,
+            "id": "minecraft:music_disc_strad",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "minecraft:iron_axe",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "display_entities": {},
+    "sha256": "68d97bff42fdd7bceaec24f48b37a0a6ac1abfa1e31663747e46d2640f3489cf"
+  },
+  {
+    "tu": 19,
+    "id": "waterfall_cavern",
+    "title": "瀑布秘密洞穴",
+    "anchor": [
+      130,
+      59,
+      -182
+    ],
+    "min": [
+      122,
+      58,
+      -185
+    ],
+    "max": [
+      141,
+      70,
+      -166
+    ],
+    "priority": "A",
+    "status": "direct_extraction",
+    "gameplay": "瀑布水帘旁的窄折道下降到自然岩洞，小室内有墙炬和宝箱。",
+    "boundary_note": "保留水帘和洞室相接处，未纳入远处港口或流域。",
+    "markers": [
+      {
+        "xyz": [
+          130,
+          61,
+          -182
+        ],
+        "role": "洞内墙炬",
+        "block": "minecraft:wall_torch",
+        "local_xyz": [
+          8,
+          3,
+          3
+        ],
+        "state_properties": {
+          "facing": "east"
+        }
+      },
+      {
+        "xyz": [
+          130,
+          59,
+          -182
+        ],
+        "role": "洞内宝箱",
+        "block": "minecraft:chest",
+        "local_xyz": [
+          8,
+          1,
+          3
+        ],
+        "state_properties": {
+          "facing": "east",
+          "type": "single",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    "nbt": "templates/tu19_waterfall_cavern.nbt",
+    "size_xyz": [
+      20,
+      13,
+      20
+    ],
+    "data_version": 1631,
+    "materials": {
+      "minecraft:stone": 1809,
+      "minecraft:air": 1398,
+      "minecraft:dirt": 1226,
+      "minecraft:water": 316,
+      "minecraft:grass_block": 217,
+      "minecraft:oak_leaves": 70,
+      "minecraft:grass": 61,
+      "minecraft:coal_ore": 48,
+      "minecraft:gravel": 24,
+      "minecraft:iron_ore": 12,
+      "minecraft:oak_log": 12,
+      "minecraft:poppy": 3,
+      "minecraft:dandelion": 2,
+      "minecraft:chest": 1,
+      "minecraft:wall_torch": 1
+    },
+    "block_entities": [
+      {
+        "id": "minecraft:chest",
+        "xyz": [
+          130,
+          59,
+          -182
+        ],
+        "items": [
+          {
+            "slot": 0,
+            "id": "minecraft:music_disc_stal",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "display_entities": {},
+    "sha256": "abc00a4314375a070b136a1c9160392a9f10e6edc67a2f5d841c9fbe21d8b3b2"
+  },
+  {
+    "tu": 46,
+    "id": "vine_tower",
+    "title": "藤蔓废塔及地下洞穴",
+    "anchor": [
+      140,
+      36,
+      -111
+    ],
+    "min": [
+      109,
+      33,
+      -147
+    ],
+    "max": [
+      167,
+      125,
+      -104
+    ],
+    "priority": "C",
+    "status": "direct_extraction",
+    "gameplay": "藤蔓圆塔、高位房间、通向地下的石梯、地狱砖桥、地狱疣房、岩浆和下界门都保留。",
+    "boundary_note": "完整主塔与地下人工核心，裁切外围自然山体。适合优先研究地下段。",
+    "markers": [
+      {
+        "xyz": [
+          126,
+          50,
+          -120
+        ],
+        "role": "地下下界门",
+        "block": "minecraft:nether_portal",
+        "local_xyz": [
+          17,
+          17,
+          27
+        ],
+        "state_properties": {
+          "axis": "z"
+        }
+      },
+      {
+        "xyz": [
+          140,
+          36,
+          -111
+        ],
+        "role": "桥下宝箱",
+        "block": "minecraft:chest",
+        "local_xyz": [
+          31,
+          3,
+          36
+        ],
+        "state_properties": {
+          "facing": "north",
+          "type": "single",
+          "waterlogged": "false"
+        }
+      },
+      {
+        "xyz": [
+          143,
+          117,
+          -124
+        ],
+        "role": "废塔高层宝箱",
+        "block": "minecraft:chest",
+        "local_xyz": [
+          34,
+          84,
+          23
+        ],
+        "state_properties": {
+          "facing": "east",
+          "type": "single",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    "nbt": "templates/tu46_vine_tower.nbt",
+    "size_xyz": [
+      59,
+      93,
+      44
+    ],
+    "data_version": 1631,
+    "materials": {
+      "minecraft:air": 140785,
+      "minecraft:stone": 62071,
+      "minecraft:dirt": 7705,
+      "minecraft:netherrack": 5568,
+      "minecraft:granite": 3287,
+      "minecraft:diorite": 3172,
+      "minecraft:andesite": 3022,
+      "minecraft:oak_leaves": 2080,
+      "minecraft:stone_bricks": 2012,
+      "minecraft:grass_block": 1979,
+      "minecraft:nether_bricks": 1443,
+      "minecraft:gravel": 1431,
+      "minecraft:vine": 1431,
+      "minecraft:water": 1166,
+      "minecraft:coal_ore": 854,
+      "minecraft:stone_brick_stairs": 519,
+      "minecraft:stone_brick_slab": 396,
+      "minecraft:iron_ore": 377,
+      "minecraft:oak_log": 330,
+      "minecraft:spruce_leaves": 269,
+      "minecraft:cobblestone": 262,
+      "minecraft:chiseled_stone_bricks": 120,
+      "minecraft:snow": 110,
+      "minecraft:nether_brick_fence": 106,
+      "minecraft:cobblestone_wall": 103,
+      "minecraft:cracked_stone_bricks": 96,
+      "minecraft:grass": 94,
+      "minecraft:infested_stone": 69,
+      "minecraft:nether_brick_slab": 64,
+      "minecraft:nether_brick_stairs": 62,
+      "minecraft:soul_sand": 58,
+      "minecraft:dark_oak_leaves": 49,
+      "minecraft:glowstone": 48,
+      "minecraft:lava": 44,
+      "minecraft:birch_leaves": 32,
+      "minecraft:spruce_log": 32,
+      "minecraft:nether_wart": 29,
+      "minecraft:fire": 21,
+      "minecraft:nether_quartz_ore": 21,
+      "minecraft:obsidian": 18,
+      "minecraft:red_nether_bricks": 16,
+      "minecraft:nether_portal": 12,
+      "minecraft:dandelion": 11,
+      "minecraft:blue_orchid": 8,
+      "minecraft:tall_grass": 8,
+      "minecraft:wall_torch": 6,
+      "minecraft:mossy_stone_bricks": 6,
+      "minecraft:birch_log": 5,
+      "minecraft:iron_bars": 4,
+      "minecraft:grass_path": 4,
+      "minecraft:spruce_slab": 4,
+      "minecraft:spruce_planks": 4,
+      "minecraft:oxeye_daisy": 2,
+      "minecraft:chest": 2,
+      "minecraft:oak_stairs": 1
+    },
+    "block_entities": [
+      {
+        "id": "minecraft:chest",
+        "xyz": [
+          143,
+          117,
+          -124
+        ],
+        "items": [
+          {
+            "slot": 0,
+            "id": "minecraft:diamond_sword",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:leather",
+            "count": 1
+          },
+          {
+            "slot": 13,
+            "id": "minecraft:coal",
+            "count": 7
+          },
+          {
+            "slot": 19,
+            "id": "minecraft:golden_carrot",
+            "count": 1
+          },
+          {
+            "slot": 23,
+            "id": "minecraft:diamond",
+            "count": 2
+          },
+          {
+            "slot": 26,
+            "id": "minecraft:enchanted_book",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "minecraft:chest",
+        "xyz": [
+          140,
+          36,
+          -111
+        ],
+        "items": [
+          {
+            "slot": 13,
+            "id": "minecraft:music_disc_11",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "display_entities": {},
+    "sha256": "0c0042b779b33645cff2937a4430e3929518b3f35402c5e20226111339b32f8d"
+  },
+  {
+    "tu": 69,
+    "id": "cave_shrine",
+    "title": "洞穴神龛",
+    "anchor": [
+      -176,
+      45,
+      -166
+    ],
+    "min": [
+      -185,
+      43,
+      -177
+    ],
+    "max": [
+      -163,
+      52,
+      -154
+    ],
+    "priority": "A",
+    "status": "direct_extraction",
+    "gameplay": "天然石室中心是一处由灵魂沙、铁栅栏、圆石和石砖台阶组成的小神龛。",
+    "boundary_note": "定位点在神龛西侧。没有找到宝箱或可确认的触发机关。",
+    "markers": [
+      {
+        "xyz": [
+          -173,
+          44,
+          -166
+        ],
+        "role": "神龛中心基底",
+        "block": "minecraft:netherrack",
+        "local_xyz": [
+          12,
+          1,
+          11
+        ],
+        "state_properties": {}
+      },
+      {
+        "xyz": [
+          -175,
+          45,
+          -167
+        ],
+        "role": "外围铁栅栏",
+        "block": "minecraft:iron_bars",
+        "local_xyz": [
+          10,
+          2,
+          10
+        ],
+        "state_properties": {
+          "east": "false",
+          "north": "true",
+          "south": "false",
+          "waterlogged": "false",
+          "west": "false"
+        }
+      }
+    ],
+    "nbt": "templates/tu69_cave_shrine.nbt",
+    "size_xyz": [
+      23,
+      10,
+      24
+    ],
+    "data_version": 1631,
+    "materials": {
+      "minecraft:stone": 2760,
+      "minecraft:air": 1713,
+      "minecraft:granite": 311,
+      "minecraft:diorite": 247,
+      "minecraft:andesite": 190,
+      "minecraft:coal_ore": 102,
+      "minecraft:gravel": 55,
+      "minecraft:dirt": 49,
+      "minecraft:iron_ore": 36,
+      "minecraft:soul_sand": 34,
+      "minecraft:iron_bars": 8,
+      "minecraft:stone_brick_slab": 8,
+      "minecraft:cobblestone": 5,
+      "minecraft:netherrack": 1,
+      "minecraft:fire": 1
+    },
+    "block_entities": [],
+    "display_entities": {},
+    "sha256": "733304eb25cad8f36cd839fe1c81ac631c733f73203812cf77404364561e25a0"
+  },
+  {
+    "tu": 69,
+    "id": "buried_tower",
+    "title": "被掩埋的旧塔",
+    "anchor": [
+      342,
+      3,
+      356
+    ],
+    "min": [
+      299,
+      1,
+      323
+    ],
+    "max": [
+      364,
+      85,
+      363
+    ],
+    "priority": "C",
+    "status": "direct_extraction",
+    "gameplay": "地下圆塔楼层、石阶、地狱砖桥、下界门和地下种植区。保留埋没环境和旧洞室。",
+    "boundary_note": "与 TU46 对应节点有相同的坐标平移，但塔体、填埋和周围地下区已改动。范围聚焦塔体与主洞，裁掉西侧其他洞段。",
+    "markers": [
+      {
+        "xyz": [
+          328,
+          17,
+          347
+        ],
+        "role": "埋在地下的下界门",
+        "block": "minecraft:nether_portal",
+        "local_xyz": [
+          29,
+          16,
+          24
+        ],
+        "state_properties": {
+          "axis": "z"
+        }
+      },
+      {
+        "xyz": [
+          342,
+          3,
+          356
+        ],
+        "role": "原桥下对应宝箱",
+        "block": "minecraft:chest",
+        "local_xyz": [
+          43,
+          2,
+          33
+        ],
+        "state_properties": {
+          "facing": "north",
+          "type": "single",
+          "waterlogged": "false"
+        }
+      },
+      {
+        "xyz": [
+          341,
+          16,
+          339
+        ],
+        "role": "附加洞室宝箱",
+        "block": "minecraft:chest",
+        "local_xyz": [
+          42,
+          15,
+          16
+        ],
+        "state_properties": {
+          "facing": "south",
+          "type": "single",
+          "waterlogged": "false"
+        }
+      },
+      {
+        "xyz": [
+          355,
+          69,
+          340
+        ],
+        "role": "上层宝箱",
+        "block": "minecraft:chest",
+        "local_xyz": [
+          56,
+          68,
+          17
+        ],
+        "state_properties": {
+          "facing": "south",
+          "type": "single",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    "nbt": "templates/tu69_buried_tower.nbt",
+    "size_xyz": [
+      66,
+      85,
+      41
+    ],
+    "data_version": 1631,
+    "materials": {
+      "minecraft:stone": 105668,
+      "minecraft:air": 76027,
+      "minecraft:netherrack": 11929,
+      "minecraft:dirt": 9972,
+      "minecraft:andesite": 3667,
+      "minecraft:granite": 3600,
+      "minecraft:diorite": 3300,
+      "minecraft:bedrock": 3005,
+      "minecraft:grass_block": 2627,
+      "minecraft:gravel": 1770,
+      "minecraft:stone_bricks": 1425,
+      "minecraft:nether_bricks": 1401,
+      "minecraft:grass": 942,
+      "minecraft:coal_ore": 887,
+      "minecraft:lava": 559,
+      "minecraft:iron_ore": 507,
+      "minecraft:cobblestone": 438,
+      "minecraft:acacia_leaves": 421,
+      "minecraft:stone_brick_slab": 279,
+      "minecraft:stone_brick_stairs": 216,
+      "minecraft:oak_log": 147,
+      "minecraft:tall_grass": 102,
+      "minecraft:nether_brick_fence": 100,
+      "minecraft:oak_leaves": 99,
+      "minecraft:mossy_cobblestone": 90,
+      "minecraft:cracked_stone_bricks": 81,
+      "minecraft:chiseled_stone_bricks": 74,
+      "minecraft:soul_sand": 73,
+      "minecraft:nether_brick_slab": 62,
+      "minecraft:nether_brick_stairs": 58,
+      "minecraft:glowstone": 48,
+      "minecraft:redstone_ore": 47,
+      "minecraft:acacia_log": 47,
+      "minecraft:infested_stone": 39,
+      "minecraft:nether_wart": 32,
+      "minecraft:cobblestone_wall": 29,
+      "minecraft:fire": 28,
+      "minecraft:wall_torch": 24,
+      "minecraft:gold_ore": 22,
+      "minecraft:polished_andesite": 21,
+      "minecraft:nether_quartz_ore": 19,
+      "minecraft:obsidian": 18,
+      "minecraft:water": 15,
+      "minecraft:nether_portal": 12,
+      "minecraft:dandelion": 11,
+      "minecraft:lapis_ore": 10,
+      "minecraft:sand": 10,
+      "minecraft:diamond_ore": 8,
+      "minecraft:red_nether_bricks": 8,
+      "minecraft:mossy_stone_bricks": 4,
+      "minecraft:iron_bars": 4,
+      "minecraft:torch": 4,
+      "minecraft:spruce_log": 4,
+      "minecraft:cobblestone_slab": 4,
+      "minecraft:grass_path": 4,
+      "minecraft:poppy": 3,
+      "minecraft:chest": 3,
+      "minecraft:coal_block": 2,
+      "minecraft:skeleton_skull": 2,
+      "minecraft:quartz_block": 1,
+      "minecraft:oak_stairs": 1
+    },
+    "block_entities": [
+      {
+        "id": "minecraft:chest",
+        "xyz": [
+          341,
+          16,
+          339
+        ],
+        "items": [
+          {
+            "slot": 1,
+            "id": "minecraft:gold_ingot",
+            "count": 2
+          },
+          {
+            "slot": 2,
+            "id": "minecraft:cooked_salmon",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:potion",
+            "count": 1
+          },
+          {
+            "slot": 12,
+            "id": "minecraft:diamond",
+            "count": 1
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:nether_wart",
+            "count": 2
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:potion",
+            "count": 1
+          },
+          {
+            "slot": 23,
+            "id": "minecraft:gold_ingot",
+            "count": 1
+          },
+          {
+            "slot": 26,
+            "id": "minecraft:cooked_salmon",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "minecraft:skull",
+        "xyz": [
+          355,
+          69,
+          344
+        ]
+      },
+      {
+        "id": "minecraft:chest",
+        "xyz": [
+          355,
+          69,
+          340
+        ],
+        "items": [
+          {
+            "slot": 1,
+            "id": "minecraft:stone_shovel",
+            "count": 1
+          },
+          {
+            "slot": 12,
+            "id": "minecraft:nether_quartz_ore",
+            "count": 1
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:chainmail_helmet",
+            "count": 1
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:nether_quartz_ore",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "minecraft:skull",
+        "xyz": [
+          354,
+          69,
+          348
+        ]
+      },
+      {
+        "id": "minecraft:chest",
+        "xyz": [
+          342,
+          3,
+          356
+        ],
+        "items": [
+          {
+            "slot": 13,
+            "id": "minecraft:music_disc_chirp",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "display_entities": {},
+    "sha256": "44e46f9bea5ef67d116e27dbc84439930acd755c85dde172471ccc99f4647a55"
+  },
+  {
+    "tu": 69,
+    "id": "underwater_wreck",
+    "title": "水下洞穴沉船",
+    "anchor": [
+      325,
+      28,
+      -302
+    ],
+    "min": [
+      318,
+      26,
+      -322
+    ],
+    "max": [
+      330,
+      47,
+      -291
+    ],
+    "priority": "A",
+    "status": "direct_extraction",
+    "gameplay": "水下船壳、主甲板、桅杆、活板门和舱门。船内三只宝箱及保存的水浸状态。",
+    "boundary_note": "裁切船体和紧邻的洞底水体，天然大洞与外部海域不在选区内。",
+    "markers": [
+      {
+        "xyz": [
+          323,
+          28,
+          -304
+        ],
+        "role": "船舱门",
+        "block": "minecraft:spruce_door",
+        "local_xyz": [
+          5,
+          2,
+          18
+        ],
+        "state_properties": {
+          "facing": "south",
+          "half": "lower",
+          "hinge": "right",
+          "open": "false",
+          "powered": "false",
+          "waterlogged": "true"
+        }
+      },
+      {
+        "xyz": [
+          323,
+          30,
+          -311
+        ],
+        "role": "甲板活板门",
+        "block": "minecraft:spruce_trapdoor",
+        "local_xyz": [
+          5,
+          4,
+          11
+        ],
+        "state_properties": {
+          "facing": "east",
+          "half": "bottom",
+          "open": "false",
+          "waterlogged": "true"
+        }
+      },
+      {
+        "xyz": [
+          325,
+          28,
+          -302
+        ],
+        "role": "唱片宝箱",
+        "block": "minecraft:chest",
+        "local_xyz": [
+          7,
+          2,
+          20
+        ],
+        "state_properties": {
+          "facing": "west",
+          "type": "single",
+          "waterlogged": "true"
+        }
+      },
+      {
+        "xyz": [
+          324,
+          28,
+          -311
+        ],
+        "role": "船尾一侧宝箱",
+        "block": "minecraft:chest",
+        "local_xyz": [
+          6,
+          2,
+          11
+        ],
+        "state_properties": {
+          "facing": "south",
+          "type": "single",
+          "waterlogged": "true"
+        }
+      },
+      {
+        "xyz": [
+          326,
+          30,
+          -296
+        ],
+        "role": "另一端甲板宝箱",
+        "block": "minecraft:chest",
+        "local_xyz": [
+          8,
+          4,
+          26
+        ],
+        "state_properties": {
+          "facing": "north",
+          "type": "single",
+          "waterlogged": "true"
+        }
+      }
+    ],
+    "nbt": "templates/tu69_underwater_wreck.nbt",
+    "size_xyz": [
+      13,
+      22,
+      32
+    ],
+    "data_version": 1631,
+    "materials": {
+      "minecraft:water": 6245,
+      "minecraft:air": 1657,
+      "minecraft:stone": 306,
+      "minecraft:spruce_planks": 194,
+      "minecraft:spruce_stairs": 160,
+      "minecraft:sand": 148,
+      "minecraft:jungle_planks": 94,
+      "minecraft:jungle_slab": 72,
+      "minecraft:stripped_spruce_log": 67,
+      "minecraft:andesite": 64,
+      "minecraft:jungle_fence": 29,
+      "minecraft:seagrass": 27,
+      "minecraft:kelp_plant": 27,
+      "minecraft:jungle_stairs": 22,
+      "minecraft:spruce_trapdoor": 16,
+      "minecraft:kelp": 7,
+      "minecraft:spruce_fence": 6,
+      "minecraft:spruce_slab": 4,
+      "minecraft:chest": 3,
+      "minecraft:spruce_door": 2,
+      "minecraft:tall_seagrass": 2
+    },
+    "block_entities": [
+      {
+        "id": "minecraft:chest",
+        "xyz": [
+          324,
+          28,
+          -311
+        ],
+        "items": [
+          {
+            "slot": 1,
+            "id": "minecraft:gold_ingot",
+            "count": 1
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:iron_ingot",
+            "count": 4
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:gold_ingot",
+            "count": 2
+          },
+          {
+            "slot": 12,
+            "id": "minecraft:emerald",
+            "count": 4
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:iron_ingot",
+            "count": 2
+          },
+          {
+            "slot": 22,
+            "id": "minecraft:iron_ingot",
+            "count": 1
+          },
+          {
+            "slot": 25,
+            "id": "minecraft:gold_ingot",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "minecraft:chest",
+        "xyz": [
+          326,
+          30,
+          -296
+        ],
+        "items": [
+          {
+            "slot": 1,
+            "id": "minecraft:gold_ingot",
+            "count": 3
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:iron_sword",
+            "count": 1
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:potion",
+            "count": 1
+          },
+          {
+            "slot": 23,
+            "id": "minecraft:filled_map",
+            "count": 1
+          },
+          {
+            "slot": 25,
+            "id": "minecraft:gold_ingot",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "minecraft:chest",
+        "xyz": [
+          325,
+          28,
+          -302
+        ],
+        "items": [
+          {
+            "slot": 13,
+            "id": "minecraft:music_disc_11",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "display_entities": {},
+    "sha256": "84725f7c4968aee40b2254a0f35bcdd2ceea7edfa2d189d20f53890d782e99ef"
+  },
+  {
+    "tu": 69,
+    "id": "underwater_ruins",
+    "title": "水下遗迹与石桥",
+    "anchor": [
+      213,
+      24,
+      153
+    ],
+    "min": [
+      172,
+      20,
+      111
+    ],
+    "max": [
+      220,
+      43,
+      163
+    ],
+    "priority": "A",
+    "status": "direct_extraction",
+    "gameplay": "低层水洞中的人工石砖走道、支撑、石桥及桥上宝箱。",
+    "boundary_note": "保留桥与相连的低层遗迹。未包含海龟雕像或旁洞的无关刷怪笼。",
+    "markers": [
+      {
+        "xyz": [
+          213,
+          23,
+          153
+        ],
+        "role": "桥面萤石",
+        "block": "minecraft:glowstone",
+        "local_xyz": [
+          41,
+          3,
+          42
+        ],
+        "state_properties": {}
+      },
+      {
+        "xyz": [
+          213,
+          24,
+          153
+        ],
+        "role": "石桥宝箱",
+        "block": "minecraft:chest",
+        "local_xyz": [
+          41,
+          4,
+          42
+        ],
+        "state_properties": {
+          "facing": "north",
+          "type": "single",
+          "waterlogged": "true"
+        }
+      }
+    ],
+    "nbt": "templates/tu69_underwater_ruins.nbt",
+    "size_xyz": [
+      49,
+      24,
+      53
+    ],
+    "data_version": 1631,
+    "materials": {
+      "minecraft:stone": 36508,
+      "minecraft:water": 11285,
+      "minecraft:andesite": 2501,
+      "minecraft:granite": 2075,
+      "minecraft:dirt": 1950,
+      "minecraft:diorite": 1806,
+      "minecraft:gravel": 1639,
+      "minecraft:air": 1376,
+      "minecraft:sand": 818,
+      "minecraft:stone_bricks": 637,
+      "minecraft:coal_ore": 389,
+      "minecraft:iron_ore": 342,
+      "minecraft:seagrass": 319,
+      "minecraft:stone_brick_slab": 88,
+      "minecraft:oak_leaves": 83,
+      "minecraft:kelp_plant": 64,
+      "minecraft:cracked_stone_bricks": 57,
+      "minecraft:gold_ore": 50,
+      "minecraft:cobblestone_slab": 38,
+      "minecraft:stone_brick_stairs": 33,
+      "minecraft:tall_seagrass": 32,
+      "minecraft:cobblestone": 32,
+      "minecraft:sea_pickle": 20,
+      "minecraft:mossy_stone_bricks": 20,
+      "minecraft:mossy_cobblestone": 20,
+      "minecraft:lapis_ore": 15,
+      "minecraft:tube_coral_block": 15,
+      "minecraft:fire_coral_block": 14,
+      "minecraft:bubble_coral_block": 12,
+      "minecraft:brain_coral_block": 12,
+      "minecraft:horn_coral_block": 11,
+      "minecraft:kelp": 10,
+      "minecraft:cobblestone_wall": 10,
+      "minecraft:spruce_fence": 4,
+      "minecraft:iron_bars": 4,
+      "minecraft:infested_stone": 4,
+      "minecraft:chiseled_stone_bricks": 4,
+      "minecraft:sandstone": 3,
+      "minecraft:horn_coral_wall_fan": 3,
+      "minecraft:tube_coral_wall_fan": 3,
+      "minecraft:sea_lantern": 3,
+      "minecraft:brain_coral": 3,
+      "minecraft:fire_coral_wall_fan": 3,
+      "minecraft:grass_block": 2,
+      "minecraft:brain_coral_wall_fan": 2,
+      "minecraft:horn_coral": 2,
+      "minecraft:glowstone": 2,
+      "minecraft:bubble_coral_wall_fan": 1,
+      "minecraft:emerald_ore": 1,
+      "minecraft:tube_coral": 1,
+      "minecraft:fire_coral": 1,
+      "minecraft:chest": 1
+    },
+    "block_entities": [
+      {
+        "id": "minecraft:chest",
+        "xyz": [
+          213,
+          24,
+          153
+        ],
+        "items": [
+          {
+            "slot": 13,
+            "id": "minecraft:music_disc_far",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "display_entities": {},
+    "sha256": "d9056421a14e4014d816697396d4f48dc9b551ef49173dbde9fb6d8de42e4ac5"
+  }
+]

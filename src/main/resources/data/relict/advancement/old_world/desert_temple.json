@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:classic_sandstone"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.desert_temple.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.desert_temple.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "visit": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "relict:old_world",
+              "structures": [
+                "relict:old_desert_temple"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit"
+    ]
+  ],
+  "parent": "relict:old_world/village",
+  "rewards": {
+    "experience": 10
+  }
+}

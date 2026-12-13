@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cactus",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "top": "relict:block/classic_cactus_top",
+    "side": "relict:block/classic_cactus_side",
+    "bottom": "relict:block/classic_cactus_bottom"
+  }
+}

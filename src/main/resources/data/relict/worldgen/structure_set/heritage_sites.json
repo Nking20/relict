@@ -1,0 +1,30 @@
+{
+  "structures": [
+    {
+      "structure": "relict:lumber_mill",
+      "weight": 1
+    },
+    {
+      "structure": "relict:rail_depot",
+      "weight": 1
+    },
+    {
+      "structure": "relict:coast_light",
+      "weight": 1
+    },
+    {
+      "structure": "relict:submerged_house",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 16,
+    "separation": 7,
+    "salt": 759122,
+    "exclusion_zone": {
+      "other_set": "relict:notch_manors",
+      "chunk_count": 2
+    }
+  }
+}

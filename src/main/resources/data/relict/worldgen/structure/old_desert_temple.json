@@ -1,0 +1,7 @@
+{
+  "type": "relict:old_desert_temple",
+  "biomes": "relict:old_desert",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

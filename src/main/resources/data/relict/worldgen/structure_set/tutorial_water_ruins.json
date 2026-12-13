@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "relict:tutorial_underwater_wreck",
+      "weight": 35
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 12,
+    "separation": 7,
+    "frequency": 0.70,
+    "salt": 15602483
+  }
+}

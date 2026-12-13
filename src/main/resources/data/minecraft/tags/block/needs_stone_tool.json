@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "relict:iron_ore",
+    "relict:lapis_ore",
+    "relict:classic_iron_block",
+    "relict:classic_lapis_block",
+    "relict:poisonous_potato_ore",
+    "relict:potone_iron_ore",
+    "relict:potone_lapis_ore",
+    "relict:potone_copper_ore"
+  ]
+}

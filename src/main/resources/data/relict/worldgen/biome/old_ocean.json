@@ -1,0 +1,116 @@
+{
+  "temperature": 0.8,
+  "downfall": 0.35,
+  "has_precipitation": true,
+  "effects": {
+    "sky_color": 7445247,
+    "fog_color": 11981567,
+    "water_color": 2111982,
+    "water_fog_color": 197937,
+    "grass_color": 8500842,
+    "foliage_color": 5677371,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "creature_spawn_probability": 0.092162269,
+  "spawners": {
+    "creature": [],
+    "water_creature": [
+      {"type": "relict:old_squid", "weight": 10, "minCount": 1, "maxCount": 3}
+    ],
+    "monster": [
+      {
+        "type": "relict:old_zombie",
+        "weight": 95,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "relict:old_skeleton",
+        "weight": 100,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "minecraft:creeper",
+        "weight": 100,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "relict:classic_spider",
+        "weight": 100,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "minecraft:enderman",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ]
+  },
+  "spawn_costs": {
+    "relict:old_sheep": {
+      "energy_budget": 0.546,
+      "charge": 1.0
+    },
+    "relict:old_pig": {
+      "energy_budget": 0.546,
+      "charge": 1.0
+    },
+    "relict:old_chicken": {
+      "energy_budget": 0.546,
+      "charge": 1.0
+    },
+    "relict:old_cow": {
+      "energy_budget": 0.546,
+      "charge": 1.0
+    }
+  },
+  "carvers": {
+    "air": [
+      "relict:old_cave",
+      "relict:old_canyon"
+    ]
+  },
+  "features": [
+    [],
+    [
+      "relict:lake_lava_sparse"
+    ],
+    [],
+    [
+      "relict:old_dungeon"
+    ],
+    [],
+    [],
+    [
+      "relict:ore_coal",
+      "relict:ore_iron",
+      "relict:ore_gold",
+      "relict:ore_redstone",
+      "relict:ore_lapis",
+      "relict:ore_diamond",
+      "relict:ore_ruby",
+      "relict:ore_cobblestone",
+      "relict:ore_mossy_cobblestone",
+      "relict:ore_gravel"
+    ],
+    [
+      "relict:old_update_ore"
+    ],
+    [
+      "relict:spring_lava_sparse"
+    ],
+    [
+      "relict:old_reeds"
+    ],
+    []
+  ]
+}

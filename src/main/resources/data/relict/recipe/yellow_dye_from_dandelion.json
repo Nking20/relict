@@ -1,0 +1,6 @@
+{
+  "type":"minecraft:crafting_shapeless",
+  "category":"misc",
+  "ingredients":[{"item":"relict:dandelion"}],
+  "result":{"id":"minecraft:yellow_dye","count":1}
+}

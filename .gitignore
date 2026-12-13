@@ -1,0 +1,7 @@
+/.gradle/
+/build/
+/run/
+/run-server/
+/src/generated/
+/research/historical_assets/
+*.log

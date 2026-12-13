@@ -1,0 +1,29 @@
+{
+  "parent": "relict:block/mob_trophy_grass",
+  "overrides": [
+    {
+      "predicate": {
+        "relict:grade": 1
+      },
+      "model": "relict:block/mob_trophy_stone"
+    },
+    {
+      "predicate": {
+        "relict:grade": 2
+      },
+      "model": "relict:block/mob_trophy_gold"
+    },
+    {
+      "predicate": {
+        "relict:grade": 3
+      },
+      "model": "relict:block/mob_trophy_diamond"
+    },
+    {
+      "predicate": {
+        "relict:grade": 4
+      },
+      "model": "relict:block/mob_trophy_netherite"
+    }
+  ]
+}

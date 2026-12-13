@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "relict:notch_manor",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 10,
+    "separation": 4,
+    "salt": 759121,
+    "exclusion_zone": {
+      "other_set": "relict:old_villages",
+      "chunk_count": 2
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "relict:classic_quartz_block"
+    }
+  },
+  "result": {
+    "id": "relict:classic_quartz_slab",
+    "count": 6
+  }
+}

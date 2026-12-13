@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "relict:old_stone_tower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 24,
+    "separation": 14,
+    "salt": 476534,
+    "exclusion_zone": {
+      "other_set": "relict:old_villages",
+      "chunk_count": 6
+    },
+    "frequency": 0.9733796296296298
+  }
+}

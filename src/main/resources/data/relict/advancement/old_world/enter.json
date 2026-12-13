@@ -1,0 +1,45 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:grass_block"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.enter.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.enter.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "entered": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "relict:old_world"
+      }
+    },
+    "here": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "relict:old_world"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "entered",
+      "here"
+    ]
+  ],
+  "parent": "relict:old_world/album"
+}

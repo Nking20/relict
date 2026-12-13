@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "size": [
+    16,
+    16
+  ],
+  "asset_class": "item",
+  "prior": null,
+  "nontransparent_pixels": 41,
+  "occupancy": 0.16015625,
+  "unique_nontransparent_rgb": 5,
+  "partial_alpha_pixels": 0,
+  "alpha_components": 6,
+  "largest_component_ratio": 0.5609756097560976,
+  "border_visible_ratio": 0.0,
+  "edge_pixel_ratio": 0.8048780487804879,
+  "edge_luminance": 0.47605323826500295,
+  "interior_luminance": 0.5019609803921569,
+  "edge_minus_interior_luminance": -0.02590774212715391,
+  "exact_nearest_upscale_factor": 1,
+  "macro_uniformity_2x": 0.71875,
+  "macro_uniformity_4x": 0.4375,
+  "macro_uniformity_8x": 0.0,
+  "rare_color_pixel_ratio": 0.0,
+  "soft_palette_warning_limit": 40,
+  "failures": [],
+  "warnings": []
+}

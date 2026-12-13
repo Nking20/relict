@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "relict:block/piston_head_item",
+      "x": 90
+    },
+    "facing=up": {
+      "model": "relict:block/piston_head_item",
+      "x": 270
+    },
+    "facing=north": {
+      "model": "relict:block/piston_head_item"
+    },
+    "facing=south": {
+      "model": "relict:block/piston_head_item",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "relict:block/piston_head_item",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "relict:block/piston_head_item",
+      "y": 90
+    }
+  }
+}

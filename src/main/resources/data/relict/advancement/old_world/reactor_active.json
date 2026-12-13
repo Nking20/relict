@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:glowing_obsidian"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.reactor_active.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.reactor_active.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "active": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "relict:nether_reactor_core",
+            "properties": {
+              "phase": "1"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "active"
+    ]
+  ],
+  "parent": "relict:old_world/reactor",
+  "rewards": {
+    "experience": 10
+  }
+}

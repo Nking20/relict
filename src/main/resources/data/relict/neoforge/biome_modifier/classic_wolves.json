@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "relict:old_forest",
+    "relict:old_birch_forest",
+    "relict:leafless_birch_forest"
+  ],
+  "spawners": [
+    {
+      "type": "relict:classic_wolf",
+      "weight": 5,
+      "minCount": 2,
+      "maxCount": 4
+    }
+  ]
+}

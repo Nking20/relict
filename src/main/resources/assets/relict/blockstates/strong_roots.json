@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {"apply": {"model": "relict:block/strong_roots"}},
+    {"when": {"north": "true"}, "apply": {"model": "relict:block/strong_roots_link"}},
+    {"when": {"east": "true"}, "apply": {"model": "relict:block/strong_roots_link", "y": 90}},
+    {"when": {"south": "true"}, "apply": {"model": "relict:block/strong_roots_link", "y": 180}},
+    {"when": {"west": "true"}, "apply": {"model": "relict:block/strong_roots_link", "y": 270}}
+  ]
+}

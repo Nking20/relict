@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "relict:classic_spruce_log"
+    }
+  ],
+  "result": {
+    "id": "relict:classic_spruce_planks",
+    "count": 4
+  }
+}

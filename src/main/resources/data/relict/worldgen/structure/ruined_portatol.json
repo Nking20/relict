@@ -1,0 +1,13 @@
+{
+  "type": "relict:potato_region_site",
+  "kind": "portatol",
+  "biomes": [
+    "relict:potato_corruption",
+    "relict:potato_hash",
+    "relict:potato_wasteland",
+    "relict:potato_arboretum"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

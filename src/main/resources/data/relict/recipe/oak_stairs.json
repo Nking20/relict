@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "relict:oak_planks"
+    }
+  },
+  "result": {
+    "id": "relict:oak_stairs",
+    "count": 4
+  }
+}

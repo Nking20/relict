@@ -1,0 +1,38 @@
+{
+  "parent": "relict:classic_achievements/benchmarking",
+  "display": {
+    "icon": {
+      "id": "relict:wooden_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.relict.classic_achievements.time_to_mine.title"
+    },
+    "description": {
+      "translate": "advancements.relict.classic_achievements.time_to_mine.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "minecraft_wooden_pickaxe": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:wooden_pickaxe"
+      }
+    },
+    "relict_wooden_pickaxe": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "relict:wooden_pickaxe"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "minecraft_wooden_pickaxe",
+      "relict_wooden_pickaxe"
+    ]
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": [
+      {
+        "item": "relict:classic_sandstone"
+      },
+      {
+        "item": "relict:classic_chiseled_sandstone"
+      },
+      {
+        "item": "relict:classic_cut_sandstone"
+      }
+    ]
+  },
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "result": {
+    "count": 4,
+    "id": "relict:classic_sandstone_stairs"
+  }
+}

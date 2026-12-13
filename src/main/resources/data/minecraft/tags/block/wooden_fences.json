@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "relict:old_oak_fence",
+    "relict:classic_birch_fence",
+    "relict:potato_fence",
+    "relict:classic_spruce_fence"
+  ]
+}

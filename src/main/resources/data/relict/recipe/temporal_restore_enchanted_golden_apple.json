@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "relict.temporal_restore",
+  "ingredients": [
+    {"type": "neoforge:components", "items": "minecraft:enchanted_golden_apple", "components": {}, "strict": true},
+    {"type": "neoforge:components", "items": "minecraft:enchanted_golden_apple", "components": {}, "strict": true},
+    {"type": "neoforge:components", "items": "minecraft:enchanted_golden_apple", "components": {}, "strict": true},
+    {"type": "neoforge:components", "items": "minecraft:enchanted_golden_apple", "components": {}, "strict": true},
+    {"type": "neoforge:components", "items": "relict:temporal_dust", "components": {}, "strict": true}
+  ],
+  "result": {"id": "relict:enchanted_golden_apple", "count": 4}
+}

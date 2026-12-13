@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "relict:block/potato_slab"
+    },
+    "type=double": {
+      "model": "relict:block/potato_planks"
+    },
+    "type=top": {
+      "model": "relict:block/potato_slab_top"
+    }
+  }
+}

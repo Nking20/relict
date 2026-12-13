@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:stone"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.smooth_stone.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.smooth_stone.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "stone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "relict:stone"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "stone"
+    ]
+  ],
+  "parent": "relict:old_world/stone_tools"
+}

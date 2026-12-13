@@ -1,0 +1,134 @@
+package com.foam.relict.world;
+
+import com.foam.relict.RelictMod;
+import com.foam.relict.world.legacy.LegacyBiomeLayers;
+import com.mojang.serialization.*;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.*;
+import java.util.stream.Stream;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.RegistryOps;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.biome.*;
+import net.minecraft.world.level.levelgen.synth.ImprovedNoise;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.registries.RegisterEvent;
+
+@EventBusSubscriber(modid=RelictMod.MODID,bus=EventBusSubscriber.Bus.MOD)
+public final class OldWorldBiomeSource extends BiomeSource {
+    public static final int RAINFOREST_FOLIAGE = 0x37b812;
+    private static final ResourceKey<Biome> OLD_BIRCH = ResourceKey.create(Registries.BIOME,
+            ResourceLocation.fromNamespaceAndPath(RelictMod.MODID, "old_birch_forest"));
+    private static final ResourceKey<Biome> LEAFLESS_BIRCH = ResourceKey.create(Registries.BIOME,
+            ResourceLocation.fromNamespaceAndPath(RelictMod.MODID, "leafless_birch_forest"));
+    public static final MapCodec<OldWorldBiomeSource> CODEC=RecordCodecBuilder.mapCodec(i->i.group(
+        Biome.CODEC.listOf().fieldOf("biomes").forGetter(s->s.biomes),
+        Codec.intRange(1,10).optionalFieldOf("land_chance",3).forGetter(s->s.landChance),
+        Biome.CODEC.listOf().optionalFieldOf("potato_biomes",List.of()).forGetter(s->s.potatoBiomes),
+        Biome.CODEC.optionalFieldOf("indev_woods").forGetter(s->s.indevWoods),
+        Biome.CODEC.optionalFieldOf("leafless_birch").forGetter(s->s.leaflessBirch),
+        RegistryOps.<Biome, OldWorldBiomeSource>retrieveGetter(Registries.BIOME)
+    ).apply(i, (biomes, chance, potato, woods, leafless, lookup) -> {
+        Optional<Holder<Biome>> grove = leafless;
+        // Older saves have this biome list but no serialized grove field.
+        if (grove.isEmpty() && biomes.size() > 5 && biomes.get(5).is(OLD_BIRCH)) {
+            grove = lookup.get(LEAFLESS_BIRCH).map(holder -> holder);
+        }
+        return new OldWorldBiomeSource(biomes, chance, potato, woods, grove);
+    }));
+    private final List<Holder<Biome>> biomes;
+    private final List<Holder<Biome>> potatoBiomes;
+    private final Optional<Holder<Biome>> indevWoods;
+    private final Optional<Holder<Biome>> leaflessBirch;
+    public final int landChance;
+    private volatile Seeded seeded;
+    public OldWorldBiomeSource(List<Holder<Biome>> biomes,int chance){
+        this(biomes,chance,List.of());
+    }
+    public OldWorldBiomeSource(List<Holder<Biome>> biomes,int chance,List<Holder<Biome>> potatoBiomes){
+        this(biomes,chance,potatoBiomes,Optional.empty());
+    }
+    public OldWorldBiomeSource(List<Holder<Biome>> biomes,int chance,List<Holder<Biome>> potatoBiomes,
+                               Optional<Holder<Biome>> indevWoods){
+        this(biomes, chance, potatoBiomes, indevWoods, Optional.empty());
+    }
+    private OldWorldBiomeSource(List<Holder<Biome>> biomes, int chance, List<Holder<Biome>> potatoBiomes,
+                                Optional<Holder<Biome>> indevWoods, Optional<Holder<Biome>> leaflessBirch) {
+        this.indevWoods=indevWoods;
+        this.leaflessBirch = leaflessBirch;
+        if(biomes.size()<8 || biomes.size()>10)throw new IllegalArgumentException("Expected eight legacy biomes, optional rainforest and classic jungle");
+        if(!potatoBiomes.isEmpty() && potatoBiomes.size()!=PotatoRegion.BiomeKind.values().length)
+            throw new IllegalArgumentException("Expected five potato biomes in region order");
+        this.potatoBiomes=List.copyOf(potatoBiomes);
+        this.biomes=List.copyOf(biomes);landChance=chance;seeded=new Seeded(0,chance);
+    }
+    public void bindSeed(long seed){if(seeded.seed!=seed)seeded=new Seeded(seed,landChance);}
+    @Override protected MapCodec<? extends BiomeSource> codec(){return CODEC;}
+    @Override protected Stream<Holder<Biome>> collectPossibleBiomes(){
+        return Stream.concat(Stream.concat(biomes.stream(), potatoBiomes.stream()),
+                Stream.concat(indevWoods.stream(), leaflessBirch.stream()));
+    }
+    PotatoRegion potatoRegion(){return potatoBiomes.isEmpty() ? null : seeded.potato;}
+    @Override public Holder<Biome> getNoiseBiome(int x,int y,int z,Climate.Sampler ignored){
+        int bx=(x<<2)+2,bz=(z<<2)+2,cx=bx>>4,cz=bz>>4;
+        var state=seeded;
+        if(!potatoBiomes.isEmpty()){
+            var kind=state.potato.sample(bx,bz).kind();
+            if(kind!=null)return potatoBiomes.get(kind.ordinal());
+        }
+        long key=((long)cx<<32)^(cz&0xffffffffL);
+        int[] tile=state.tiles.get().computeIfAbsent(key,k->state.layers.surface(cx*16,cz*16,16,16));
+        int id=tile[(bx&15)+(bz&15)*16];
+        // A coherent climate overlay on legacy forest. It does not touch the terrain density
+        // mapping or the eight indices serialized by older versions of PRIM.
+        if(id==4){
+            if(biomes.size()>=9 && state.rainforestAt(bx,bz))id=8;
+            else if(biomes.size()==10 && state.jungleAt(bx,bz))id=9;
+            else if(indevWoods.isPresent() && state.woodsAt(bx,bz))return indevWoods.get();
+        }
+        if (id == 5 && leaflessBirch.isPresent() && state.leaflessAt(bx, bz)) return leaflessBirch.get();
+        return biomes.get(id);
+    }
+    private static final class Seeded {
+        final long seed;final LegacyBiomeLayers layers;
+        final ImprovedNoise warmth, moisture, jungle, woods;
+        final PotatoRegion potato;
+        final ThreadLocal<LinkedHashMap<Long,int[]>> tiles=ThreadLocal.withInitial(()->new LinkedHashMap<>(64,.75F,true){
+            @Override protected boolean removeEldestEntry(Map.Entry<Long,int[]> e){return size()>64;}
+        });
+        Seeded(long seed,int chance){
+            this.seed=seed;layers=new LegacyBiomeLayers(seed,chance);
+            potato=new PotatoRegion(seed);
+            var random=RandomSource.create(seed^0x41F2F7629AE17239L);
+            warmth=new ImprovedNoise(random);moisture=new ImprovedNoise(random);
+            jungle=new ImprovedNoise(RandomSource.create(seed^0x5479B48A01F3EC61L));
+            woods=new ImprovedNoise(RandomSource.create(seed^0x38BDCD66630C4F05L));
+        }
+        boolean woodsAt(int x,int z){
+            // One broad field, with a smaller perturbation to soften the boundary.
+            return woods.noise(x/440.0,0,z/440.0) + .16*woods.noise(x/105.0,23.5,z/105.0) > .21;
+        }
+        boolean leaflessAt(int x, int z) {
+            int cellSize = 144;
+            int cellX = Math.floorDiv(x, cellSize);
+            int cellZ = Math.floorDiv(z, cellSize);
+            long key = net.minecraft.util.Mth.getSeed(cellX, 0, cellZ) ^ Long.rotateLeft(seed, 17);
+            if (Math.floorMod(key, 3) != 0) return false;
+            int dx = Math.floorMod(x, cellSize) - (46 + Math.floorMod(key >>> 13, 53));
+            int dz = Math.floorMod(z, cellSize) - (46 + Math.floorMod(key >>> 28, 53));
+            int radius = 27 + Math.floorMod(key >>> 41, 13);
+            return dx * dx + dz * dz < radius * radius;
+        }
+        boolean rainforestAt(int x,int z){
+            return warmth.noise(x/460.0,0,z/460.0)>-0.08 && moisture.noise(x/285.0,0,z/285.0)>0.21;
+        }
+        boolean jungleAt(int x,int z){
+            return warmth.noise(x/460.0,0,z/460.0)>-0.15 && jungle.noise(x/310.0,0,z/310.0)>0.28;
+        }
+    }
+    @SubscribeEvent public static void register(RegisterEvent e){e.register(Registries.BIOME_SOURCE,ResourceLocation.fromNamespaceAndPath(RelictMod.MODID,"old_biomes"),()->CODEC);}
+}

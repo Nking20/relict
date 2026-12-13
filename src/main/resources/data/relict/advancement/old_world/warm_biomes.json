@@ -1,0 +1,63 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:classic_jungle_leaves"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.warm_biomes.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.warm_biomes.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "rainforest": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "relict:old_world",
+              "biomes": [
+                "relict:rainforest"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "jungle": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "relict:old_world",
+              "biomes": [
+                "relict:classic_jungle"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "rainforest"
+    ],
+    [
+      "jungle"
+    ]
+  ],
+  "parent": "relict:old_world/jungle",
+  "rewards": {
+    "experience": 10
+  }
+}

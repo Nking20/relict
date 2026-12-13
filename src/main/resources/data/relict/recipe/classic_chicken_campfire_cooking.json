@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "relict:classic_chicken"
+  },
+  "result": {
+    "id": "relict:classic_cooked_chicken",
+    "count": 1
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

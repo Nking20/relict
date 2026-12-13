@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["C","S"],
+  "key": { "C": {"item":"relict:ancestral_coal"}, "S": {"item":"minecraft:stick"} },
+  "result": {"id": "minecraft:torch", "count": 4}
+}

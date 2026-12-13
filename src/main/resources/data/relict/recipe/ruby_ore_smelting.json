@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "relict:ruby_ore"
+  },
+  "result": {
+    "id": "relict:ruby"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

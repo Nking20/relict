@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:diamond_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.diamond_pickaxe.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.diamond_pickaxe.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "diamond": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "relict:diamond_pickaxe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "diamond"
+    ]
+  ],
+  "parent": "relict:old_world/iron_tools",
+  "rewards": {
+    "experience": 10
+  }
+}

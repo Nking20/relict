@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "enabled=false": {
+      "model": "relict:block/vicious_potato"
+    },
+    "enabled=true": {
+      "model": "relict:block/vicious_potato_enabled"
+    }
+  }
+}

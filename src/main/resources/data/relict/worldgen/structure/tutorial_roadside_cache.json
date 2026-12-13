@@ -1,0 +1,15 @@
+{
+  "type": "relict:tutorial_ruin",
+  "template": "relict:exploration/roadside_cache",
+  "site": "woods",
+  "biomes": [
+    "relict:old_plains",
+    "relict:old_forest",
+    "relict:old_birch_forest",
+    "relict:old_mountains",
+    "relict:old_snowy_plains",
+    "relict:old_desert"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

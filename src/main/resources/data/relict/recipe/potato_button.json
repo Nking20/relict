@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    {
+      "item": "relict:potato_planks"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "relict:potato_button"
+  }
+}

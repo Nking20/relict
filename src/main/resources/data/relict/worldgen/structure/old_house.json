@@ -1,0 +1,15 @@
+{
+  "type": "relict:old_house",
+  "biomes": [
+    "relict:old_plains",
+    "relict:old_birch_forest",
+    "relict:leafless_birch_forest",
+    "relict:old_forest",
+    "relict:indev_woods",
+    "relict:old_snowy_plains",
+    "relict:rainforest"
+  ],
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "relict.temporal_restore",
+  "ingredients": [
+    {"type": "neoforge:components", "items": "minecraft:cooked_beef", "components": {}, "strict": true},
+    {"type": "neoforge:components", "items": "minecraft:cooked_beef", "components": {}, "strict": true},
+    {"type": "neoforge:components", "items": "minecraft:cooked_beef", "components": {}, "strict": true},
+    {"type": "neoforge:components", "items": "minecraft:cooked_beef", "components": {}, "strict": true},
+    {"type": "neoforge:components", "items": "relict:temporal_dust", "components": {}, "strict": true}
+  ],
+  "result": {"id": "relict:classic_cooked_beef", "count": 4}
+}

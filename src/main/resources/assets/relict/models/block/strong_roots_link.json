@@ -1,0 +1,19 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "root": "relict:block/potato_island/strong_roots",
+    "particle": "#root"
+  },
+  "elements": [
+    {
+      "from": [6, 4, 0],
+      "to": [10, 12, 5],
+      "faces": {
+        "east": {"uv": [0, 4, 5, 12], "texture": "#root"},
+        "west": {"uv": [11, 4, 16, 12], "texture": "#root"},
+        "up": {"uv": [6, 0, 10, 5], "texture": "#root"},
+        "down": {"uv": [6, 11, 10, 16], "texture": "#root"}
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {"type":"minecraft:item","name":"minecraft:paper","functions":[
+          {"function":"minecraft:set_name","target":"item_name","name":{"translate":"item.relict.pasture_note"}},
+          {"function":"minecraft:set_lore","mode":"append","lore":[{"translate":"item.relict.pasture_note.hint"}]}
+        ]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {"type":"minecraft:item","name":"relict:wheat","functions":[{"function":"minecraft:set_count","count":{"type":"minecraft:uniform","min":3,"max":6}}]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {"type":"minecraft:item","name":"relict:wheat_seeds","functions":[{"function":"minecraft:set_count","count":{"type":"minecraft:uniform","min":2,"max":4}}]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {"type":"minecraft:item","name":"relict:carrot"},
+        {"type":"minecraft:item","name":"relict:potato"},
+        {"type":"minecraft:item","name":"relict:old_oak_fence","functions":[{"function":"minecraft:set_count","count":{"type":"minecraft:uniform","min":2,"max":4}}]}
+      ]
+    }
+  ],
+  "random_sequence": "relict:chests/trail_pasture"
+}

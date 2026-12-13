@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "relict.temporal_conversion",
+  "ingredients": [
+    {"type": "neoforge:components", "items": "relict:classic_cactus", "components": {}, "strict": true},
+    {"type": "neoforge:components", "items": "relict:classic_cactus", "components": {}, "strict": true},
+    {"type": "neoforge:components", "items": "relict:classic_cactus", "components": {}, "strict": true},
+    {"type": "neoforge:components", "items": "relict:classic_cactus", "components": {}, "strict": true},
+    {"type": "neoforge:components", "items": "relict:temporal_dust", "components": {}, "strict": true}
+  ],
+  "result": {"id": "minecraft:cactus", "count": 4}
+}

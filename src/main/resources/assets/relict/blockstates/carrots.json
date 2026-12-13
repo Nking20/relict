@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "relict:block/carrots_stage0"
+    },
+    "age=1": {
+      "model": "relict:block/carrots_stage0"
+    },
+    "age=2": {
+      "model": "relict:block/carrots_stage1"
+    },
+    "age=3": {
+      "model": "relict:block/carrots_stage1"
+    },
+    "age=4": {
+      "model": "relict:block/carrots_stage2"
+    },
+    "age=5": {
+      "model": "relict:block/carrots_stage2"
+    },
+    "age=6": {
+      "model": "relict:block/carrots_stage2"
+    },
+    "age=7": {
+      "model": "relict:block/carrots_stage3"
+    }
+  }
+}

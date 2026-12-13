@@ -1,0 +1,27 @@
+{
+  "structures": [
+    {
+      "structure": "relict:tutorial_tree_stash",
+      "weight": 35
+    },
+    {
+      "structure": "relict:tutorial_swamp_ruins",
+      "weight": 40
+    },
+    {
+      "structure": "relict:tutorial_mining_shelter",
+      "weight": 25
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 12,
+    "separation": 7,
+    "frequency": 0.28,
+    "salt": 15602471,
+    "exclusion_zone": {
+      "other_set": "relict:old_villages",
+      "chunk_count": 5
+    }
+  }
+}

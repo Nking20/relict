@@ -1,0 +1,102 @@
+package com.foam.relict.april;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+public final class MobTrophyBlockEntity extends BlockEntity {
+    private MobTrophy.Data data;
+    private long lastSound = Long.MIN_VALUE;
+
+    public MobTrophyBlockEntity(BlockPos pos, BlockState state) {
+        super(AprilContent.TROPHY_ENTITY.get(), pos, state);
+    }
+
+    public MobTrophy.Data data() { return data; }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        data = tag.contains("Trophy") ? MobTrophy.retainSubject(
+                MobTrophy.Data.CODEC.parse(NbtOps.INSTANCE, tag.get("Trophy")).result().orElse(null)) : null;
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        if (data != null) MobTrophy.Data.CODEC.encodeStart(NbtOps.INSTANCE, data).result()
+                .ifPresent(value -> tag.put("Trophy", value));
+    }
+
+    @Override
+    protected void applyImplicitComponents(DataComponentInput components) {
+        super.applyImplicitComponents(components);
+        data = MobTrophy.retainSubject(components.get(AprilContent.TROPHY_DATA.get()));
+        setChanged();
+        if (level != null && !level.isClientSide) {
+            var state = getBlockState();
+            level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
+        }
+    }
+
+    @Override
+    protected void collectImplicitComponents(DataComponentMap.Builder components) {
+        super.collectImplicitComponents(components);
+        if (data != null) components.set(AprilContent.TROPHY_DATA.get(), data);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    public void playSound() {
+        if (data == null || level == null || level.getGameTime() < lastSound + 20) return;
+        if (!data.subject().getNamespace().equals("relict")) return;
+        SoundEvent sound = switch (data.subject().getPath()) {
+            case "old_zombie", "giant" -> SoundEvents.ZOMBIE_AMBIENT;
+            case "mega_spud" -> com.foam.relict.potato.PotatoAdventure.SPUD_IDLE.get();
+            case "old_skeleton" -> SoundEvents.SKELETON_AMBIENT;
+            case "old_cow" -> com.foam.relict.restoration.BetaContent.COW_AMBIENT.get();
+            case "moobloom" -> SoundEvents.COW_AMBIENT;
+            case "old_squid" -> SoundEvents.SQUID_AMBIENT;
+            case "human", "human_npc", "low_head_steve" -> SoundEvents.PLAYER_HURT;
+            case "mine_sprite" -> SoundEvents.AMETHYST_BLOCK_CHIME;
+            case "notch" -> SoundEvents.PLAYER_LEVELUP;
+            case "batato" -> SoundEvents.BAT_AMBIENT;
+            case "poisonous_potato_zombie" -> SoundEvents.HUSK_AMBIENT;
+            case "toxifin" -> com.foam.relict.potato.PotatoAdventure.TOXIFIN_IDLE.get();
+            case "plaguewhale" -> com.foam.relict.potato.PotatoAdventure.WHALE_IDLE.get();
+            case "old_pig", "living_pigman" -> SoundEvents.PIG_AMBIENT;
+            case "old_zombie_pigman" -> SoundEvents.ZOMBIFIED_PIGLIN_AMBIENT;
+            case "old_chicken", "diamond_chicken" -> SoundEvents.CHICKEN_AMBIENT;
+            case "old_sheep" -> SoundEvents.SHEEP_AMBIENT;
+            case "classic_spider", "classic_cave_spider" -> com.foam.relict.restoration.BetaContent.SPIDER_AMBIENT.get();
+            case "classic_wolf" -> SoundEvents.WOLF_AMBIENT;
+            case "pink_wither" -> SoundEvents.WITHER_AMBIENT;
+            case "love_golem" -> SoundEvents.IRON_GOLEM_STEP;
+            case "iceologer" -> SoundEvents.EVOKER_AMBIENT;
+            case "red_dragon" -> SoundEvents.ENDER_DRAGON_AMBIENT;
+            case "wildfire" -> SoundEvents.BLAZE_AMBIENT;
+            default -> null;
+        };
+        if (sound != null) {
+            lastSound = level.getGameTime();
+            level.playSound(null, worldPosition, sound, SoundSource.BLOCKS, 0.7F, 1.0F);
+        }
+    }
+}

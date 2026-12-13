@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "relict:sand"
+  },
+  "result": {
+    "id": "relict:glass"
+  },
+  "experience": 0.1,
+  "cookingtime": 200
+}

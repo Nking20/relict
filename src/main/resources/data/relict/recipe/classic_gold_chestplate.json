@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "# #",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": [
+      {
+        "item": "relict:gold_ingot"
+      },
+      {
+        "item": "relict:gold_ingot"
+      }
+    ]
+  },
+  "result": {
+    "id": "relict:classic_gold_chestplate",
+    "count": 1
+  }
+}

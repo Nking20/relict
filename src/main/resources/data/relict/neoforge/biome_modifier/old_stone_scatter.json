@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "relict:old_plains",
+    "relict:old_mountains",
+    "relict:old_forest",
+    "relict:old_birch_forest"
+  ],
+  "features": "relict:old_stone_scatter",
+  "step": "vegetal_decoration"
+}

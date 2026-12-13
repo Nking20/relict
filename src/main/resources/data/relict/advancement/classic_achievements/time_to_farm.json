@@ -1,0 +1,38 @@
+{
+  "parent": "relict:classic_achievements/benchmarking",
+  "display": {
+    "icon": {
+      "id": "relict:wooden_hoe"
+    },
+    "title": {
+      "translate": "advancements.relict.classic_achievements.time_to_farm.title"
+    },
+    "description": {
+      "translate": "advancements.relict.classic_achievements.time_to_farm.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "minecraft_wooden_hoe": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:wooden_hoe"
+      }
+    },
+    "relict_wooden_hoe": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "relict:wooden_hoe"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "minecraft_wooden_hoe",
+      "relict_wooden_hoe"
+    ]
+  ]
+}

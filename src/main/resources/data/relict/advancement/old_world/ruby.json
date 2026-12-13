@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:ruby"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.ruby.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.ruby.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "ruby": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "relict:ruby"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ruby"
+    ]
+  ],
+  "parent": "relict:old_world/iron_tools"
+}

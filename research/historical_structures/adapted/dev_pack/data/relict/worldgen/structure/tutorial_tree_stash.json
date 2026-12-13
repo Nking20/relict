@@ -1,0 +1,12 @@
+{
+  "type": "relict:tutorial_ruin",
+  "template": "relict:tutorial/tu5_tree_stash",
+  "site": "woods",
+  "biomes": [
+    "relict:old_forest",
+    "relict:indev_woods",
+    "relict:rainforest"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

@@ -1,0 +1,55 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:wheat"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.crops.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.crops.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "crops": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "relict:wheat"
+            ]
+          },
+          {
+            "items": [
+              "relict:bread"
+            ]
+          },
+          {
+            "items": [
+              "relict:potato"
+            ]
+          },
+          {
+            "items": [
+              "relict:carrot"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "crops"
+    ]
+  ],
+  "parent": "relict:old_world/wood",
+  "rewards": {
+    "experience": 10
+  }
+}

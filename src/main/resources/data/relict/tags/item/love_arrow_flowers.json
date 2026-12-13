@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:poppy",
+    "relict:dandelion",
+    "relict:poppy",
+    "relict:classic_poppy",
+    "relict:cyan_rose",
+    "relict:buttercup",
+    "relict:paeonia"
+  ]
+}

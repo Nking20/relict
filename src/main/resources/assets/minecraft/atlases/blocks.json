@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "type": "single",
+      "resource": "minecraft:entity/shulker/shulker",
+      "sprite": "relict:technical/shulker"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:entity/bed/red",
+      "sprite": "relict:technical/red_bed"
+    }
+  ]
+}

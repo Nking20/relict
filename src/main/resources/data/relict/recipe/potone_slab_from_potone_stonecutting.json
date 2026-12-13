@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "relict:potone"
+  },
+  "result": {
+    "count": 2,
+    "id": "relict:potone_slab"
+  }
+}

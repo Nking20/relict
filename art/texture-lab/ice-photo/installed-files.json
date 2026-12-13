@@ -1,0 +1,8 @@
+[
+  "src\\main\\resources\\assets\\relict\\sounds.json",
+  "src\\main\\resources\\assets\\relict\\lang\\zh_cn.json",
+  "src\\main\\resources\\assets\\relict\\lang\\en_us.json",
+  "src\\main\\resources\\assets\\relict\\models\\block\\old_album.json",
+  "src\\main\\resources\\assets\\relict\\models\\item\\old_album.json",
+  "src\\main\\resources\\assets\\relict\\blockstates\\old_album.json"
+]

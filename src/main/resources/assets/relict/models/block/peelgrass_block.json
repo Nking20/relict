@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "relict:block/potato_island/peelgrass_block_top",
+    "side": "relict:block/potato_island/peelgrass_block_side",
+    "bottom": "relict:block/potato_island/terredepomme"
+  }
+}

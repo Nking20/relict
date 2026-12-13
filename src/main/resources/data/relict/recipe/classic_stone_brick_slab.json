@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "relict:classic_stone_bricks"
+    }
+  },
+  "result": {
+    "id": "relict:classic_stone_brick_slab",
+    "count": 6
+  }
+}

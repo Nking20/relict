@@ -1,0 +1,115 @@
+{
+  "name": "始源钢锭",
+  "kind": "item",
+  "size": 16,
+  "brief": "原生16像素，左上光源，四种结构差异，限制对比与纹理密度。草色为最终配色预览，集成时另处理染色。",
+  "references": [
+    "项目当前草方块与始源钢贴图：仅对比",
+    "早期原版石头与铁工具：仅分析像素密度，不提取复制"
+  ],
+  "palette": {
+    "O": "#293B35",
+    "D": "#3B5548",
+    "S": "#536F5B",
+    "M": "#77927A",
+    "L": "#A3BA9E",
+    "H": "#D2DDC1",
+    "w": "#60442B",
+    "v": "#97703F",
+    "u": "#BC9155"
+  },
+  "candidates": [
+    {
+      "id": "candidate_1",
+      "label": "经典细粒",
+      "design": "经典细粒：布局和外轮廓独立设计",
+      "pixels": [
+        "................",
+        "................",
+        "................",
+        "......DDDDDDD...",
+        ".....DDLLLLLLD..",
+        "....DDHHHLLLLD..",
+        "...DLLLLMMLLLLD.",
+        "..DLLLLLLLLLLDD.",
+        "..DSDDLLLLLDSDD.",
+        "..DSSSSDDLDSSDD.",
+        "..DSSSSSSSSSSDD.",
+        "..DDDDSSSSSDD...",
+        "......DDDSDD....",
+        ".........D......",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "id": "candidate_2",
+      "label": "朴素古矿",
+      "design": "朴素古矿：布局和外轮廓独立设计",
+      "pixels": [
+        "................",
+        "................",
+        "................",
+        ".....DDDDDDDD...",
+        "....DDHHHLLLLD..",
+        "...DDLLLLLLLLLD.",
+        "..DLLLLLLLLLLDD.",
+        "..DLLLLLLLLLDDD.",
+        "..DSMMMMMMMDSDD.",
+        "..DSSSSSDSSSSDD.",
+        "..DSSSSSSSSSSDD.",
+        "..DDDDSSSSSDD...",
+        "..DDDDDDDSDD....",
+        "................",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "id": "candidate_3",
+      "label": "冷灰层理",
+      "design": "冷灰层理：布局和外轮廓独立设计",
+      "pixels": [
+        "................",
+        "................",
+        "................",
+        "........D.......",
+        ".......DLDDDDD..",
+        "......DLHHLLLD..",
+        "....DDLLLMLLDDD.",
+        "...DLLLLLLLDDDD.",
+        "..DLLLLLLLDDSD..",
+        "..DSSSSDLDDSS...",
+        "..DSSSSSSSSSS...",
+        "..DDDDSSSSS.....",
+        "........DS......",
+        "................",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "id": "candidate_4",
+      "label": "荒野风化",
+      "design": "荒野风化：布局和外轮廓独立设计",
+      "pixels": [
+        "................",
+        "................",
+        "................",
+        "........D.......",
+        "....DDDDLDDDD...",
+        "...DDHHLLLLLDD..",
+        "...DLLMLLLLLLD..",
+        "..DLLLMLLLLLLLD.",
+        "..DSDLLLLSLLSDD.",
+        "...SSSLLLDLSSD..",
+        "...SSSSSLSSSSD..",
+        "...DDDSSSSSDDD..",
+        "......DDDSD.....",
+        "........D.......",
+        "................",
+        "................"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:classic_jungle_sapling"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.jungle.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.jungle.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "jungle": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "relict:old_world",
+              "biomes": [
+                "relict:classic_jungle"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "jungle"
+    ]
+  ],
+  "parent": "relict:old_world/wood"
+}

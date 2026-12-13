@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "relict:block/potone_slab"
+    },
+    "type=double": {
+      "model": "relict:block/potone"
+    },
+    "type=top": {
+      "model": "relict:block/potone_slab_top"
+    }
+  }
+}

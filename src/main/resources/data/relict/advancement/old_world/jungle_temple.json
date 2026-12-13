@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:mossy_cobblestone"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.jungle_temple.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.jungle_temple.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "visit": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "relict:old_world",
+              "structures": [
+                "relict:classic_jungle_temple"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit"
+    ]
+  ],
+  "parent": "relict:old_world/jungle",
+  "rewards": {
+    "experience": 10
+  }
+}

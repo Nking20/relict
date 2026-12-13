@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "relict:old_birch_forest",
+    "relict:old_forest",
+    "relict:indev_woods"
+  ],
+  "features": "relict:old_fallen_log",
+  "step": "vegetal_decoration"
+}

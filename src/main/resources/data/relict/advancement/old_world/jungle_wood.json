@@ -1,0 +1,47 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:classic_jungle_planks"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.jungle_wood.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.jungle_wood.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "wood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "relict:classic_jungle_log"
+            ]
+          },
+          {
+            "items": [
+              "relict:classic_jungle_leaves"
+            ]
+          },
+          {
+            "items": [
+              "relict:classic_jungle_sapling"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wood"
+    ]
+  ],
+  "parent": "relict:old_world/jungle"
+}

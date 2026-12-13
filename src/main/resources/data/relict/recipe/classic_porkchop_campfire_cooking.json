@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "relict:classic_porkchop"
+  },
+  "result": {
+    "id": "relict:classic_cooked_porkchop",
+    "count": 1
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

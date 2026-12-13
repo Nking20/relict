@@ -1,0 +1,3604 @@
+[
+  {
+    "id": "well_room",
+    "pool": "地下探索",
+    "weight": 18,
+    "crop": [
+      [
+        -217,
+        54,
+        -47
+      ],
+      [
+        -183,
+        63,
+        -30
+      ]
+    ],
+    "focus": [
+      -195,
+      56,
+      -36
+    ],
+    "layers": [
+      56,
+      60
+    ],
+    "environment": "靠岸石质浅层，室顶距地表 5–12 格，入口接岸壁，水面高度与原井下路线相容。",
+    "gameplay": "照明折道通向水位下的小石室。保留原房间和墙炬，箱内为火把、煤和面包。",
+    "issue": "井上村庄未纳入。通道端必须接已存在的岸壁洞口，低位岩壁和相邻水域需检查渗水。",
+    "air": [
+      [
+        [
+          -213,
+          55,
+          -45
+        ],
+        [
+          -187,
+          61,
+          -32
+        ],
+        [
+          -194,
+          56,
+          -36
+        ]
+      ],
+      [
+        [
+          -215,
+          57,
+          -46
+        ],
+        [
+          -209,
+          62,
+          -42
+        ],
+        [
+          -213,
+          59,
+          -44
+        ]
+      ]
+    ],
+    "loot": [
+      [
+        [
+          -195,
+          56,
+          -36
+        ],
+        [
+          [
+            "torch",
+            6
+          ],
+          [
+            "coal",
+            2
+          ],
+          [
+            "bread",
+            1
+          ]
+        ]
+      ]
+    ],
+    "title": "井下密室",
+    "tu": 5,
+    "source_nbt": "../templates/tu5_well_room.nbt",
+    "source_sha256": "826b7ec5448484a7c7ecdebd893df2b008817a22275835e571b1c0795902ea73",
+    "source_size_xyz": [
+      35,
+      10,
+      18
+    ],
+    "data_version": 3955,
+    "nbt": "templates/tu5_well_room.nbt",
+    "min": [
+      -214,
+      54,
+      -47
+    ],
+    "max": [
+      -183,
+      63,
+      -30
+    ],
+    "size_xyz": [
+      32,
+      10,
+      18
+    ],
+    "writes": 840,
+    "explicit_air": 122,
+    "explicit_fluid": 0,
+    "stripped_properties": {},
+    "materials": {
+      "relict:stone": 40,
+      "minecraft:stone_brick_stairs": 6,
+      "minecraft:air": 122,
+      "minecraft:wall_torch": 7,
+      "minecraft:dirt": 3,
+      "minecraft:stone_bricks": 341,
+      "relict:oak_planks": 184,
+      "minecraft:petrified_oak_slab": 135,
+      "minecraft:smooth_stone_slab": 1,
+      "minecraft:chest": 1
+    },
+    "sha256": "6f52f397f7c273ce522f7e25892d1ec19fd8bcca09ff41ebfb79a8ab5cb47581",
+    "air_open_faces": {
+      "faces_by_source_neighbor": {
+        "water": 3
+      },
+      "sample": [
+        {
+          "cell_xyz": [
+            -189,
+            56,
+            -36
+          ],
+          "missing_xyz": [
+            -188,
+            56,
+            -36
+          ],
+          "source_neighbor": "water"
+        },
+        {
+          "cell_xyz": [
+            -189,
+            57,
+            -36
+          ],
+          "missing_xyz": [
+            -188,
+            57,
+            -36
+          ],
+          "source_neighbor": "water"
+        },
+        {
+          "cell_xyz": [
+            -189,
+            58,
+            -36
+          ],
+          "missing_xyz": [
+            -188,
+            58,
+            -36
+          ],
+          "source_neighbor": "water"
+        }
+      ]
+    },
+    "fluid_open_faces": {
+      "faces_by_source_neighbor": {},
+      "sample": []
+    },
+    "anchors": [
+      {
+        "role": "房间宝箱",
+        "world_xyz": [
+          -195,
+          56,
+          -36
+        ],
+        "local_xyz": [
+          19,
+          2,
+          11
+        ],
+        "state": "minecraft:chest"
+      },
+      {
+        "role": "岸壁一侧的通道墙炬",
+        "world_xyz": [
+          -213,
+          60,
+          -44
+        ],
+        "local_xyz": [
+          1,
+          6,
+          3
+        ],
+        "state": "minecraft:wall_torch"
+      }
+    ],
+    "preview": "previews/tu5_well_room.png"
+  },
+  {
+    "id": "tree_stash",
+    "pool": "地表隐蔽",
+    "weight": 35,
+    "crop": [
+      [
+        167,
+        76,
+        -178
+      ],
+      [
+        187,
+        93,
+        -160
+      ]
+    ],
+    "focus": [
+      174,
+      85,
+      -170
+    ],
+    "layers": [
+      85,
+      91
+    ],
+    "environment": "旧森林或巨木树林边缘，有原地形承托根部，净空高度至少 18 格。",
+    "gameplay": "沿原梯道上树，树冠内找藏箱，继续上攀可到石化橡木台阶平台。",
+    "issue": "保留与两根原主干相连的木料及有木支撑的树叶。需现场观察树冠和现有林冠交叠。",
+    "trunks": [
+      [
+        173,
+        77,
+        -170
+      ],
+      [
+        177,
+        77,
+        -169
+      ]
+    ],
+    "foot": [
+      177,
+      76,
+      -169
+    ],
+    "loot": [
+      [
+        [
+          174,
+          85,
+          -170
+        ],
+        [
+          [
+            "apple",
+            2
+          ],
+          [
+            "string",
+            3
+          ]
+        ]
+      ]
+    ],
+    "title": "古树藏匿点",
+    "tu": 5,
+    "source_nbt": "../templates/tu5_tree_stash.nbt",
+    "source_sha256": "03bd068cae1c53efacc6cee80c67453d96b8eb5ae3b1fae17ad610a43daa762b",
+    "source_size_xyz": [
+      24,
+      18,
+      28
+    ],
+    "data_version": 3955,
+    "nbt": "templates/tu5_tree_stash.nbt",
+    "min": [
+      167,
+      76,
+      -176
+    ],
+    "max": [
+      183,
+      92,
+      -163
+    ],
+    "size_xyz": [
+      17,
+      17,
+      14
+    ],
+    "writes": 857,
+    "explicit_air": 0,
+    "explicit_fluid": 0,
+    "stripped_properties": {},
+    "materials": {
+      "relict:oak_leaves": 755,
+      "minecraft:petrified_oak_slab": 38,
+      "relict:oak_log": 42,
+      "minecraft:torch": 4,
+      "minecraft:chest": 1,
+      "minecraft:ladder": 16,
+      "minecraft:dirt": 1
+    },
+    "sha256": "9521318b5a0d0ba96a4e23c02e81bef0028aea4d38f7e4619748f54b3ebb2962",
+    "air_open_faces": {
+      "faces_by_source_neighbor": {},
+      "sample": []
+    },
+    "fluid_open_faces": {
+      "faces_by_source_neighbor": {},
+      "sample": []
+    },
+    "anchors": [
+      {
+        "role": "树干梯道底端",
+        "world_xyz": [
+          177,
+          77,
+          -170
+        ],
+        "local_xyz": [
+          10,
+          1,
+          6
+        ],
+        "state": "minecraft:ladder"
+      },
+      {
+        "role": "实箱位置",
+        "world_xyz": [
+          174,
+          85,
+          -170
+        ],
+        "local_xyz": [
+          7,
+          9,
+          6
+        ],
+        "state": "minecraft:chest"
+      },
+      {
+        "role": "树上平台火把",
+        "world_xyz": [
+          177,
+          92,
+          -167
+        ],
+        "local_xyz": [
+          10,
+          16,
+          9
+        ],
+        "state": "minecraft:torch"
+      }
+    ],
+    "preview": "previews/tu5_tree_stash.png"
+  },
+  {
+    "id": "mining_shelter",
+    "pool": "地表隐蔽",
+    "weight": 25,
+    "crop": [
+      [
+        103,
+        72,
+        160
+      ],
+      [
+        121,
+        82,
+        172
+      ]
+    ],
+    "focus": [
+      106,
+      74,
+      165
+    ],
+    "layers": [
+      74,
+      77
+    ],
+    "environment": "旧山地或森林裸岩边，入口朝向可步行缓坡，两侧有天然石壁遮掩。",
+    "gameplay": "保留城墙残段之间的庇护室、迎面走道和墙炬。箱内为少量火把、煤和面包。",
+    "issue": "原结构和大城墙相连。这里保留入口局部，安放时侧缘应贴岩，避免露出断面。",
+    "air": [
+      [
+        [
+          104,
+          74,
+          162
+        ],
+        [
+          119,
+          78,
+          170
+        ],
+        [
+          107,
+          75,
+          165
+        ]
+      ]
+    ],
+    "loot": [
+      [
+        [
+          106,
+          74,
+          165
+        ],
+        [
+          [
+            "torch",
+            5
+          ],
+          [
+            "coal",
+            3
+          ],
+          [
+            "bread",
+            1
+          ]
+        ]
+      ]
+    ],
+    "title": "废弃采矿庇护所",
+    "tu": 9,
+    "source_nbt": "../templates/tu9_mining_shelter.nbt",
+    "source_sha256": "58485660b7795e1fa221252a40924531f0d2d38b453d6b03aa7ae2585e3e11dd",
+    "source_size_xyz": [
+      19,
+      11,
+      13
+    ],
+    "data_version": 3955,
+    "nbt": "templates/tu9_mining_shelter.nbt",
+    "min": [
+      103,
+      73,
+      160
+    ],
+    "max": [
+      120,
+      82,
+      172
+    ],
+    "size_xyz": [
+      18,
+      10,
+      13
+    ],
+    "writes": 773,
+    "explicit_air": 279,
+    "explicit_fluid": 0,
+    "stripped_properties": {},
+    "materials": {
+      "minecraft:smooth_stone_slab": 19,
+      "relict:cobblestone": 297,
+      "minecraft:stone_bricks": 26,
+      "minecraft:air": 279,
+      "minecraft:wall_torch": 4,
+      "relict:stone": 128,
+      "minecraft:chest": 1,
+      "minecraft:netherrack": 2,
+      "minecraft:fire": 2,
+      "relict:oak_planks": 15
+    },
+    "sha256": "b55d482027809844fb415d8143426c201424c75e5664925c09fc52eb5487b115",
+    "air_open_faces": {
+      "faces_by_source_neighbor": {
+        "air": 31
+      },
+      "sample": [
+        {
+          "cell_xyz": [
+            104,
+            74,
+            164
+          ],
+          "missing_xyz": [
+            103,
+            74,
+            164
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            104,
+            74,
+            165
+          ],
+          "missing_xyz": [
+            103,
+            74,
+            165
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            104,
+            74,
+            166
+          ],
+          "missing_xyz": [
+            103,
+            74,
+            166
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            104,
+            74,
+            167
+          ],
+          "missing_xyz": [
+            103,
+            74,
+            167
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            104,
+            74,
+            168
+          ],
+          "missing_xyz": [
+            103,
+            74,
+            168
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            104,
+            75,
+            164
+          ],
+          "missing_xyz": [
+            103,
+            75,
+            164
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            104,
+            75,
+            165
+          ],
+          "missing_xyz": [
+            103,
+            75,
+            165
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            104,
+            75,
+            166
+          ],
+          "missing_xyz": [
+            103,
+            75,
+            166
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            104,
+            75,
+            167
+          ],
+          "missing_xyz": [
+            103,
+            75,
+            167
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            104,
+            75,
+            168
+          ],
+          "missing_xyz": [
+            103,
+            75,
+            168
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            104,
+            76,
+            164
+          ],
+          "missing_xyz": [
+            103,
+            76,
+            164
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            104,
+            76,
+            165
+          ],
+          "missing_xyz": [
+            103,
+            76,
+            165
+          ],
+          "source_neighbor": "air"
+        }
+      ]
+    },
+    "fluid_open_faces": {
+      "faces_by_source_neighbor": {},
+      "sample": []
+    },
+    "anchors": [
+      {
+        "role": "内侧照明",
+        "world_xyz": [
+          105,
+          75,
+          164
+        ],
+        "local_xyz": [
+          2,
+          2,
+          4
+        ],
+        "state": "minecraft:wall_torch"
+      },
+      {
+        "role": "庇护所宝箱",
+        "world_xyz": [
+          106,
+          74,
+          165
+        ],
+        "local_xyz": [
+          3,
+          1,
+          5
+        ],
+        "state": "minecraft:chest"
+      }
+    ],
+    "preview": "previews/tu9_mining_shelter.png"
+  },
+  {
+    "id": "trapdoor_cellar",
+    "pool": "地下探索",
+    "weight": 18,
+    "crop": [
+      [
+        -46,
+        54,
+        243
+      ],
+      [
+        -35,
+        71,
+        254
+      ]
+    ],
+    "focus": [
+      -39,
+      63,
+      252
+    ],
+    "layers": [
+      56,
+      63
+    ],
+    "environment": "旧河岸或湿地边，小屋地坪至少高于正常水面一格，地下室四周有实体覆盖。",
+    "gameplay": "地上小屋里掀开活板门，下七格梯道进入地下室。保留阁下布局和室内设施。",
+    "issue": "若潮水可从梯井或墙底进入则放弃候选。屋檐与周边树冠需留净空。",
+    "keep_logs": true,
+    "air": [
+      [
+        [
+          -44,
+          56,
+          247
+        ],
+        [
+          -39,
+          62,
+          252
+        ],
+        [
+          -42,
+          57,
+          248
+        ]
+      ],
+      [
+        [
+          -43,
+          63,
+          245
+        ],
+        [
+          -38,
+          66,
+          252
+        ],
+        [
+          -41,
+          64,
+          249
+        ]
+      ]
+    ],
+    "loot": [
+      [
+        [
+          -42,
+          56,
+          247
+        ],
+        [
+          [
+            "iron_ingot",
+            1
+          ],
+          [
+            "bread",
+            2
+          ],
+          [
+            "torch",
+            4
+          ]
+        ]
+      ]
+    ],
+    "title": "活板门地下室",
+    "tu": 9,
+    "source_nbt": "../templates/tu9_trapdoor_cellar.nbt",
+    "source_sha256": "2cc14feaef6f4a8e41ff8ba0d06d87c5a622fe238276118b0f2ab98eeead40be",
+    "source_size_xyz": [
+      12,
+      18,
+      12
+    ],
+    "data_version": 3955,
+    "nbt": "templates/tu9_trapdoor_cellar.nbt",
+    "min": [
+      -45,
+      55,
+      244
+    ],
+    "max": [
+      -36,
+      70,
+      253
+    ],
+    "size_xyz": [
+      10,
+      16,
+      10
+    ],
+    "writes": 735,
+    "explicit_air": 253,
+    "explicit_fluid": 0,
+    "stripped_properties": {},
+    "materials": {
+      "minecraft:mossy_stone_bricks": 27,
+      "minecraft:stone_bricks": 86,
+      "minecraft:cracked_stone_bricks": 16,
+      "relict:cobblestone": 70,
+      "relict:oak_stairs": 77,
+      "relict:mossy_cobblestone": 7,
+      "minecraft:air": 253,
+      "minecraft:wall_torch": 7,
+      "minecraft:furnace": 1,
+      "minecraft:glass_pane": 20,
+      "relict:oak_planks": 117,
+      "minecraft:bookshelf": 6,
+      "minecraft:chest": 1,
+      "minecraft:crafting_table": 1,
+      "relict:oak_log": 32,
+      "minecraft:oak_fence": 1,
+      "minecraft:oak_pressure_plate": 1,
+      "minecraft:ladder": 7,
+      "minecraft:oak_trapdoor": 1,
+      "minecraft:red_bed": 2,
+      "minecraft:oak_door": 2
+    },
+    "sha256": "d8adba01271ce7010289888644c5ef684bd1c26285bd899345aaa16b399a1647",
+    "air_open_faces": {
+      "faces_by_source_neighbor": {},
+      "sample": []
+    },
+    "fluid_open_faces": {
+      "faces_by_source_neighbor": {},
+      "sample": []
+    },
+    "anchors": [
+      {
+        "role": "小屋门",
+        "world_xyz": [
+          -37,
+          63,
+          248
+        ],
+        "local_xyz": [
+          8,
+          8,
+          4
+        ],
+        "state": "minecraft:oak_door"
+      },
+      {
+        "role": "室内活板门",
+        "world_xyz": [
+          -39,
+          63,
+          252
+        ],
+        "local_xyz": [
+          6,
+          8,
+          8
+        ],
+        "state": "minecraft:oak_trapdoor"
+      },
+      {
+        "role": "梯道底端",
+        "world_xyz": [
+          -39,
+          56,
+          252
+        ],
+        "local_xyz": [
+          6,
+          1,
+          8
+        ],
+        "state": "minecraft:ladder"
+      },
+      {
+        "role": "地下室宝箱",
+        "world_xyz": [
+          -42,
+          56,
+          247
+        ],
+        "local_xyz": [
+          3,
+          1,
+          3
+        ],
+        "state": "minecraft:chest"
+      }
+    ],
+    "preview": "previews/tu9_trapdoor_cellar.png"
+  },
+  {
+    "id": "lava_mechanism",
+    "pool": "地下探索",
+    "weight": 7,
+    "crop": [
+      [
+        -208,
+        59,
+        -57
+      ],
+      [
+        -185,
+        68,
+        -37
+      ]
+    ],
+    "focus": [
+      -190,
+      63,
+      -54
+    ],
+    "layers": [
+      60,
+      63
+    ],
+    "environment": "干燥石质山脚或浅层岩洞，线路底部有完整石质承托，与水源隔开。",
+    "gameplay": "原拉杆、6 个黏性活塞、24 格红石线及 5 个中继器都保留。玩家可观察或尝试借踏石过岩浆。",
+    "issue": "源存档没有随结构带出排程刻。需实测入口拉杆能否稳定抬起整条踏石，并验证各旋转下的线路。",
+    "air": [
+      [
+        [
+          -206,
+          61,
+          -56
+        ],
+        [
+          -188,
+          66,
+          -39
+        ],
+        [
+          -204,
+          63,
+          -41
+        ]
+      ],
+      [
+        [
+          -194,
+          62,
+          -56
+        ],
+        [
+          -187,
+          66,
+          -49
+        ],
+        [
+          -190,
+          63,
+          -53
+        ]
+      ]
+    ],
+    "fluid": [
+      [
+        [
+          -203,
+          61,
+          -53
+        ],
+        [
+          -190,
+          63,
+          -39
+        ],
+        [
+          -202,
+          62,
+          -42
+        ]
+      ]
+    ],
+    "fluid_names": [
+      "lava"
+    ],
+    "mechanism": {
+      "sticky_piston": 6,
+      "redstone_wire": 24,
+      "repeater": 5,
+      "lever": 1
+    },
+    "loot": [
+      [
+        [
+          -205,
+          63,
+          -41
+        ],
+        [
+          [
+            "iron_ingot",
+            2
+          ],
+          [
+            "torch",
+            4
+          ]
+        ]
+      ]
+    ],
+    "title": "岩浆机关洞穴",
+    "tu": 12,
+    "source_nbt": "../templates/tu12_lava_mechanism.nbt",
+    "source_sha256": "a0c039868e51cfeeba1c7d6336304e13cc567c1da1976b69b99bf606825c383a",
+    "source_size_xyz": [
+      24,
+      10,
+      21
+    ],
+    "data_version": 3955,
+    "nbt": "templates/tu12_lava_mechanism.nbt",
+    "min": [
+      -207,
+      59,
+      -56
+    ],
+    "max": [
+      -187,
+      66,
+      -38
+    ],
+    "size_xyz": [
+      21,
+      8,
+      19
+    ],
+    "writes": 1390,
+    "explicit_air": 816,
+    "explicit_fluid": 75,
+    "stripped_properties": {},
+    "materials": {
+      "minecraft:grass_block": 119,
+      "minecraft:air": 816,
+      "minecraft:dirt": 22,
+      "relict:stone": 291,
+      "minecraft:chest": 1,
+      "minecraft:wall_torch": 1,
+      "minecraft:gravel": 1,
+      "minecraft:lava": 75,
+      "minecraft:redstone_wire": 24,
+      "minecraft:sticky_piston": 6,
+      "minecraft:repeater": 5,
+      "minecraft:chiseled_stone_bricks": 6,
+      "minecraft:bricks": 1,
+      "minecraft:torch": 3,
+      "minecraft:lever": 1,
+      "minecraft:sand": 18
+    },
+    "sha256": "782f86026bb388d1616faa2c7391daafb5122c400639e4bebc3a33c36e2fb4a7",
+    "air_open_faces": {
+      "faces_by_source_neighbor": {
+        "short_grass": 82,
+        "air": 355,
+        "lava": 6
+      },
+      "sample": [
+        {
+          "cell_xyz": [
+            -206,
+            63,
+            -52
+          ],
+          "missing_xyz": [
+            -205,
+            63,
+            -52
+          ],
+          "source_neighbor": "short_grass"
+        },
+        {
+          "cell_xyz": [
+            -206,
+            63,
+            -52
+          ],
+          "missing_xyz": [
+            -207,
+            63,
+            -52
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -206,
+            64,
+            -55
+          ],
+          "missing_xyz": [
+            -207,
+            64,
+            -55
+          ],
+          "source_neighbor": "short_grass"
+        },
+        {
+          "cell_xyz": [
+            -206,
+            64,
+            -55
+          ],
+          "missing_xyz": [
+            -206,
+            64,
+            -54
+          ],
+          "source_neighbor": "short_grass"
+        },
+        {
+          "cell_xyz": [
+            -206,
+            64,
+            -55
+          ],
+          "missing_xyz": [
+            -206,
+            64,
+            -56
+          ],
+          "source_neighbor": "short_grass"
+        },
+        {
+          "cell_xyz": [
+            -206,
+            64,
+            -53
+          ],
+          "missing_xyz": [
+            -207,
+            64,
+            -53
+          ],
+          "source_neighbor": "short_grass"
+        },
+        {
+          "cell_xyz": [
+            -206,
+            64,
+            -53
+          ],
+          "missing_xyz": [
+            -206,
+            64,
+            -54
+          ],
+          "source_neighbor": "short_grass"
+        },
+        {
+          "cell_xyz": [
+            -206,
+            64,
+            -52
+          ],
+          "missing_xyz": [
+            -207,
+            64,
+            -52
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -206,
+            64,
+            -51
+          ],
+          "missing_xyz": [
+            -205,
+            64,
+            -51
+          ],
+          "source_neighbor": "short_grass"
+        },
+        {
+          "cell_xyz": [
+            -206,
+            64,
+            -51
+          ],
+          "missing_xyz": [
+            -207,
+            64,
+            -51
+          ],
+          "source_neighbor": "short_grass"
+        },
+        {
+          "cell_xyz": [
+            -206,
+            65,
+            -56
+          ],
+          "missing_xyz": [
+            -207,
+            65,
+            -56
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -206,
+            65,
+            -56
+          ],
+          "missing_xyz": [
+            -206,
+            64,
+            -56
+          ],
+          "source_neighbor": "short_grass"
+        }
+      ]
+    },
+    "fluid_open_faces": {
+      "faces_by_source_neighbor": {
+        "lava": 4
+      },
+      "sample": [
+        {
+          "cell_xyz": [
+            -190,
+            62,
+            -49
+          ],
+          "missing_xyz": [
+            -189,
+            62,
+            -49
+          ],
+          "source_neighbor": "lava"
+        },
+        {
+          "cell_xyz": [
+            -190,
+            62,
+            -48
+          ],
+          "missing_xyz": [
+            -189,
+            62,
+            -48
+          ],
+          "source_neighbor": "lava"
+        },
+        {
+          "cell_xyz": [
+            -190,
+            62,
+            -47
+          ],
+          "missing_xyz": [
+            -189,
+            62,
+            -47
+          ],
+          "source_neighbor": "lava"
+        },
+        {
+          "cell_xyz": [
+            -190,
+            62,
+            -46
+          ],
+          "missing_xyz": [
+            -189,
+            62,
+            -46
+          ],
+          "source_neighbor": "lava"
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "role": "入口拉杆",
+        "world_xyz": [
+          -190,
+          63,
+          -54
+        ],
+        "local_xyz": [
+          17,
+          4,
+          2
+        ],
+        "state": "minecraft:lever"
+      },
+      {
+        "role": "路线末端黏性活塞",
+        "world_xyz": [
+          -200,
+          60,
+          -41
+        ],
+        "local_xyz": [
+          7,
+          1,
+          15
+        ],
+        "state": "minecraft:sticky_piston"
+      },
+      {
+        "role": "洞底宝箱",
+        "world_xyz": [
+          -205,
+          63,
+          -41
+        ],
+        "local_xyz": [
+          2,
+          4,
+          15
+        ],
+        "state": "minecraft:chest"
+      }
+    ],
+    "preview": "previews/tu12_lava_mechanism.png"
+  },
+  {
+    "id": "lake_cave",
+    "pool": "水域探索",
+    "weight": 40,
+    "crop": [
+      [
+        -10,
+        51,
+        135
+      ],
+      [
+        9,
+        70,
+        156
+      ]
+    ],
+    "focus": [
+      0,
+      54,
+      153
+    ],
+    "layers": [
+      54,
+      65
+    ],
+    "environment": "内陆湖或宽河湾，水面接小亭中段，湖底连续石层包围楼梯和主室。",
+    "gameplay": "从水面小亭下到灯照石砖大厅，沿楼梯抵达深处宝箱。",
+    "issue": "湖面由目标水体提供。需对小亭竖向连通处和大厅顶部做漏水与困人检查。",
+    "air": [
+      [
+        [
+          -7,
+          54,
+          138
+        ],
+        [
+          7,
+          60,
+          153
+        ],
+        [
+          0,
+          54,
+          152
+        ]
+      ],
+      [
+        [
+          -2,
+          58,
+          139
+        ],
+        [
+          2,
+          65,
+          142
+        ],
+        [
+          0,
+          61,
+          140
+        ]
+      ]
+    ],
+    "loot": [
+      [
+        [
+          0,
+          54,
+          153
+        ],
+        [
+          [
+            "coal",
+            3
+          ],
+          [
+            "iron_ingot",
+            1
+          ],
+          [
+            "torch",
+            4
+          ]
+        ]
+      ]
+    ],
+    "title": "湖底洞穴",
+    "tu": 12,
+    "source_nbt": "../templates/tu12_lake_cave.nbt",
+    "source_sha256": "48eb98a9e558cb1214ba10207b08e42fa663f4f65bf8cadb7f75bc19de098ba8",
+    "source_size_xyz": [
+      20,
+      20,
+      22
+    ],
+    "data_version": 3955,
+    "nbt": "templates/tu12_lake_cave.nbt",
+    "min": [
+      -9,
+      51,
+      137
+    ],
+    "max": [
+      8,
+      69,
+      154
+    ],
+    "size_xyz": [
+      18,
+      19,
+      18
+    ],
+    "writes": 1232,
+    "explicit_air": 513,
+    "explicit_fluid": 0,
+    "stripped_properties": {},
+    "materials": {
+      "minecraft:stone_bricks": 373,
+      "minecraft:mossy_stone_bricks": 94,
+      "minecraft:cracked_stone_bricks": 80,
+      "minecraft:air": 513,
+      "minecraft:wall_torch": 8,
+      "minecraft:stone_brick_stairs": 112,
+      "minecraft:chiseled_stone_bricks": 43,
+      "minecraft:glowstone": 8,
+      "minecraft:chest": 1
+    },
+    "sha256": "625b45b15b7debda5980ae87a533d819c07e6a60cf9a88c793f8c147345c1612",
+    "air_open_faces": {
+      "faces_by_source_neighbor": {
+        "vine": 225,
+        "air": 104,
+        "water": 33
+      },
+      "sample": [
+        {
+          "cell_xyz": [
+            -7,
+            54,
+            144
+          ],
+          "missing_xyz": [
+            -7,
+            53,
+            144
+          ],
+          "source_neighbor": "vine"
+        },
+        {
+          "cell_xyz": [
+            -7,
+            54,
+            145
+          ],
+          "missing_xyz": [
+            -7,
+            53,
+            145
+          ],
+          "source_neighbor": "vine"
+        },
+        {
+          "cell_xyz": [
+            -7,
+            54,
+            145
+          ],
+          "missing_xyz": [
+            -7,
+            54,
+            146
+          ],
+          "source_neighbor": "vine"
+        },
+        {
+          "cell_xyz": [
+            -7,
+            54,
+            147
+          ],
+          "missing_xyz": [
+            -7,
+            53,
+            147
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -7,
+            54,
+            147
+          ],
+          "missing_xyz": [
+            -7,
+            54,
+            146
+          ],
+          "source_neighbor": "vine"
+        },
+        {
+          "cell_xyz": [
+            -7,
+            55,
+            145
+          ],
+          "missing_xyz": [
+            -7,
+            55,
+            146
+          ],
+          "source_neighbor": "vine"
+        },
+        {
+          "cell_xyz": [
+            -7,
+            55,
+            147
+          ],
+          "missing_xyz": [
+            -7,
+            55,
+            146
+          ],
+          "source_neighbor": "vine"
+        },
+        {
+          "cell_xyz": [
+            -7,
+            56,
+            145
+          ],
+          "missing_xyz": [
+            -7,
+            56,
+            146
+          ],
+          "source_neighbor": "vine"
+        },
+        {
+          "cell_xyz": [
+            -7,
+            56,
+            147
+          ],
+          "missing_xyz": [
+            -7,
+            56,
+            146
+          ],
+          "source_neighbor": "vine"
+        },
+        {
+          "cell_xyz": [
+            -7,
+            57,
+            146
+          ],
+          "missing_xyz": [
+            -7,
+            56,
+            146
+          ],
+          "source_neighbor": "vine"
+        },
+        {
+          "cell_xyz": [
+            -6,
+            54,
+            144
+          ],
+          "missing_xyz": [
+            -6,
+            53,
+            144
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -6,
+            54,
+            145
+          ],
+          "missing_xyz": [
+            -6,
+            53,
+            145
+          ],
+          "source_neighbor": "air"
+        }
+      ]
+    },
+    "fluid_open_faces": {
+      "faces_by_source_neighbor": {},
+      "sample": []
+    },
+    "anchors": [
+      {
+        "role": "湖面小亭萤石",
+        "world_xyz": [
+          -2,
+          65,
+          137
+        ],
+        "local_xyz": [
+          7,
+          14,
+          0
+        ],
+        "state": "minecraft:glowstone"
+      },
+      {
+        "role": "主室楼梯",
+        "world_xyz": [
+          0,
+          53,
+          149
+        ],
+        "local_xyz": [
+          9,
+          2,
+          12
+        ],
+        "state": "minecraft:stone_brick_stairs"
+      },
+      {
+        "role": "主室宝箱",
+        "world_xyz": [
+          0,
+          54,
+          153
+        ],
+        "local_xyz": [
+          9,
+          3,
+          16
+        ],
+        "state": "minecraft:chest"
+      }
+    ],
+    "preview": "previews/tu12_lake_cave.png"
+  },
+  {
+    "id": "spider_lair",
+    "pool": "地下探索",
+    "weight": 18,
+    "crop": [
+      [
+        347,
+        68,
+        -70
+      ],
+      [
+        381,
+        83,
+        -52
+      ]
+    ],
+    "focus": [
+      365,
+      74,
+      -57
+    ],
+    "layers": [
+      74,
+      77
+    ],
+    "environment": "浅层石质洞穴或崖侧洞口，外面可自然看到蛛网，洞内有遮顶。",
+    "gameplay": "原洞口和 137 格配置蛛网保留。刷怪笼改用 Relict 经典蜘蛛，穿过蛛网可到小藏箱。",
+    "issue": "刷怪笼与两端洞口需要现场实测。入口两侧的天然洞线只保留与巢穴相关段。",
+    "air": [
+      [
+        [
+          349,
+          71,
+          -68
+        ],
+        [
+          379,
+          80,
+          -54
+        ],
+        [
+          366,
+          75,
+          -57
+        ]
+      ],
+      [
+        [
+          350,
+          71,
+          -68
+        ],
+        [
+          361,
+          77,
+          -56
+        ],
+        [
+          354,
+          75,
+          -62
+        ]
+      ],
+      [
+        [
+          369,
+          71,
+          -65
+        ],
+        [
+          379,
+          77,
+          -54
+        ],
+        [
+          375,
+          75,
+          -57
+        ]
+      ]
+    ],
+    "spawner": "relict:classic_spider",
+    "mechanism": {
+      "cobweb": 137,
+      "spawner": 1
+    },
+    "loot": [
+      [
+        [
+          367,
+          75,
+          -57
+        ],
+        [
+          [
+            "string",
+            4
+          ],
+          [
+            "bread",
+            1
+          ],
+          [
+            "arrow",
+            4
+          ]
+        ]
+      ]
+    ],
+    "title": "蜘蛛巢穴",
+    "tu": 12,
+    "source_nbt": "../templates/tu12_spider_lair.nbt",
+    "source_sha256": "6905406bce5befe0ce0f7cdc8c0b2563396355cd207eb653aea950296b71b8ff",
+    "source_size_xyz": [
+      35,
+      16,
+      19
+    ],
+    "data_version": 3955,
+    "nbt": "templates/tu12_spider_lair.nbt",
+    "min": [
+      348,
+      70,
+      -69
+    ],
+    "max": [
+      380,
+      80,
+      -54
+    ],
+    "size_xyz": [
+      33,
+      11,
+      16
+    ],
+    "writes": 2564,
+    "explicit_air": 1731,
+    "explicit_fluid": 0,
+    "stripped_properties": {},
+    "materials": {
+      "minecraft:grass_block": 187,
+      "minecraft:air": 1731,
+      "relict:stone": 268,
+      "minecraft:dirt": 229,
+      "minecraft:cobweb": 137,
+      "minecraft:gravel": 10,
+      "minecraft:spawner": 1,
+      "minecraft:chest": 1
+    },
+    "sha256": "5defb2cfa866ad385eff60b558ceeb39d27593bc1531ab51a65ee8fe7f5785f3",
+    "air_open_faces": {
+      "faces_by_source_neighbor": {
+        "air": 602,
+        "short_grass": 21,
+        "dandelion": 4
+      },
+      "sample": [
+        {
+          "cell_xyz": [
+            349,
+            71,
+            -68
+          ],
+          "missing_xyz": [
+            348,
+            71,
+            -68
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            349,
+            71,
+            -68
+          ],
+          "missing_xyz": [
+            349,
+            70,
+            -68
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            349,
+            71,
+            -68
+          ],
+          "missing_xyz": [
+            349,
+            71,
+            -69
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            349,
+            71,
+            -67
+          ],
+          "missing_xyz": [
+            348,
+            71,
+            -67
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            349,
+            71,
+            -67
+          ],
+          "missing_xyz": [
+            349,
+            70,
+            -67
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            349,
+            71,
+            -66
+          ],
+          "missing_xyz": [
+            348,
+            71,
+            -66
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            349,
+            71,
+            -66
+          ],
+          "missing_xyz": [
+            349,
+            70,
+            -66
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            349,
+            71,
+            -65
+          ],
+          "missing_xyz": [
+            348,
+            71,
+            -65
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            349,
+            71,
+            -65
+          ],
+          "missing_xyz": [
+            349,
+            70,
+            -65
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            349,
+            71,
+            -64
+          ],
+          "missing_xyz": [
+            348,
+            71,
+            -64
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            349,
+            71,
+            -64
+          ],
+          "missing_xyz": [
+            349,
+            70,
+            -64
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            349,
+            71,
+            -63
+          ],
+          "missing_xyz": [
+            348,
+            71,
+            -63
+          ],
+          "source_neighbor": "air"
+        }
+      ]
+    },
+    "fluid_open_faces": {
+      "faces_by_source_neighbor": {},
+      "sample": []
+    },
+    "anchors": [
+      {
+        "role": "蜘蛛刷怪笼",
+        "world_xyz": [
+          365,
+          74,
+          -57
+        ],
+        "local_xyz": [
+          17,
+          4,
+          12
+        ],
+        "state": "minecraft:spawner"
+      },
+      {
+        "role": "巢穴宝箱",
+        "world_xyz": [
+          367,
+          75,
+          -57
+        ],
+        "local_xyz": [
+          19,
+          5,
+          12
+        ],
+        "state": "minecraft:chest"
+      }
+    ],
+    "preview": "previews/tu12_spider_lair.png"
+  },
+  {
+    "id": "swamp_ruins",
+    "pool": "地表隐蔽",
+    "weight": 40,
+    "crop": [
+      [
+        -20,
+        61,
+        -376
+      ],
+      [
+        4,
+        68,
+        -352
+      ]
+    ],
+    "focus": [
+      -15,
+      63,
+      -371
+    ],
+    "layers": [
+      62,
+      65
+    ],
+    "environment": "旧河岸或低洼暖湿地，地面起伏不超过 2 格，可有浅水但重要残墙有支撑。",
+    "gameplay": "苔石砖断墙、零散基座和中心萤石构成地表线索，箱藏在残墙边。",
+    "issue": "零散残墙底座可能跨坡，未来逐点检查承托并拒绝大幅地形修整。",
+    "loot": [
+      [
+        [
+          -15,
+          63,
+          -371
+        ],
+        [
+          [
+            "coal",
+            2
+          ],
+          [
+            "wheat",
+            3
+          ]
+        ]
+      ]
+    ],
+    "title": "沼泽遗迹",
+    "tu": 14,
+    "source_nbt": "../templates/tu14_swamp_ruins.nbt",
+    "source_sha256": "018659b143844073433c40c9c90d57203ec9c817be418f2994bee24c1a5e2e24",
+    "source_size_xyz": [
+      25,
+      8,
+      25
+    ],
+    "data_version": 3955,
+    "nbt": "templates/tu14_swamp_ruins.nbt",
+    "min": [
+      -18,
+      62,
+      -374
+    ],
+    "max": [
+      2,
+      66,
+      -354
+    ],
+    "size_xyz": [
+      21,
+      5,
+      21
+    ],
+    "writes": 106,
+    "explicit_air": 0,
+    "explicit_fluid": 0,
+    "stripped_properties": {},
+    "materials": {
+      "minecraft:mossy_stone_bricks": 104,
+      "minecraft:chest": 1,
+      "minecraft:glowstone": 1
+    },
+    "sha256": "80eec3e00a9cb87d1e976639ebac3a11dc249aad0d15f4fef44784091380b23a",
+    "air_open_faces": {
+      "faces_by_source_neighbor": {},
+      "sample": []
+    },
+    "fluid_open_faces": {
+      "faces_by_source_neighbor": {},
+      "sample": []
+    },
+    "anchors": [
+      {
+        "role": "遗迹中心萤石",
+        "world_xyz": [
+          -8,
+          63,
+          -364
+        ],
+        "local_xyz": [
+          10,
+          1,
+          10
+        ],
+        "state": "minecraft:glowstone"
+      },
+      {
+        "role": "遗迹宝箱",
+        "world_xyz": [
+          -15,
+          63,
+          -371
+        ],
+        "local_xyz": [
+          3,
+          1,
+          3
+        ],
+        "state": "minecraft:chest"
+      }
+    ],
+    "preview": "previews/tu14_swamp_ruins.png"
+  },
+  {
+    "id": "hill_shrine",
+    "pool": "地下探索",
+    "weight": 15,
+    "crop": [
+      [
+        -8,
+        49,
+        321
+      ],
+      [
+        8,
+        71,
+        347
+      ]
+    ],
+    "focus": [
+      0,
+      51,
+      344
+    ],
+    "layers": [
+      53,
+      63
+    ],
+    "environment": "石质缓坡或山坡，入口对外，越向内盖土越深，避免穿透山背。",
+    "gameplay": "石英柱门廊引导向下沿环折石阶进入石砖宝箱室。保留火把照明。",
+    "issue": "保留门廊并限制选面朝向。若内室在另一侧山坡露出则整座放弃。",
+    "air": [
+      [
+        [
+          -6,
+          51,
+          323
+        ],
+        [
+          6,
+          68,
+          345
+        ],
+        [
+          0,
+          52,
+          343
+        ]
+      ],
+      [
+        [
+          -5,
+          62,
+          322
+        ],
+        [
+          5,
+          68,
+          331
+        ],
+        [
+          0,
+          64,
+          326
+        ]
+      ]
+    ],
+    "loot": [
+      [
+        [
+          0,
+          51,
+          344
+        ],
+        [
+          [
+            "torch",
+            6
+          ],
+          [
+            "iron_ingot",
+            1
+          ]
+        ]
+      ]
+    ],
+    "title": "山丘神龛",
+    "tu": 14,
+    "source_nbt": "../templates/tu14_hill_shrine.nbt",
+    "source_sha256": "68d97bff42fdd7bceaec24f48b37a0a6ac1abfa1e31663747e46d2640f3489cf",
+    "source_size_xyz": [
+      17,
+      23,
+      27
+    ],
+    "data_version": 3955,
+    "nbt": "templates/tu14_hill_shrine.nbt",
+    "min": [
+      -7,
+      50,
+      322
+    ],
+    "max": [
+      7,
+      69,
+      345
+    ],
+    "size_xyz": [
+      15,
+      20,
+      24
+    ],
+    "writes": 1235,
+    "explicit_air": 601,
+    "explicit_fluid": 0,
+    "stripped_properties": {},
+    "materials": {
+      "minecraft:dirt": 17,
+      "minecraft:grass_block": 11,
+      "minecraft:stone_bricks": 408,
+      "minecraft:cracked_stone_bricks": 18,
+      "minecraft:mossy_stone_bricks": 44,
+      "minecraft:air": 601,
+      "minecraft:stone_brick_stairs": 43,
+      "minecraft:wall_torch": 13,
+      "relict:stone": 4,
+      "minecraft:chiseled_stone_bricks": 57,
+      "minecraft:quartz_pillar": 12,
+      "minecraft:chest": 1,
+      "minecraft:torch": 2,
+      "minecraft:sand": 4
+    },
+    "sha256": "14efa8735532e6c28bec8d86a6daf4022fb963d637b91db4f2526db660255883",
+    "air_open_faces": {
+      "faces_by_source_neighbor": {
+        "air": 118,
+        "vine": 25,
+        "water": 18,
+        "short_grass": 1,
+        "oak_leaves": 3
+      },
+      "sample": [
+        {
+          "cell_xyz": [
+            -6,
+            65,
+            323
+          ],
+          "missing_xyz": [
+            -6,
+            65,
+            322
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -6,
+            66,
+            323
+          ],
+          "missing_xyz": [
+            -6,
+            66,
+            322
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -6,
+            67,
+            323
+          ],
+          "missing_xyz": [
+            -7,
+            67,
+            323
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -6,
+            67,
+            323
+          ],
+          "missing_xyz": [
+            -6,
+            67,
+            322
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -6,
+            67,
+            324
+          ],
+          "missing_xyz": [
+            -6,
+            68,
+            324
+          ],
+          "source_neighbor": "vine"
+        },
+        {
+          "cell_xyz": [
+            -6,
+            68,
+            323
+          ],
+          "missing_xyz": [
+            -7,
+            68,
+            323
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -6,
+            68,
+            323
+          ],
+          "missing_xyz": [
+            -6,
+            69,
+            323
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -6,
+            68,
+            323
+          ],
+          "missing_xyz": [
+            -6,
+            68,
+            324
+          ],
+          "source_neighbor": "vine"
+        },
+        {
+          "cell_xyz": [
+            -6,
+            68,
+            323
+          ],
+          "missing_xyz": [
+            -6,
+            68,
+            322
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -5,
+            63,
+            322
+          ],
+          "missing_xyz": [
+            -6,
+            63,
+            322
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -5,
+            63,
+            322
+          ],
+          "missing_xyz": [
+            -5,
+            62,
+            322
+          ],
+          "source_neighbor": "water"
+        },
+        {
+          "cell_xyz": [
+            -5,
+            63,
+            322
+          ],
+          "missing_xyz": [
+            -5,
+            63,
+            321
+          ],
+          "source_neighbor": "air"
+        }
+      ]
+    },
+    "fluid_open_faces": {
+      "faces_by_source_neighbor": {},
+      "sample": []
+    },
+    "anchors": [
+      {
+        "role": "门廊石英柱",
+        "world_xyz": [
+          -2,
+          62,
+          327
+        ],
+        "local_xyz": [
+          5,
+          12,
+          5
+        ],
+        "state": "minecraft:quartz_pillar"
+      },
+      {
+        "role": "向内台阶",
+        "world_xyz": [
+          0,
+          51,
+          339
+        ],
+        "local_xyz": [
+          7,
+          1,
+          17
+        ],
+        "state": "minecraft:stone_brick_stairs"
+      },
+      {
+        "role": "内室宝箱",
+        "world_xyz": [
+          0,
+          51,
+          344
+        ],
+        "local_xyz": [
+          7,
+          1,
+          22
+        ],
+        "state": "minecraft:chest"
+      }
+    ],
+    "preview": "previews/tu14_hill_shrine.png"
+  },
+  {
+    "id": "waterfall_cavern",
+    "pool": "地下探索",
+    "weight": 14,
+    "crop": [
+      [
+        122,
+        58,
+        -185
+      ],
+      [
+        141,
+        70,
+        -166
+      ]
+    ],
+    "focus": [
+      130,
+      59,
+      -182
+    ],
+    "layers": [
+      60,
+      64
+    ],
+    "environment": "靠现成瀑布或高差岸壁，有自然水帘和能接入的低位岩壁。",
+    "gameplay": "瀑布侧面进入狭窄折道，里面只留一盏墙炬和小箱。",
+    "issue": "保留与入口相接的原局部水幕。后续对上下游供水和侧壁泄流逐个候选校验。",
+    "air": [
+      [
+        [
+          129,
+          59,
+          -183
+        ],
+        [
+          137,
+          65,
+          -173
+        ],
+        [
+          132,
+          59,
+          -182
+        ]
+      ]
+    ],
+    "fluid": [
+      [
+        [
+          128,
+          61,
+          -176
+        ],
+        [
+          137,
+          68,
+          -168
+        ],
+        [
+          133,
+          63,
+          -173
+        ]
+      ]
+    ],
+    "fluid_names": [
+      "water"
+    ],
+    "loot": [
+      [
+        [
+          130,
+          59,
+          -182
+        ],
+        [
+          [
+            "torch",
+            4
+          ],
+          [
+            "coal",
+            2
+          ]
+        ]
+      ]
+    ],
+    "title": "瀑布秘密洞穴",
+    "tu": 19,
+    "source_nbt": "../templates/tu19_waterfall_cavern.nbt",
+    "source_sha256": "abc00a4314375a070b136a1c9160392a9f10e6edc67a2f5d841c9fbe21d8b3b2",
+    "source_size_xyz": [
+      20,
+      13,
+      20
+    ],
+    "data_version": 3955,
+    "nbt": "templates/tu19_waterfall_cavern.nbt",
+    "min": [
+      127,
+      58,
+      -183
+    ],
+    "max": [
+      138,
+      68,
+      -167
+    ],
+    "size_xyz": [
+      12,
+      11,
+      17
+    ],
+    "writes": 452,
+    "explicit_air": 71,
+    "explicit_fluid": 140,
+    "stripped_properties": {},
+    "materials": {
+      "minecraft:dirt": 115,
+      "relict:stone": 114,
+      "minecraft:water": 140,
+      "minecraft:chest": 1,
+      "minecraft:air": 71,
+      "minecraft:wall_torch": 1,
+      "minecraft:grass_block": 6,
+      "minecraft:gravel": 4
+    },
+    "sha256": "986c01b75b825c66e8cf70065c901ef9e1b952190c735a5d4f00a0201fad7b59",
+    "air_open_faces": {
+      "faces_by_source_neighbor": {},
+      "sample": []
+    },
+    "fluid_open_faces": {
+      "faces_by_source_neighbor": {
+        "water": 37,
+        "air": 145
+      },
+      "sample": [
+        {
+          "cell_xyz": [
+            128,
+            61,
+            -172
+          ],
+          "missing_xyz": [
+            127,
+            61,
+            -172
+          ],
+          "source_neighbor": "water"
+        },
+        {
+          "cell_xyz": [
+            128,
+            61,
+            -171
+          ],
+          "missing_xyz": [
+            127,
+            61,
+            -171
+          ],
+          "source_neighbor": "water"
+        },
+        {
+          "cell_xyz": [
+            128,
+            61,
+            -171
+          ],
+          "missing_xyz": [
+            128,
+            60,
+            -171
+          ],
+          "source_neighbor": "water"
+        },
+        {
+          "cell_xyz": [
+            128,
+            61,
+            -170
+          ],
+          "missing_xyz": [
+            127,
+            61,
+            -170
+          ],
+          "source_neighbor": "water"
+        },
+        {
+          "cell_xyz": [
+            128,
+            61,
+            -170
+          ],
+          "missing_xyz": [
+            128,
+            60,
+            -170
+          ],
+          "source_neighbor": "water"
+        },
+        {
+          "cell_xyz": [
+            128,
+            61,
+            -169
+          ],
+          "missing_xyz": [
+            127,
+            61,
+            -169
+          ],
+          "source_neighbor": "water"
+        },
+        {
+          "cell_xyz": [
+            128,
+            61,
+            -169
+          ],
+          "missing_xyz": [
+            128,
+            60,
+            -169
+          ],
+          "source_neighbor": "water"
+        },
+        {
+          "cell_xyz": [
+            128,
+            61,
+            -168
+          ],
+          "missing_xyz": [
+            127,
+            61,
+            -168
+          ],
+          "source_neighbor": "water"
+        },
+        {
+          "cell_xyz": [
+            128,
+            61,
+            -168
+          ],
+          "missing_xyz": [
+            128,
+            60,
+            -168
+          ],
+          "source_neighbor": "water"
+        },
+        {
+          "cell_xyz": [
+            128,
+            61,
+            -168
+          ],
+          "missing_xyz": [
+            128,
+            61,
+            -167
+          ],
+          "source_neighbor": "water"
+        },
+        {
+          "cell_xyz": [
+            128,
+            62,
+            -175
+          ],
+          "missing_xyz": [
+            128,
+            63,
+            -175
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            128,
+            62,
+            -174
+          ],
+          "missing_xyz": [
+            127,
+            62,
+            -174
+          ],
+          "source_neighbor": "water"
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "role": "洞内墙炬",
+        "world_xyz": [
+          130,
+          61,
+          -182
+        ],
+        "local_xyz": [
+          3,
+          3,
+          1
+        ],
+        "state": "minecraft:wall_torch"
+      },
+      {
+        "role": "洞内宝箱",
+        "world_xyz": [
+          130,
+          59,
+          -182
+        ],
+        "local_xyz": [
+          3,
+          1,
+          1
+        ],
+        "state": "minecraft:chest"
+      }
+    ],
+    "preview": "previews/tu19_waterfall_cavern.png"
+  },
+  {
+    "id": "cave_shrine",
+    "pool": "地下探索",
+    "weight": 10,
+    "crop": [
+      [
+        -185,
+        43,
+        -177
+      ],
+      [
+        -163,
+        52,
+        -154
+      ]
+    ],
+    "focus": [
+      -173,
+      45,
+      -166
+    ],
+    "layers": [
+      44,
+      46
+    ],
+    "environment": "石质地下洞室内的一段中高平台，附近仍能接到自然洞道。",
+    "gameplay": "保持无宝箱、小体量的灵魂沙与铁栅栏神龛。玩家可以从纹理和形状发现异常。",
+    "issue": "原功能无法确认。地形适配时优先让它成为路过能发现的地标。",
+    "air": [
+      [
+        [
+          -181,
+          45,
+          -173
+        ],
+        [
+          -167,
+          49,
+          -159
+        ],
+        [
+          -176,
+          45,
+          -166
+        ]
+      ]
+    ],
+    "title": "洞穴神龛",
+    "tu": 69,
+    "source_nbt": "../templates/tu69_cave_shrine.nbt",
+    "source_sha256": "733304eb25cad8f36cd839fe1c81ac631c733f73203812cf77404364561e25a0",
+    "source_size_xyz": [
+      23,
+      10,
+      24
+    ],
+    "data_version": 3955,
+    "nbt": "templates/tu69_cave_shrine.nbt",
+    "min": [
+      -182,
+      44,
+      -174
+    ],
+    "max": [
+      -166,
+      50,
+      -158
+    ],
+    "size_xyz": [
+      17,
+      7,
+      17
+    ],
+    "writes": 1282,
+    "explicit_air": 919,
+    "explicit_fluid": 0,
+    "stripped_properties": {},
+    "materials": {
+      "relict:stone": 259,
+      "minecraft:andesite": 9,
+      "minecraft:air": 919,
+      "minecraft:granite": 34,
+      "minecraft:soul_sand": 34,
+      "minecraft:iron_bars": 8,
+      "minecraft:stone_brick_slab": 8,
+      "relict:cobblestone": 5,
+      "minecraft:netherrack": 1,
+      "minecraft:fire": 1,
+      "minecraft:diorite": 4
+    },
+    "sha256": "c21c2a7c923725949316f989edaea2eb21a0283fdd8da9713aa0ca4e7eee8873",
+    "air_open_faces": {
+      "faces_by_source_neighbor": {
+        "air": 263
+      },
+      "sample": [
+        {
+          "cell_xyz": [
+            -181,
+            46,
+            -166
+          ],
+          "missing_xyz": [
+            -182,
+            46,
+            -166
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -181,
+            46,
+            -165
+          ],
+          "missing_xyz": [
+            -182,
+            46,
+            -165
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -181,
+            46,
+            -164
+          ],
+          "missing_xyz": [
+            -182,
+            46,
+            -164
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -181,
+            47,
+            -171
+          ],
+          "missing_xyz": [
+            -182,
+            47,
+            -171
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -181,
+            47,
+            -170
+          ],
+          "missing_xyz": [
+            -182,
+            47,
+            -170
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -181,
+            47,
+            -169
+          ],
+          "missing_xyz": [
+            -182,
+            47,
+            -169
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -181,
+            47,
+            -166
+          ],
+          "missing_xyz": [
+            -182,
+            47,
+            -166
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -181,
+            47,
+            -165
+          ],
+          "missing_xyz": [
+            -182,
+            47,
+            -165
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -181,
+            47,
+            -164
+          ],
+          "missing_xyz": [
+            -182,
+            47,
+            -164
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -181,
+            48,
+            -171
+          ],
+          "missing_xyz": [
+            -182,
+            48,
+            -171
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -181,
+            48,
+            -170
+          ],
+          "missing_xyz": [
+            -182,
+            48,
+            -170
+          ],
+          "source_neighbor": "air"
+        },
+        {
+          "cell_xyz": [
+            -181,
+            48,
+            -169
+          ],
+          "missing_xyz": [
+            -182,
+            48,
+            -169
+          ],
+          "source_neighbor": "air"
+        }
+      ]
+    },
+    "fluid_open_faces": {
+      "faces_by_source_neighbor": {},
+      "sample": []
+    },
+    "anchors": [
+      {
+        "role": "神龛中心基底",
+        "world_xyz": [
+          -173,
+          44,
+          -166
+        ],
+        "local_xyz": [
+          9,
+          0,
+          8
+        ],
+        "state": "minecraft:netherrack"
+      },
+      {
+        "role": "外围铁栅栏",
+        "world_xyz": [
+          -175,
+          45,
+          -167
+        ],
+        "local_xyz": [
+          7,
+          1,
+          7
+        ],
+        "state": "minecraft:iron_bars"
+      }
+    ],
+    "preview": "previews/tu69_cave_shrine.png"
+  },
+  {
+    "id": "underwater_wreck",
+    "pool": "水域探索",
+    "weight": 35,
+    "crop": [
+      [
+        318,
+        26,
+        -322
+      ],
+      [
+        330,
+        47,
+        -291
+      ]
+    ],
+    "focus": [
+      325,
+      28,
+      -302
+    ],
+    "layers": [
+      28,
+      33
+    ],
+    "environment": "足够高的完全淹没岩洞或开口海底洞穴，船底贴洞底，桅杆顶部距水面至少两格。",
+    "gameplay": "保留完整甲板、桅杆和船舱。沿舱门、活板门分别探索三处低价值货箱。",
+    "issue": "水由目标洞穴提供。遗留的门水浸属性若被 1.21.1 拒绝则剥离，需检查门后气穴和进出。",
+    "keep_logs": true,
+    "loot": [
+      [
+        [
+          324,
+          28,
+          -311
+        ],
+        [
+          [
+            "string",
+            3
+          ],
+          [
+            "iron_nugget",
+            4
+          ]
+        ]
+      ],
+      [
+        [
+          325,
+          28,
+          -302
+        ],
+        [
+          [
+            "coal",
+            2
+          ],
+          [
+            "cooked_cod",
+            2
+          ]
+        ]
+      ],
+      [
+        [
+          326,
+          30,
+          -296
+        ],
+        [
+          [
+            "iron_nugget",
+            5
+          ],
+          [
+            "string",
+            2
+          ]
+        ]
+      ]
+    ],
+    "title": "水下洞穴沉船",
+    "tu": 69,
+    "source_nbt": "../templates/tu69_underwater_wreck.nbt",
+    "source_sha256": "84725f7c4968aee40b2254a0f35bcdd2ceea7edfa2d189d20f53890d782e99ef",
+    "source_size_xyz": [
+      13,
+      22,
+      32
+    ],
+    "data_version": 3955,
+    "nbt": "templates/tu69_underwater_wreck.nbt",
+    "min": [
+      321,
+      27,
+      -320
+    ],
+    "max": [
+      328,
+      46,
+      -293
+    ],
+    "size_xyz": [
+      8,
+      20,
+      28
+    ],
+    "writes": 669,
+    "explicit_air": 0,
+    "explicit_fluid": 0,
+    "stripped_properties": {
+      "minecraft:spruce_door.waterlogged": 2
+    },
+    "materials": {
+      "minecraft:spruce_stairs": 160,
+      "minecraft:spruce_planks": 194,
+      "minecraft:jungle_slab": 72,
+      "minecraft:jungle_planks": 94,
+      "minecraft:jungle_stairs": 22,
+      "minecraft:spruce_fence": 6,
+      "minecraft:jungle_fence": 29,
+      "minecraft:stripped_spruce_log": 67,
+      "minecraft:spruce_slab": 4,
+      "minecraft:spruce_door": 2,
+      "minecraft:spruce_trapdoor": 16,
+      "minecraft:chest": 3
+    },
+    "sha256": "2e1005875af50b5cca00f2d72057d9b68bf0d9edd3142f4df97823f9cbb242e9",
+    "air_open_faces": {
+      "faces_by_source_neighbor": {},
+      "sample": []
+    },
+    "fluid_open_faces": {
+      "faces_by_source_neighbor": {},
+      "sample": []
+    },
+    "anchors": [
+      {
+        "role": "船舱门",
+        "world_xyz": [
+          323,
+          28,
+          -304
+        ],
+        "local_xyz": [
+          2,
+          1,
+          16
+        ],
+        "state": "minecraft:spruce_door"
+      },
+      {
+        "role": "甲板活板门",
+        "world_xyz": [
+          323,
+          30,
+          -311
+        ],
+        "local_xyz": [
+          2,
+          3,
+          9
+        ],
+        "state": "minecraft:spruce_trapdoor"
+      },
+      {
+        "role": "唱片宝箱",
+        "world_xyz": [
+          325,
+          28,
+          -302
+        ],
+        "local_xyz": [
+          4,
+          1,
+          18
+        ],
+        "state": "minecraft:chest"
+      },
+      {
+        "role": "船尾一侧宝箱",
+        "world_xyz": [
+          324,
+          28,
+          -311
+        ],
+        "local_xyz": [
+          3,
+          1,
+          9
+        ],
+        "state": "minecraft:chest"
+      },
+      {
+        "role": "另一端甲板宝箱",
+        "world_xyz": [
+          326,
+          30,
+          -296
+        ],
+        "local_xyz": [
+          5,
+          3,
+          24
+        ],
+        "state": "minecraft:chest"
+      }
+    ],
+    "preview": "previews/tu69_underwater_wreck.png"
+  },
+  {
+    "id": "underwater_ruins",
+    "pool": "水域探索",
+    "weight": 25,
+    "crop": [
+      [
+        172,
+        20,
+        111
+      ],
+      [
+        220,
+        43,
+        163
+      ]
+    ],
+    "focus": [
+      213,
+      24,
+      153
+    ],
+    "layers": [
+      24,
+      35
+    ],
+    "environment": "旧海洋岩洞或连续水下沟槽，石桥跨度下方有水，桥头能够落到两岸完整石面。",
+    "gameplay": "沿石砖低层走道找到石桥与萤石标记，再找桥上藏箱。",
+    "issue": "继承目标洞穴的水体。宽跨度与两端支撑都满足才考虑落地，旁洞及海龟雕像不入选。",
+    "loot": [
+      [
+        [
+          213,
+          24,
+          153
+        ],
+        [
+          [
+            "iron_ingot",
+            1
+          ],
+          [
+            "coal",
+            2
+          ]
+        ]
+      ]
+    ],
+    "title": "水下遗迹与石桥",
+    "tu": 69,
+    "source_nbt": "../templates/tu69_underwater_ruins.nbt",
+    "source_sha256": "d9056421a14e4014d816697396d4f48dc9b551ef49173dbde9fb6d8de42e4ac5",
+    "source_size_xyz": [
+      49,
+      24,
+      53
+    ],
+    "data_version": 3955,
+    "nbt": "templates/tu69_underwater_ruins.nbt",
+    "min": [
+      173,
+      20,
+      111
+    ],
+    "max": [
+      220,
+      43,
+      162
+    ],
+    "size_xyz": [
+      48,
+      24,
+      52
+    ],
+    "writes": 1056,
+    "explicit_air": 0,
+    "explicit_fluid": 0,
+    "stripped_properties": {},
+    "materials": {
+      "minecraft:stone_bricks": 637,
+      "minecraft:cracked_stone_bricks": 57,
+      "minecraft:stone_brick_stairs": 33,
+      "minecraft:stone_brick_slab": 88,
+      "minecraft:cobblestone_slab": 38,
+      "minecraft:mossy_stone_bricks": 20,
+      "minecraft:sea_pickle": 20,
+      "minecraft:horn_coral_block": 11,
+      "minecraft:horn_coral_wall_fan": 3,
+      "relict:cobblestone": 32,
+      "minecraft:bubble_coral_block": 12,
+      "minecraft:tube_coral_block": 15,
+      "minecraft:bubble_coral_wall_fan": 1,
+      "minecraft:tube_coral_wall_fan": 3,
+      "minecraft:spruce_fence": 4,
+      "minecraft:cobblestone_wall": 10,
+      "relict:mossy_cobblestone": 20,
+      "minecraft:iron_bars": 4,
+      "minecraft:brain_coral_block": 12,
+      "minecraft:brain_coral_wall_fan": 2,
+      "minecraft:brain_coral": 3,
+      "minecraft:horn_coral": 2,
+      "minecraft:sea_lantern": 3,
+      "minecraft:chiseled_stone_bricks": 4,
+      "minecraft:glowstone": 2,
+      "minecraft:chest": 1,
+      "minecraft:fire_coral": 1,
+      "minecraft:fire_coral_wall_fan": 3,
+      "minecraft:tube_coral": 1,
+      "minecraft:fire_coral_block": 14
+    },
+    "sha256": "8e5441ae7d5d28ca99e615ecc780f3d4d26db6b63a36effeb125193cf52281bc",
+    "air_open_faces": {
+      "faces_by_source_neighbor": {},
+      "sample": []
+    },
+    "fluid_open_faces": {
+      "faces_by_source_neighbor": {},
+      "sample": []
+    },
+    "anchors": [
+      {
+        "role": "桥面萤石",
+        "world_xyz": [
+          213,
+          23,
+          153
+        ],
+        "local_xyz": [
+          40,
+          3,
+          42
+        ],
+        "state": "minecraft:glowstone"
+      },
+      {
+        "role": "石桥宝箱",
+        "world_xyz": [
+          213,
+          24,
+          153
+        ],
+        "local_xyz": [
+          40,
+          4,
+          42
+        ],
+        "state": "minecraft:chest"
+      }
+    ],
+    "preview": "previews/tu69_underwater_ruins.png"
+  },
+  {
+    "id": "cliff_fortress",
+    "pool": "地下研究",
+    "weight": 0,
+    "crop": [
+      [
+        27,
+        81,
+        -70
+      ],
+      [
+        42,
+        93,
+        -53
+      ]
+    ],
+    "focus": [
+      36,
+      86,
+      -61
+    ],
+    "layers": [
+      85,
+      90
+    ],
+    "environment": "候选是干燥山体的机关侧室。",
+    "gameplay": "原型局部有拉杆、活塞门和传送门，路线从主堡走廊进入。",
+    "issue": "剖面保留门房及线路研究范围。露出的人行切口和供电线路尾端需实测，传送门应在下一阶段决定是否去除。",
+    "title": "山体堡垒",
+    "tu": 5,
+    "source_nbt": "../templates/tu5_cliff_fortress.nbt",
+    "source_sha256": "52bc1e4d30bccd63514fcff929e2b1c43fafac0a87c89b87d74ccb46248ad419",
+    "source_size_xyz": [
+      101,
+      25,
+      75
+    ],
+    "data_version": 3955,
+    "size_xyz": [
+      16,
+      13,
+      18
+    ],
+    "preview": "previews/tu5_cliff_fortress.png"
+  },
+  {
+    "id": "vine_tower",
+    "pool": "地下研究",
+    "weight": 0,
+    "crop": [
+      [
+        109,
+        33,
+        -142
+      ],
+      [
+        167,
+        61,
+        -104
+      ]
+    ],
+    "focus": [
+      140,
+      36,
+      -111
+    ],
+    "layers": [
+      36,
+      52
+    ],
+    "environment": "候选为低光照地下石质大洞。",
+    "gameplay": "地下地狱砖桥、种植房与桥下藏箱可作为一段洞内路线研究。",
+    "issue": "切掉塔后，竖井上口仍需封边或另接自然洞道。大洞优先拆分桥下房间与栈桥。",
+    "title": "藤蔓废塔及地下洞穴",
+    "tu": 46,
+    "source_nbt": "../templates/tu46_vine_tower.nbt",
+    "source_sha256": "0c0042b779b33645cff2937a4430e3929518b3f35402c5e20226111339b32f8d",
+    "source_size_xyz": [
+      59,
+      93,
+      44
+    ],
+    "data_version": 3955,
+    "size_xyz": [
+      59,
+      29,
+      39
+    ],
+    "preview": "previews/tu46_vine_tower.png"
+  },
+  {
+    "id": "buried_tower",
+    "pool": "地下研究",
+    "weight": 0,
+    "crop": [
+      [
+        322,
+        1,
+        327
+      ],
+      [
+        363,
+        22,
+        361
+      ]
+    ],
+    "focus": [
+      342,
+      3,
+      356
+    ],
+    "layers": [
+      5,
+      17
+    ],
+    "environment": "候选为低层石洞或岩浆邻区。",
+    "gameplay": "保存 TU69 改动后的地下桥、种植房和与 TU46 对应的桥下位置，可用于对照选择。",
+    "issue": "不能直接沿用旧世界 Y=3，需要为底部基岩、熔岩邻接和上方塔身断面预留空间。",
+    "title": "被掩埋的旧塔",
+    "tu": 69,
+    "source_nbt": "../templates/tu69_buried_tower.nbt",
+    "source_sha256": "44e46f9bea5ef67d116e27dbc84439930acd755c85dde172471ccc99f4647a55",
+    "source_size_xyz": [
+      66,
+      85,
+      41
+    ],
+    "data_version": 3955,
+    "size_xyz": [
+      42,
+      22,
+      35
+    ],
+    "preview": "previews/tu69_buried_tower.png"
+  }
+]

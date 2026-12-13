@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IDI",
+    "IDI",
+    "IDI"
+  ],
+  "key": {
+    "I": {
+      "item": "relict:iron_ingot"
+    },
+    "D": {
+      "item": "relict:diamond"
+    }
+  },
+  "result": {
+    "id": "relict:nether_reactor_core",
+    "count": 1
+  }
+}

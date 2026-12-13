@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "relict:foresters_cabin",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 60710819,
+    "spacing": 40,
+    "separation": 22,
+    "exclusion_zone": {
+      "other_set": "relict:shadow_lodges",
+      "chunk_count": 4
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "relict:classic_birch_stairs",
+    "relict:classic_jungle_stairs",
+    "relict:classic_spruce_stairs"
+  ]
+}

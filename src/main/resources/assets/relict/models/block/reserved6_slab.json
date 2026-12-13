@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "relict:block/reserved6",
+    "top": "relict:block/reserved6",
+    "side": "relict:block/reserved6"
+  }
+}

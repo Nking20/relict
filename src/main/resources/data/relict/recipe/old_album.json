@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "PBP",
+    " G "
+  ],
+  "key": {
+    "P": [{ "tag": "relict:wood_planks" }, { "tag": "minecraft:planks" }],
+    "B": { "item": "minecraft:book" },
+    "G": [{ "item": "relict:old_glass_pane" }, { "item": "minecraft:glass_pane" }]
+  },
+  "result": {
+    "id": "relict:old_album",
+    "count": 1
+  }
+}

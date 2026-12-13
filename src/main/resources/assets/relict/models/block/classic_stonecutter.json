@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "up": "relict:block/classic_stonecutter_top",
+    "down": "relict:block/classic_stonecutter_bottom",
+    "north": "relict:block/classic_stonecutter_side",
+    "east": "relict:block/classic_stonecutter_other_side",
+    "south": "relict:block/classic_stonecutter_side",
+    "west": "relict:block/classic_stonecutter_other_side",
+    "particle": "relict:block/classic_stonecutter_side"
+  }
+}

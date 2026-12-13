@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "relict:block/potato_island/potato_sprouts"
+  },
+  "render_type": "minecraft:cutout"
+}

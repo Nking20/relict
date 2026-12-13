@@ -1,0 +1,10 @@
+{
+  "type": "relict:potato_region_site",
+  "kind": "village",
+  "biomes": [
+    "relict:potato_fields"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

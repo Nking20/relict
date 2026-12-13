@@ -1,0 +1,27 @@
+{
+  "type": "relict:old_mineshaft",
+  "biomes": [
+    "relict:old_plains",
+    "relict:old_birch_forest",
+    "relict:leafless_birch_forest",
+    "relict:old_desert",
+    "relict:old_forest",
+    "relict:indev_woods",
+    "relict:old_snowy_plains",
+    "relict:rainforest"
+  ],
+  "spawn_overrides": {
+    "creature": {
+      "bounding_box": "piece",
+      "spawns": [
+        {
+          "type": "relict:mine_sprite",
+          "maxCount": 1,
+          "minCount": 1,
+          "weight": 3
+        }
+      ]
+    }
+  },
+  "step": "underground_structures"
+}

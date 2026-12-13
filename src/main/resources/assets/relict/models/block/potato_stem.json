@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "relict:block/potato_island/potato_stem_top",
+    "side": "relict:block/potato_island/potato_stem"
+  }
+}

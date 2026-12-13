@@ -1,0 +1,26 @@
+{
+  "parent": "relict:classic_achievements/benchmarking",
+  "display": {
+    "icon": {
+      "id": "minecraft:bookshelf"
+    },
+    "title": {
+      "translate": "advancements.relict.classic_achievements.librarian.title"
+    },
+    "description": {
+      "translate": "advancements.relict.classic_achievements.librarian.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "minecraft_bookshelf": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:bookshelf"
+      }
+    }
+  }
+}

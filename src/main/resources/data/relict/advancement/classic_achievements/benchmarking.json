@@ -1,0 +1,26 @@
+{
+  "parent": "relict:classic_achievements/getting_wood",
+  "display": {
+    "icon": {
+      "id": "minecraft:crafting_table"
+    },
+    "title": {
+      "translate": "advancements.relict.classic_achievements.benchmarking.title"
+    },
+    "description": {
+      "translate": "advancements.relict.classic_achievements.benchmarking.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "minecraft_crafting_table": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:crafting_table"
+      }
+    }
+  }
+}

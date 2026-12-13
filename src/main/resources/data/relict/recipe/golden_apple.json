@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["GGG", "GAG", "GGG"],
+  "key": {
+    "G": { "item": "relict:gold_ingot" },
+    "A": [{ "item": "relict:apple" }, { "item": "minecraft:apple" }]
+  },
+  "result": { "id": "relict:golden_apple", "count": 1 }
+}

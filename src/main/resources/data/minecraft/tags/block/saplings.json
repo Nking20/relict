@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "relict:oak_sapling",
+    "relict:classic_birch_sapling",
+    "relict:classic_jungle_sapling",
+    "relict:classic_spruce_sapling"
+  ]
+}

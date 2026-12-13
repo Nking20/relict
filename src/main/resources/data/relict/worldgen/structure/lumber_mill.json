@@ -1,0 +1,13 @@
+{
+  "type": "relict:heritage_site",
+  "kind": 1,
+  "biomes": [
+    "relict:old_forest",
+    "relict:old_birch_forest",
+    "relict:indev_woods",
+    "relict:rainforest"
+  ],
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

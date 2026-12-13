@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["BBB"," I ","III"],
+  "key": { "I": {"item":"relict:iron_ingot"}, "B": {"item":"relict:classic_iron_block"} },
+  "result": {"id": "minecraft:anvil", "count": 1}
+}

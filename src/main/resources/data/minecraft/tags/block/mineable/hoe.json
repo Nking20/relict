@@ -1,0 +1,31 @@
+{
+  "replace": false,
+  "values": [
+    "relict:oak_leaves",
+    "relict:classic_jungle_leaves",
+    "relict:baked_potato_brick_slab",
+    "relict:baked_potato_brick_stairs",
+    "relict:baked_potato_brick_wall",
+    "relict:baked_potato_bricks",
+    "relict:charred_baked_potato_brick_slab",
+    "relict:charred_baked_potato_brick_stairs",
+    "relict:charred_baked_potato_brick_wall",
+    "relict:charred_baked_potato_bricks",
+    "relict:potone",
+    "relict:potone_copper_ore",
+    "relict:potone_diamond_ore",
+    "relict:potone_gold_ore",
+    "relict:potone_iron_ore",
+    "relict:potone_lapis_ore",
+    "relict:potone_redstone_ore",
+    "relict:potone_slab",
+    "relict:potone_stairs",
+    "relict:potone_wall",
+    "relict:resin_ore",
+    "relict:taterstone",
+    "relict:taterstone_slab",
+    "relict:taterstone_stairs",
+    "relict:taterstone_wall",
+    "relict:potato_leaves"
+  ]
+}

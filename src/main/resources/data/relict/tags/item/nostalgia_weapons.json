@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#minecraft:swords",
+    "#minecraft:axes",
+    "#minecraft:enchantable/bow",
+    "#minecraft:enchantable/crossbow",
+    "#minecraft:enchantable/trident",
+    "#minecraft:enchantable/mace",
+    "relict:iron_axe",
+    "relict:diamond_axe"
+  ]
+}

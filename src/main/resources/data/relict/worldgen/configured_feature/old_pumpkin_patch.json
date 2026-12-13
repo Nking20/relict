@@ -1,0 +1,8 @@
+{
+  "type": "relict:old_gourd_patch",
+  "config": {
+    "state": {
+      "Name": "relict:classic_pumpkin"
+    }
+  }
+}

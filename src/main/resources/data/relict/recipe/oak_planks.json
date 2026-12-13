@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "relict:oak_log"
+    }
+  ],
+  "result": {
+    "id": "relict:oak_planks",
+    "count": 4
+  }
+}

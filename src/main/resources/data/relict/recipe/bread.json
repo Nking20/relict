@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "relict:wheat"
+    }
+  },
+  "result": {
+    "id": "relict:bread",
+    "count": 1
+  }
+}

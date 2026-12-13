@@ -1,0 +1,30 @@
+package com.foam.relict;
+
+import com.foam.relict.registry.ModItems;
+import com.foam.relict.world.OldWorldKeys;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+
+public final class RelictGameplayEvents {
+    private static final int AWAKENING_DEPTH = 40;
+    private static final float UNDERGROUND_SPEED_MULTIPLIER = 1.25F;
+
+    private RelictGameplayEvents() {
+    }
+
+    public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
+        if (!event.getEntity().level().dimension().equals(OldWorldKeys.OLD_WORLD)
+                || event.getPosition().map(pos -> pos.getY() > AWAKENING_DEPTH).orElse(true)) {
+            return;
+        }
+
+        ItemStack tool = event.getEntity().getMainHandItem();
+        if (tool.is(ModItems.PRIMORDIAL_STEEL_PICKAXE.get())
+                || tool.is(ModItems.PRIMORDIAL_STEEL_AXE.get())
+                || tool.is(ModItems.PRIMORDIAL_STEEL_SHOVEL.get())
+                || tool.is(ModItems.PRIMORDIAL_STEEL_HOE.get())
+                || tool.is(ModItems.PRIMORDIAL_STEEL_SWORD.get())) {
+            event.setNewSpeed(event.getNewSpeed() * UNDERGROUND_SPEED_MULTIPLIER);
+        }
+    }
+}

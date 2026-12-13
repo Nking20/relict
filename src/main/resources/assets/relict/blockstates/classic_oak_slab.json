@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "relict:block/classic_oak_slab"
+    },
+    "type=double": {
+      "model": "relict:block/oak_planks"
+    },
+    "type=top": {
+      "model": "relict:block/classic_oak_slab_top"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "relict:resin_ore"
+  },
+  "result": {
+    "id": "relict:toxic_resin"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

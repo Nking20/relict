@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "relict:old_birch_forest",
+    "relict:old_forest",
+    "relict:leafless_birch_forest"
+  ],
+  "features": [
+    "relict:patch_classic_red_mushroom",
+    "relict:patch_classic_brown_mushroom"
+  ],
+  "step": "vegetal_decoration"
+}

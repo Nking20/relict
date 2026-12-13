@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [{
+        "type": "minecraft:item",
+        "name": "minecraft:map",
+        "functions": [{"function": "minecraft:reference", "name": "relict:mineshaft_map"}]
+      }]
+    },
+    {
+      "rolls": 1,
+      "entries": [{
+        "type": "minecraft:item",
+        "name": "relict:iron_pickaxe",
+        "functions": [{"function": "minecraft:set_damage", "damage": {"type": "minecraft:uniform", "min": 0.45, "max": 0.75}}]
+      }]
+    },
+    {
+      "rolls": 1,
+      "entries": [{
+        "type": "minecraft:item",
+        "name": "minecraft:torch",
+        "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 3, "max": 6}}]
+      }]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {"type": "minecraft:item", "name": "relict:ancestral_coal", "weight": 4},
+        {"type": "minecraft:item", "name": "relict:iron_ingot", "weight": 3},
+        {"type": "minecraft:item", "name": "relict:temporal_dust", "weight": 1}
+      ]
+    }
+  ],
+  "random_sequence": "relict:chests/exploration_mining_shelter"
+}

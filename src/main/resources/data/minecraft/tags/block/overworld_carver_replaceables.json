@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "relict:stone",
+    "relict:dirt",
+    "relict:sand",
+    "relict:gravel",
+    "relict:cobblestone",
+    "relict:mossy_cobblestone",
+    "relict:coal_ore",
+    "relict:iron_ore",
+    "relict:gold_ore",
+    "relict:redstone_ore",
+    "relict:lapis_ore",
+    "relict:diamond_ore"
+  ]
+}

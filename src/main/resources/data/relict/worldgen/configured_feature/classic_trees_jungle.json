@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "relict:classic_jungle_tree",
+    "features": [
+      {
+        "chance": 0.1,
+        "feature": "relict:classic_fancy_oak_checked"
+      },
+      {
+        "chance": 0.5,
+        "feature": "relict:classic_jungle_bush"
+      },
+      {
+        "chance": 0.33333334,
+        "feature": "relict:classic_mega_jungle_tree_checked"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "relict:classic_spruce_leaves",
+    "relict:oak_leaves",
+    "relict:classic_birch_leaves",
+    "relict:classic_jungle_leaves"
+  ]
+}

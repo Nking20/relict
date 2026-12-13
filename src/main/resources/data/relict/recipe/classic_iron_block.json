@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "relict:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "relict:classic_iron_block",
+    "count": 1
+  }
+}

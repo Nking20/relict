@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "relict:block/grass_slab"
+    },
+    "type=top": {
+      "model": "relict:block/grass_slab_top"
+    },
+    "type=double": {
+      "model": "relict:block/grass_block"
+    }
+  }
+}

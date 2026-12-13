@@ -1,0 +1,43 @@
+{
+  "parent": "relict:classic_achievements/time_to_mine",
+  "display": {
+    "icon": {
+      "id": "relict:enchanted_golden_apple"
+    },
+    "title": {
+      "translate": "advancements.relict.classic_achievements.overpowered.title"
+    },
+    "description": {
+      "translate": "advancements.relict.classic_achievements.overpowered.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "relict_enchanted_golden_apple": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "relict:enchanted_golden_apple"
+      }
+    },
+    "eat": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:enchanted_golden_apple",
+            "relict:enchanted_golden_apple"
+          ]
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "relict_enchanted_golden_apple",
+      "eat"
+    ]
+  ]
+}

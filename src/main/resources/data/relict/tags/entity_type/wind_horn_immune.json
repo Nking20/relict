@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:wither",
+    "minecraft:ender_dragon",
+    "minecraft:warden",
+    "relict:wildfire",
+    "relict:red_dragon",
+    "relict:mega_spud",
+    "relict:giant"
+  ]
+}

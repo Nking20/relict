@@ -1,0 +1,60 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:old_album"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.collection.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.collection.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "collection": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "relict:old_photograph"
+            ]
+          },
+          {
+            "items": [
+              "relict:pe_camera"
+            ]
+          },
+          {
+            "items": [
+              "relict:nether_reactor_core"
+            ]
+          },
+          {
+            "items": [
+              "relict:ruby_block"
+            ]
+          },
+          {
+            "items": [
+              "relict:cyan_rose"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "collection"
+    ]
+  ],
+  "parent": "relict:old_world/camera",
+  "rewards": {
+    "experience": 30
+  }
+}

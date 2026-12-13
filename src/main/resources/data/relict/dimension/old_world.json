@@ -1,0 +1,36 @@
+{
+  "type": "relict:old_world",
+  "generator": {
+    "type": "relict:old_terrain",
+    "biome_source": {
+      "type": "relict:old_biomes",
+      "land_chance": 3,
+      "biomes": [
+        "relict:old_ocean",
+        "relict:old_plains",
+        "relict:old_desert",
+        "relict:old_mountains",
+        "relict:old_forest",
+        "relict:old_birch_forest",
+        "relict:old_snowy_plains",
+        "relict:old_river",
+        "relict:rainforest",
+        "relict:classic_jungle"
+      ],
+      "indev_woods": "relict:indev_woods",
+      "potato_biomes": [
+        "relict:potato_fields",
+        "relict:potato_arboretum",
+        "relict:potato_corruption",
+        "relict:potato_hash",
+        "relict:potato_wasteland"
+      ],
+      "leafless_birch": "relict:leafless_birch_forest"
+    },
+    "settings": "relict:old_world",
+    "coordinate_wall_radius": 512,
+    "far_lands_start": 8192,
+    "monoliths": true,
+    "gentle_relief": true
+  }
+}

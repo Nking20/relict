@@ -1,0 +1,39 @@
+{
+  "type": "relict:tutorial_ruin",
+  "template": "relict:exploration/hillside_spawner_room",
+  "site": "hillside",
+  "biomes": [
+    "relict:old_mountains",
+    "relict:old_forest",
+    "relict:old_birch_forest",
+    "relict:old_snowy_plains",
+    "relict:indev_woods"
+  ],
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "hillside": {
+    "entrance": [
+      4,
+      1,
+      0
+    ],
+    "opens_toward": "north",
+    "cover": [
+      [
+        4,
+        4,
+        6
+      ],
+      [
+        2,
+        4,
+        8
+      ],
+      [
+        6,
+        4,
+        8
+      ]
+    ]
+  }
+}

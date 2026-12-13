@@ -1,0 +1,19 @@
+{
+  "parent": "relict:old_world/first_trophy",
+  "display": {
+    "icon": {"id": "relict:mob_trophy", "components": {"relict:trophy_data": {"subject": "relict:old_chicken", "grade": "diamond", "shiny": false}}},
+    "title": {"translate": "advancements.relict.old_world.diamond_trophy.title"},
+    "description": {"translate": "advancements.relict.old_world.diamond_trophy.description"},
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "trophy": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "relict:trophy_upgrade",
+        "ingredients": [{"items": "relict:mob_trophy", "predicates": {"relict:trophy": "gold"}}, {"items": "relict:mob_trophy", "predicates": {"relict:trophy": "gold"}}]
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:old_photograph"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.root.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "relict:textures/block/stone.png"
+  },
+  "criteria": {
+    "photo": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "relict:old_photograph"
+            ]
+          }
+        ]
+      }
+    },
+    "already_here": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "relict:old_world"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "photo",
+      "already_here"
+    ]
+  ]
+}

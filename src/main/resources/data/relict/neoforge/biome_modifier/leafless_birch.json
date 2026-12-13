@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "relict:old_birch_forest",
+  "features": "relict:leafless_birch",
+  "step": "vegetal_decoration"
+}

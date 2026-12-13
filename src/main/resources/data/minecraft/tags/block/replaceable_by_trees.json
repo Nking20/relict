@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "relict:short_grass",
+    "relict:poppy",
+    "relict:dandelion",
+    "relict:cyan_rose",
+    "relict:classic_vine",
+    "relict:classic_spruce_leaves",
+    "relict:classic_spruce_sapling",
+    "relict:classic_poppy"
+  ]
+}

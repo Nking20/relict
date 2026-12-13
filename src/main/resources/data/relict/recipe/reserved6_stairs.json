@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "X  ",
+    "XX ",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "relict:reserved6"
+    }
+  },
+  "result": {
+    "id": "relict:reserved6_stairs",
+    "count": 4
+  }
+}

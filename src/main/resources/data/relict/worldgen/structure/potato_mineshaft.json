@@ -1,0 +1,14 @@
+{
+  "type": "relict:potato_region_site",
+  "kind": "mine",
+  "biomes": [
+    "relict:potato_fields",
+    "relict:potato_arboretum",
+    "relict:potato_corruption",
+    "relict:potato_hash",
+    "relict:potato_wasteland"
+  ],
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

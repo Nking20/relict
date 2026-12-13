@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "relict:pe_camera"
+    },
+    "title": {
+      "translate": "advancements.relict.old_world.camera.title"
+    },
+    "description": {
+      "translate": "advancements.relict.old_world.camera.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "camera": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "relict:pe_camera"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "camera"
+    ]
+  ],
+  "parent": "relict:old_world/fragment"
+}

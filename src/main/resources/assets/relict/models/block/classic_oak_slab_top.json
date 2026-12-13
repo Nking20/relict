@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "relict:block/oak_planks",
+    "side": "relict:block/oak_planks",
+    "top": "relict:block/oak_planks"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "relict:classic_beef",
+    "relict:classic_cooked_beef",
+    "relict:classic_chicken",
+    "relict:classic_cooked_chicken",
+    "relict:classic_rotten_flesh",
+    "relict:classic_porkchop",
+    "relict:classic_cooked_porkchop"
+  ]
+}

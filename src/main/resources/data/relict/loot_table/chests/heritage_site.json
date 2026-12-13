@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "relict:chests/old_house_supplies"
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "relict:photograph_fragment"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "relict:temporal_dust"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "relict:ruby"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "relict:iron_ingot"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "relict:classic_gear"
+        }
+      ]
+    }
+  ]
+}

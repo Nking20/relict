@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "relict:block/dirt_slab"
+    },
+    "type=top": {
+      "model": "relict:block/dirt_slab_top"
+    },
+    "type=double": {
+      "model": "relict:block/dirt"
+    }
+  }
+}

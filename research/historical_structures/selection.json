@@ -1,0 +1,823 @@
+[
+  {
+    "tu": 5,
+    "id": "cliff_fortress",
+    "title": "山体堡垒",
+    "anchor": [
+      11,
+      88,
+      -22
+    ],
+    "min": [
+      -56,
+      74,
+      -86
+    ],
+    "max": [
+      44,
+      98,
+      -12
+    ],
+    "priority": "C",
+    "status": "direct_extraction",
+    "gameplay": "主廊、楼梯、书房、床位房、活塞密室和下界门。保留山壁的内嵌布局。",
+    "boundary_note": "保留堡垒主体与机关，天然山体外缘按方框截取。",
+    "markers": [
+      {
+        "xyz": [
+          30,
+          90,
+          -60
+        ],
+        "role": "密室拉杆",
+        "block": "minecraft:lever"
+      },
+      {
+        "xyz": [
+          38,
+          85,
+          -63
+        ],
+        "role": "下界门",
+        "block": "minecraft:nether_portal"
+      },
+      {
+        "xyz": [
+          11,
+          88,
+          -22
+        ],
+        "role": "床位房宝箱",
+        "block": "minecraft:chest"
+      }
+    ]
+  },
+  {
+    "tu": 5,
+    "id": "well_room",
+    "title": "井下密室",
+    "anchor": [
+      -195,
+      56,
+      -36
+    ],
+    "min": [
+      -217,
+      54,
+      -47
+    ],
+    "max": [
+      -183,
+      63,
+      -30
+    ],
+    "priority": "A",
+    "status": "direct_extraction",
+    "gameplay": "水位下的石砖房间和向西北折返的照明通道。",
+    "boundary_note": "下层房间及通道，裁掉相邻村庄建筑。",
+    "markers": [
+      {
+        "xyz": [
+          -195,
+          56,
+          -36
+        ],
+        "role": "房间宝箱",
+        "block": "minecraft:chest"
+      },
+      {
+        "xyz": [
+          -213,
+          60,
+          -44
+        ],
+        "role": "岸壁一侧的通道墙炬",
+        "block": "minecraft:wall_torch"
+      }
+    ]
+  },
+  {
+    "tu": 5,
+    "id": "tree_stash",
+    "title": "古树藏匿点",
+    "anchor": [
+      166,
+      85,
+      -164
+    ],
+    "min": [
+      165,
+      76,
+      -181
+    ],
+    "max": [
+      188,
+      93,
+      -154
+    ],
+    "priority": "B",
+    "status": "direct_extraction",
+    "gameplay": "树干外的梯道、树冠夹层、顶部木板般的石化橡木台阶平台。",
+    "boundary_note": "文献定位点与存档实箱相差 8 格东、6 格北。裁切范围含树冠邻接植被。",
+    "markers": [
+      {
+        "xyz": [
+          177,
+          77,
+          -170
+        ],
+        "role": "树干梯道底端",
+        "block": "minecraft:ladder"
+      },
+      {
+        "xyz": [
+          174,
+          85,
+          -170
+        ],
+        "role": "实箱位置",
+        "block": "minecraft:chest"
+      },
+      {
+        "xyz": [
+          177,
+          92,
+          -167
+        ],
+        "role": "树上平台火把",
+        "block": "minecraft:torch"
+      }
+    ]
+  },
+  {
+    "tu": 9,
+    "id": "mining_shelter",
+    "title": "废弃采矿庇护所",
+    "anchor": [
+      106,
+      74,
+      165
+    ],
+    "min": [
+      103,
+      72,
+      160
+    ],
+    "max": [
+      121,
+      82,
+      172
+    ],
+    "priority": "B",
+    "status": "direct_extraction",
+    "gameplay": "城墙边的小庇护所，保留墙炬、走道与相连门洞。",
+    "boundary_note": "只保留庇护所所在的城墙局部。独立花园里的另一只宝箱排除。",
+    "markers": [
+      {
+        "xyz": [
+          105,
+          75,
+          164
+        ],
+        "role": "内侧照明",
+        "block": "minecraft:wall_torch"
+      },
+      {
+        "xyz": [
+          106,
+          74,
+          165
+        ],
+        "role": "庇护所宝箱",
+        "block": "minecraft:chest"
+      }
+    ]
+  },
+  {
+    "tu": 9,
+    "id": "trapdoor_cellar",
+    "title": "活板门地下室",
+    "anchor": [
+      -42,
+      56,
+      247
+    ],
+    "min": [
+      -46,
+      54,
+      243
+    ],
+    "max": [
+      -35,
+      71,
+      254
+    ],
+    "priority": "A",
+    "status": "direct_extraction",
+    "gameplay": "小屋入口通向室内活板门，梯道下接石砖房。保留小屋、烟囱和地下室。",
+    "boundary_note": "建筑外围留一格上下文。",
+    "markers": [
+      {
+        "xyz": [
+          -37,
+          63,
+          248
+        ],
+        "role": "小屋门",
+        "block": "minecraft:oak_door"
+      },
+      {
+        "xyz": [
+          -39,
+          63,
+          252
+        ],
+        "role": "室内活板门",
+        "block": "minecraft:oak_trapdoor"
+      },
+      {
+        "xyz": [
+          -39,
+          56,
+          252
+        ],
+        "role": "梯道底端",
+        "block": "minecraft:ladder"
+      },
+      {
+        "xyz": [
+          -42,
+          56,
+          247
+        ],
+        "role": "地下室宝箱",
+        "block": "minecraft:chest"
+      }
+    ]
+  },
+  {
+    "tu": 12,
+    "id": "lava_mechanism",
+    "title": "岩浆机关洞穴",
+    "anchor": [
+      -205,
+      63,
+      -41
+    ],
+    "min": [
+      -208,
+      59,
+      -57
+    ],
+    "max": [
+      -185,
+      68,
+      -37
+    ],
+    "priority": "A",
+    "status": "direct_extraction",
+    "gameplay": "入口拉杆连到岩浆下红石。保留 6 个黏性活塞、24 格红石线、5 个中继器和渡岩浆路线。",
+    "boundary_note": "按保存状态提取，机关线路有方块证据，未模拟通电运行。",
+    "markers": [
+      {
+        "xyz": [
+          -190,
+          63,
+          -54
+        ],
+        "role": "入口拉杆",
+        "block": "minecraft:lever"
+      },
+      {
+        "xyz": [
+          -200,
+          60,
+          -41
+        ],
+        "role": "路线末端黏性活塞",
+        "block": "minecraft:sticky_piston"
+      },
+      {
+        "xyz": [
+          -205,
+          63,
+          -41
+        ],
+        "role": "洞底宝箱",
+        "block": "minecraft:chest"
+      }
+    ]
+  },
+  {
+    "tu": 12,
+    "id": "lake_cave",
+    "title": "湖底洞穴",
+    "anchor": [
+      0,
+      54,
+      153
+    ],
+    "min": [
+      -10,
+      51,
+      135
+    ],
+    "max": [
+      9,
+      70,
+      156
+    ],
+    "priority": "A",
+    "status": "direct_extraction",
+    "gameplay": "湖面小亭、竖向联通、石砖楼梯和水下主室。",
+    "boundary_note": "截取小亭和连续的主室。更深的离散石砖不在本模板。",
+    "markers": [
+      {
+        "xyz": [
+          -2,
+          65,
+          137
+        ],
+        "role": "湖面小亭萤石",
+        "block": "minecraft:glowstone"
+      },
+      {
+        "xyz": [
+          0,
+          53,
+          149
+        ],
+        "role": "主室楼梯",
+        "block": "minecraft:stone_brick_stairs"
+      },
+      {
+        "xyz": [
+          0,
+          54,
+          153
+        ],
+        "role": "主室宝箱",
+        "block": "minecraft:chest"
+      }
+    ]
+  },
+  {
+    "tu": 12,
+    "id": "spider_lair",
+    "title": "蜘蛛巢穴",
+    "anchor": [
+      367,
+      75,
+      -57
+    ],
+    "min": [
+      347,
+      68,
+      -70
+    ],
+    "max": [
+      381,
+      83,
+      -52
+    ],
+    "priority": "A",
+    "status": "direct_extraction",
+    "gameplay": "山洞横向通道密布蛛网，中心保存蜘蛛刷怪笼及宝箱。",
+    "boundary_note": "保留蛛网覆盖范围与两端洞缘。天然洞口在方框外仍可能延伸。",
+    "markers": [
+      {
+        "xyz": [
+          365,
+          74,
+          -57
+        ],
+        "role": "蜘蛛刷怪笼",
+        "block": "minecraft:spawner"
+      },
+      {
+        "xyz": [
+          367,
+          75,
+          -57
+        ],
+        "role": "巢穴宝箱",
+        "block": "minecraft:chest"
+      }
+    ]
+  },
+  {
+    "tu": 14,
+    "id": "swamp_ruins",
+    "title": "沼泽遗迹",
+    "anchor": [
+      -15,
+      63,
+      -371
+    ],
+    "min": [
+      -20,
+      61,
+      -376
+    ],
+    "max": [
+      4,
+      68,
+      -352
+    ],
+    "priority": "B",
+    "status": "direct_extraction",
+    "gameplay": "地表低矮、分散的苔石砖残墙或基座。中心萤石和边缘宝箱构成探索提示。",
+    "boundary_note": "选区覆盖全部已识别的苔石砖遗迹。",
+    "markers": [
+      {
+        "xyz": [
+          -8,
+          63,
+          -364
+        ],
+        "role": "遗迹中心萤石",
+        "block": "minecraft:glowstone"
+      },
+      {
+        "xyz": [
+          -15,
+          63,
+          -371
+        ],
+        "role": "遗迹宝箱",
+        "block": "minecraft:chest"
+      }
+    ]
+  },
+  {
+    "tu": 14,
+    "id": "hill_shrine",
+    "title": "山丘神龛",
+    "anchor": [
+      0,
+      51,
+      344
+    ],
+    "min": [
+      -8,
+      49,
+      321
+    ],
+    "max": [
+      8,
+      71,
+      347
+    ],
+    "priority": "A",
+    "status": "direct_extraction",
+    "gameplay": "坡面神龛由石英柱和石砖标示，阶梯不断下降到山内的宝箱房。",
+    "boundary_note": "保留正面门廊、阶梯、室内照明和最下层房间。",
+    "markers": [
+      {
+        "xyz": [
+          -2,
+          62,
+          327
+        ],
+        "role": "门廊石英柱",
+        "block": "minecraft:quartz_pillar"
+      },
+      {
+        "xyz": [
+          0,
+          51,
+          339
+        ],
+        "role": "向内台阶",
+        "block": "minecraft:stone_brick_stairs"
+      },
+      {
+        "xyz": [
+          0,
+          51,
+          344
+        ],
+        "role": "内室宝箱",
+        "block": "minecraft:chest"
+      }
+    ]
+  },
+  {
+    "tu": 19,
+    "id": "waterfall_cavern",
+    "title": "瀑布秘密洞穴",
+    "anchor": [
+      130,
+      59,
+      -182
+    ],
+    "min": [
+      122,
+      58,
+      -185
+    ],
+    "max": [
+      141,
+      70,
+      -166
+    ],
+    "priority": "A",
+    "status": "direct_extraction",
+    "gameplay": "瀑布水帘旁的窄折道下降到自然岩洞，小室内有墙炬和宝箱。",
+    "boundary_note": "保留水帘和洞室相接处，未纳入远处港口或流域。",
+    "markers": [
+      {
+        "xyz": [
+          130,
+          61,
+          -182
+        ],
+        "role": "洞内墙炬",
+        "block": "minecraft:wall_torch"
+      },
+      {
+        "xyz": [
+          130,
+          59,
+          -182
+        ],
+        "role": "洞内宝箱",
+        "block": "minecraft:chest"
+      }
+    ]
+  },
+  {
+    "tu": 46,
+    "id": "vine_tower",
+    "title": "藤蔓废塔及地下洞穴",
+    "anchor": [
+      140,
+      36,
+      -111
+    ],
+    "min": [
+      109,
+      33,
+      -147
+    ],
+    "max": [
+      167,
+      125,
+      -104
+    ],
+    "priority": "C",
+    "status": "direct_extraction",
+    "gameplay": "藤蔓圆塔、高位房间、通向地下的石梯、地狱砖桥、地狱疣房、岩浆和下界门都保留。",
+    "boundary_note": "完整主塔与地下人工核心，裁切外围自然山体。适合优先研究地下段。",
+    "markers": [
+      {
+        "xyz": [
+          126,
+          50,
+          -120
+        ],
+        "role": "地下下界门",
+        "block": "minecraft:nether_portal"
+      },
+      {
+        "xyz": [
+          140,
+          36,
+          -111
+        ],
+        "role": "桥下宝箱",
+        "block": "minecraft:chest"
+      },
+      {
+        "xyz": [
+          143,
+          117,
+          -124
+        ],
+        "role": "废塔高层宝箱",
+        "block": "minecraft:chest"
+      }
+    ]
+  },
+  {
+    "tu": 69,
+    "id": "cave_shrine",
+    "title": "洞穴神龛",
+    "anchor": [
+      -176,
+      45,
+      -166
+    ],
+    "min": [
+      -185,
+      43,
+      -177
+    ],
+    "max": [
+      -163,
+      52,
+      -154
+    ],
+    "priority": "A",
+    "status": "direct_extraction",
+    "gameplay": "天然石室中心是一处由灵魂沙、铁栅栏、圆石和石砖台阶组成的小神龛。",
+    "boundary_note": "定位点在神龛西侧。没有找到宝箱或可确认的触发机关。",
+    "markers": [
+      {
+        "xyz": [
+          -173,
+          44,
+          -166
+        ],
+        "role": "神龛中心基底",
+        "block": "minecraft:netherrack"
+      },
+      {
+        "xyz": [
+          -175,
+          45,
+          -167
+        ],
+        "role": "外围铁栅栏",
+        "block": "minecraft:iron_bars"
+      }
+    ]
+  },
+  {
+    "tu": 69,
+    "id": "buried_tower",
+    "title": "被掩埋的旧塔",
+    "anchor": [
+      342,
+      3,
+      356
+    ],
+    "min": [
+      299,
+      1,
+      323
+    ],
+    "max": [
+      364,
+      85,
+      363
+    ],
+    "priority": "C",
+    "status": "direct_extraction",
+    "gameplay": "地下圆塔楼层、石阶、地狱砖桥、下界门和地下种植区。保留埋没环境和旧洞室。",
+    "boundary_note": "与 TU46 对应节点有相同的坐标平移，但塔体、填埋和周围地下区已改动。范围聚焦塔体与主洞，裁掉西侧其他洞段。",
+    "markers": [
+      {
+        "xyz": [
+          328,
+          17,
+          347
+        ],
+        "role": "埋在地下的下界门",
+        "block": "minecraft:nether_portal"
+      },
+      {
+        "xyz": [
+          342,
+          3,
+          356
+        ],
+        "role": "原桥下对应宝箱",
+        "block": "minecraft:chest"
+      },
+      {
+        "xyz": [
+          341,
+          16,
+          339
+        ],
+        "role": "附加洞室宝箱",
+        "block": "minecraft:chest"
+      },
+      {
+        "xyz": [
+          355,
+          69,
+          340
+        ],
+        "role": "上层宝箱",
+        "block": "minecraft:chest"
+      }
+    ]
+  },
+  {
+    "tu": 69,
+    "id": "underwater_wreck",
+    "title": "水下洞穴沉船",
+    "anchor": [
+      325,
+      28,
+      -302
+    ],
+    "min": [
+      318,
+      26,
+      -322
+    ],
+    "max": [
+      330,
+      47,
+      -291
+    ],
+    "priority": "A",
+    "status": "direct_extraction",
+    "gameplay": "水下船壳、主甲板、桅杆、活板门和舱门。船内三只宝箱及保存的水浸状态。",
+    "boundary_note": "裁切船体和紧邻的洞底水体，天然大洞与外部海域不在选区内。",
+    "markers": [
+      {
+        "xyz": [
+          323,
+          28,
+          -304
+        ],
+        "role": "船舱门",
+        "block": "minecraft:spruce_door"
+      },
+      {
+        "xyz": [
+          323,
+          30,
+          -311
+        ],
+        "role": "甲板活板门",
+        "block": "minecraft:spruce_trapdoor"
+      },
+      {
+        "xyz": [
+          325,
+          28,
+          -302
+        ],
+        "role": "唱片宝箱",
+        "block": "minecraft:chest"
+      },
+      {
+        "xyz": [
+          324,
+          28,
+          -311
+        ],
+        "role": "船尾一侧宝箱",
+        "block": "minecraft:chest"
+      },
+      {
+        "xyz": [
+          326,
+          30,
+          -296
+        ],
+        "role": "另一端甲板宝箱",
+        "block": "minecraft:chest"
+      }
+    ]
+  },
+  {
+    "tu": 69,
+    "id": "underwater_ruins",
+    "title": "水下遗迹与石桥",
+    "anchor": [
+      213,
+      24,
+      153
+    ],
+    "min": [
+      172,
+      20,
+      111
+    ],
+    "max": [
+      220,
+      43,
+      163
+    ],
+    "priority": "A",
+    "status": "direct_extraction",
+    "gameplay": "低层水洞中的人工石砖走道、支撑、石桥及桥上宝箱。",
+    "boundary_note": "保留桥与相连的低层遗迹。未包含海龟雕像或旁洞的无关刷怪笼。",
+    "markers": [
+      {
+        "xyz": [
+          213,
+          23,
+          153
+        ],
+        "role": "桥面萤石",
+        "block": "minecraft:glowstone"
+      },
+      {
+        "xyz": [
+          213,
+          24,
+          153
+        ],
+        "role": "石桥宝箱",
+        "block": "minecraft:chest"
+      }
+    ]
+  }
+]
