@@ -31,7 +31,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /** Only the sequence is SavedData. Individual prints are immutable and shared by copies. */
 public final class PhotoArchive extends SavedData {
-    public static final int WIDTH=256,HEIGHT=144,SIZE=WIDTH*HEIGHT*2,PART=SIZE/3;
+    public static final int WIDTH=256,HEIGHT=144,SIZE=WIDTH*HEIGHT*2,PART=SIZE/3,STANDARD_SIZE=SIZE*4;
     public static final UUID LOCAL_ONLY=new UUID(0,0);
     public static Consumer<ItemStack> open=s->{};
     public static Consumer<Image> receive=p->{};
@@ -67,7 +67,7 @@ public final class PhotoArchive extends SavedData {
         UUID ticket;
         CompoundTag info;
         long expires,available,readAt;
-        int offset;
+        int offset,size;
         byte[] buffer;
     }
     private static boolean enabled(){return AprilConfig.SPEC.isLoaded()&&AprilConfig.CAMERA_PRINTS.get();}
@@ -77,7 +77,7 @@ public final class PhotoArchive extends SavedData {
         long now=player.level().getGameTime();
         if(now<session.available)return LOCAL_ONLY;
         session.available=now+60;session.expires=now+400;
-        session.ticket=UUID.randomUUID();session.offset=0;session.buffer=null;
+        session.ticket=UUID.randomUUID();session.size=camera.standardPhoto?STANDARD_SIZE:SIZE;session.offset=0;session.buffer=null;
         var tag=session.info=new CompoundTag();
         var level=player.serverLevel();var pos=camera.blockPosition();
         tag.putString("World",level.dimension().location().toString());
@@ -95,10 +95,10 @@ public final class PhotoArchive extends SavedData {
         if(s==null||!part.id.equals(s.ticket)||part.bytes.length!=PART||part.order!=s.offset/PART||!enabled()
                 ||player.level().getGameTime()>s.expires||!player.isAlive()
                 ||!player.level().dimension().location().toString().equals(s.info.getString("World")))return;
-        if(s.offset==0)s.buffer=new byte[SIZE];
+        if(s.offset==0)s.buffer=new byte[s.size];
         System.arraycopy(part.bytes,0,s.buffer,s.offset,PART);
         s.offset+=PART;
-        if(s.offset!=SIZE)return;
+        if(s.offset!=s.size)return;
         s.ticket=null;
         var id=UUID.randomUUID();var file=path(player,id);
         try{
@@ -126,8 +126,8 @@ public final class PhotoArchive extends SavedData {
         }else if(!(player.level().getEntity(p.frame) instanceof ItemFrame f)||f.distanceToSqr(player)>64*64||!matches(f.getItem(),p.id))return;
         byte[] data;
         try(var in=new GZIPInputStream(Files.newInputStream(path(player,p.id)))){
-            data=in.readNBytes(SIZE+1);
-            if(data.length!=SIZE)data=new byte[0];
+            data=in.readNBytes(STANDARD_SIZE+1);
+            if(data.length!=SIZE&&data.length!=STANDARD_SIZE)data=new byte[0];
         }catch(IOException missing){data=new byte[0];}
         PacketDistributor.sendToPlayer(player,new Image(p.id,data));
     }
@@ -147,13 +147,13 @@ public final class PhotoArchive extends SavedData {
         @Override public Type<?> type(){return TYPE;}
     }
     public static void register(RegisterPayloadHandlersEvent event){
-        var r=event.registrar("1");
+        var r=event.registrar("2");
         r.playToServer(Part.TYPE,StreamCodec.of((b,p)->{b.writeUUID(p.id);b.writeByte(p.order);b.writeByteArray(p.bytes);},
                 b->new Part(b.readUUID(),b.readUnsignedByte(),b.readByteArray(PART))),
                 (p,c)->c.enqueueWork(()->upload((ServerPlayer)c.player(),p)));
         r.playToServer(Fetch.TYPE,StreamCodec.of((b,p)->{b.writeUUID(p.id);b.writeInt(p.frame);},
                 b->new Fetch(b.readUUID(),b.readInt())),(p,c)->c.enqueueWork(()->fetch((ServerPlayer)c.player(),p)));
         r.playToClient(Image.TYPE,StreamCodec.of((b,p)->{b.writeUUID(p.id);b.writeByteArray(p.bytes);},
-                b->new Image(b.readUUID(),b.readByteArray(SIZE))),(p,c)->c.enqueueWork(()->receive.accept(p)));
+                b->new Image(b.readUUID(),b.readByteArray(STANDARD_SIZE))),(p,c)->c.enqueueWork(()->receive.accept(p)));
     }
 }

@@ -1,0 +1,1413 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "mini_pyramid",
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0.0,
+        1
+      ],
+      "to": [
+        15,
+        1.5,
+        15
+      ],
+      "type": "cube",
+      "name": "Course",
+      "uuid": "5065c8a9-926c-5bc1-bcc9-63cac899c9b8",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            0,
+            13.0,
+            16,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            0,
+            13.0,
+            16,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            0,
+            13.0,
+            16,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            0,
+            13.0,
+            16,
+            16.0
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        6,
+        0.0,
+        0.25
+      ],
+      "to": [
+        10,
+        0.75,
+        1
+      ],
+      "type": "cube",
+      "name": "Processional steps",
+      "uuid": "9419f8bd-e802-5689-9e72-f6cbaccf8fee",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 1,
+          "uv": [
+            8,
+            14.5,
+            16,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": 1,
+          "uv": [
+            8,
+            14.5,
+            16,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": 1,
+          "uv": [
+            8,
+            14,
+            16,
+            15.5
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            8,
+            14,
+            16,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": 1,
+          "uv": [
+            0.5,
+            14.5,
+            2.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": 1,
+          "uv": [
+            0.5,
+            14.5,
+            2.0,
+            16.0
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        2,
+        1.5,
+        2
+      ],
+      "to": [
+        14,
+        3.0,
+        14
+      ],
+      "type": "cube",
+      "name": "Course",
+      "uuid": "cca226b4-56db-5008-af83-a961a48520dd",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            10.0,
+            16,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            10.0,
+            16,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            10.0,
+            16,
+            13.0
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            10.0,
+            16,
+            13.0
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        6,
+        1.5,
+        1.25
+      ],
+      "to": [
+        10,
+        2.25,
+        2
+      ],
+      "type": "cube",
+      "name": "Processional steps",
+      "uuid": "b6aa3b2d-5383-5d57-999c-4ca58af2bb91",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 1,
+          "uv": [
+            8,
+            11.5,
+            16,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": 1,
+          "uv": [
+            8,
+            11.5,
+            16,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": 1,
+          "uv": [
+            8,
+            12,
+            16,
+            13.5
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            8,
+            12,
+            16,
+            13.5
+          ]
+        },
+        "east": {
+          "texture": 1,
+          "uv": [
+            2.5,
+            11.5,
+            4.0,
+            13.0
+          ]
+        },
+        "west": {
+          "texture": 1,
+          "uv": [
+            2.5,
+            11.5,
+            4.0,
+            13.0
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        3,
+        3.0,
+        3
+      ],
+      "to": [
+        13,
+        4.5,
+        13
+      ],
+      "type": "cube",
+      "name": "Course",
+      "uuid": "2bd76d75-31c7-528e-9258-1350da9d0f81",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            0,
+            7.0,
+            16,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            0,
+            7.0,
+            16,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            0,
+            7.0,
+            16,
+            10.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            0,
+            7.0,
+            16,
+            10.0
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        6,
+        3.0,
+        2.25
+      ],
+      "to": [
+        10,
+        3.75,
+        3
+      ],
+      "type": "cube",
+      "name": "Processional steps",
+      "uuid": "6352e875-6f60-584e-ab74-37d5183aaa56",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 1,
+          "uv": [
+            8,
+            8.5,
+            16,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": 1,
+          "uv": [
+            8,
+            8.5,
+            16,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": 1,
+          "uv": [
+            8,
+            10,
+            16,
+            11.5
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            8,
+            10,
+            16,
+            11.5
+          ]
+        },
+        "east": {
+          "texture": 1,
+          "uv": [
+            4.5,
+            8.5,
+            6.0,
+            10.0
+          ]
+        },
+        "west": {
+          "texture": 1,
+          "uv": [
+            4.5,
+            8.5,
+            6.0,
+            10.0
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        4,
+        4.5,
+        4
+      ],
+      "to": [
+        12,
+        6.0,
+        12
+      ],
+      "type": "cube",
+      "name": "Course",
+      "uuid": "322bfa66-1c7b-5db1-90a4-b582eea52e6b",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            4.0,
+            16,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            4.0,
+            16,
+            7.0
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            4.0,
+            16,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            4.0,
+            16,
+            7.0
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        6,
+        4.5,
+        3.25
+      ],
+      "to": [
+        10,
+        5.25,
+        4
+      ],
+      "type": "cube",
+      "name": "Processional steps",
+      "uuid": "22687662-f77f-5eeb-8fc7-892789eb02b8",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 1,
+          "uv": [
+            8,
+            5.5,
+            16,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": 1,
+          "uv": [
+            8,
+            5.5,
+            16,
+            7.0
+          ]
+        },
+        "up": {
+          "texture": 1,
+          "uv": [
+            8,
+            8,
+            16,
+            9.5
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            8,
+            8,
+            16,
+            9.5
+          ]
+        },
+        "east": {
+          "texture": 1,
+          "uv": [
+            6.5,
+            5.5,
+            8.0,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": 1,
+          "uv": [
+            6.5,
+            5.5,
+            8.0,
+            7.0
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        5,
+        6.0,
+        5
+      ],
+      "to": [
+        11,
+        7.5,
+        11
+      ],
+      "type": "cube",
+      "name": "Course",
+      "uuid": "49b45f9e-b78d-5f12-9d38-24a182f97364",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            4,
+            1.0,
+            16,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            4,
+            1.0,
+            16,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            4,
+            4,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            4,
+            4,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            4,
+            1.0,
+            16,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            4,
+            1.0,
+            16,
+            4.0
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        6,
+        6.0,
+        4.25
+      ],
+      "to": [
+        10,
+        6.75,
+        5
+      ],
+      "type": "cube",
+      "name": "Processional steps",
+      "uuid": "f60f3286-576c-57a5-ba72-f4ec7f0fa6c7",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 1,
+          "uv": [
+            8,
+            2.5,
+            16,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": 1,
+          "uv": [
+            8,
+            2.5,
+            16,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": 1,
+          "uv": [
+            8,
+            6,
+            16,
+            7.5
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            8,
+            6,
+            16,
+            7.5
+          ]
+        },
+        "east": {
+          "texture": 1,
+          "uv": [
+            8.5,
+            2.5,
+            10.0,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": 1,
+          "uv": [
+            8.5,
+            2.5,
+            10.0,
+            4.0
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        6,
+        7.5,
+        6
+      ],
+      "to": [
+        10,
+        9.0,
+        10
+      ],
+      "type": "cube",
+      "name": "Course",
+      "uuid": "ad18df52-215c-59d6-befa-f45a9f14eb2a",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            8,
+            13.0,
+            16,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            8,
+            13.0,
+            16,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            8,
+            13.0,
+            16,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            8,
+            13.0,
+            16,
+            16.0
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        6,
+        7.5,
+        5.25
+      ],
+      "to": [
+        10,
+        8.25,
+        6
+      ],
+      "type": "cube",
+      "name": "Processional steps",
+      "uuid": "378732cb-7b7f-5fd2-a163-f9e900a30e8e",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 1,
+          "uv": [
+            8,
+            14.5,
+            16,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": 1,
+          "uv": [
+            8,
+            14.5,
+            16,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": 1,
+          "uv": [
+            8,
+            4,
+            16,
+            5.5
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            8,
+            4,
+            16,
+            5.5
+          ]
+        },
+        "east": {
+          "texture": 1,
+          "uv": [
+            10.5,
+            14.5,
+            12.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": 1,
+          "uv": [
+            10.5,
+            14.5,
+            12.0,
+            16.0
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        6.5,
+        9,
+        6.5
+      ],
+      "to": [
+        9.5,
+        11,
+        9.5
+      ],
+      "type": "cube",
+      "name": "Crown",
+      "uuid": "f8fc04b6-6560-5ed0-bee9-3f4f4a4222a7",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 3,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": 3,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": 3,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": 3,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": 3,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": 3,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        7,
+        0,
+        0.18
+      ],
+      "to": [
+        9,
+        2.5,
+        2.25
+      ],
+      "type": "cube",
+      "name": "Portal",
+      "uuid": "192950c5-7b0a-5b0f-85c3-bb98f69241ee",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 4,
+          "uv": [
+            12,
+            11.0,
+            16,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": 4,
+          "uv": [
+            12,
+            11.0,
+            16,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": 4,
+          "uv": [
+            12,
+            11.5,
+            16,
+            15.64
+          ]
+        },
+        "down": {
+          "texture": 4,
+          "uv": [
+            12,
+            11.5,
+            16,
+            15.64
+          ]
+        },
+        "east": {
+          "texture": 4,
+          "uv": [
+            0.36,
+            11.0,
+            4.5,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": 4,
+          "uv": [
+            0.36,
+            11.0,
+            4.5,
+            16.0
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        6,
+        0,
+        0.15
+      ],
+      "to": [
+        7,
+        2.5,
+        2
+      ],
+      "type": "cube",
+      "name": "Lintel",
+      "uuid": "b669b660-065f-502a-860e-0d2aa7376d4f",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            12,
+            11.0,
+            14,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            12,
+            11.0,
+            14,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            12,
+            12,
+            14,
+            15.7
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            12,
+            12,
+            14,
+            15.7
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0.3,
+            11.0,
+            4.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0.3,
+            11.0,
+            4.0,
+            16.0
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        9,
+        0,
+        0.15
+      ],
+      "to": [
+        10,
+        2.5,
+        2
+      ],
+      "type": "cube",
+      "name": "Lintel",
+      "uuid": "09c332b8-0b59-526c-bb13-5146cb54f39e",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            2,
+            11.0,
+            4,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            2,
+            11.0,
+            4,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            2,
+            12,
+            4,
+            15.7
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            2,
+            12,
+            4,
+            15.7
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0.3,
+            11.0,
+            4.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0.3,
+            11.0,
+            4.0,
+            16.0
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        6,
+        2.5,
+        0.15
+      ],
+      "to": [
+        10,
+        3,
+        3
+      ],
+      "type": "cube",
+      "name": "Cap",
+      "uuid": "ec13a872-2c39-5385-b5e2-9711a7696ea0",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 1,
+          "uv": [
+            8,
+            10,
+            16,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": 1,
+          "uv": [
+            8,
+            10,
+            16,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": 1,
+          "uv": [
+            8,
+            10,
+            16,
+            15.7
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            8,
+            10,
+            16,
+            15.7
+          ]
+        },
+        "east": {
+          "texture": 1,
+          "uv": [
+            0.3,
+            10,
+            6.0,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": 1,
+          "uv": [
+            0.3,
+            10,
+            6.0,
+            11.0
+          ]
+        }
+      },
+      "box_uv": false
+    }
+  ],
+  "outliner": [
+    "5065c8a9-926c-5bc1-bcc9-63cac899c9b8",
+    "9419f8bd-e802-5689-9e72-f6cbaccf8fee",
+    "cca226b4-56db-5008-af83-a961a48520dd",
+    "b6aa3b2d-5383-5d57-999c-4ca58af2bb91",
+    "2bd76d75-31c7-528e-9258-1350da9d0f81",
+    "6352e875-6f60-584e-ab74-37d5183aaa56",
+    "322bfa66-1c7b-5db1-90a4-b582eea52e6b",
+    "22687662-f77f-5eeb-8fc7-892789eb02b8",
+    "49b45f9e-b78d-5f12-9d38-24a182f97364",
+    "f60f3286-576c-57a5-ba72-f4ec7f0fa6c7",
+    "ad18df52-215c-59d6-befa-f45a9f14eb2a",
+    "378732cb-7b7f-5fd2-a163-f9e900a30e8e",
+    "f8fc04b6-6560-5ed0-bee9-3f4f4a4222a7",
+    "192950c5-7b0a-5b0f-85c3-bb98f69241ee",
+    "b669b660-065f-502a-860e-0d2aa7376d4f",
+    "09c332b8-0b59-526c-bb13-5146cb54f39e",
+    "ec13a872-2c39-5385-b5e2-9711a7696ea0"
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        24,
+        150,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ]
+    }
+  },
+  "textures": [
+    {
+      "name": "sandstone.png",
+      "id": "sandstone",
+      "uuid": "7743feeb-e6c8-5e8a-80eb-3bbc323eee7d",
+      "mode": "link",
+      "namespace": "minecraft",
+      "folder": "block",
+      "path": "assets/minecraft/textures/block/sandstone.png",
+      "relative_path": "assets/minecraft/textures/block/sandstone.png"
+    },
+    {
+      "name": "sandstone_top.png",
+      "id": "sandstone_top",
+      "uuid": "caa2bb0e-c61d-5960-8135-c843ec4b8a52",
+      "mode": "link",
+      "namespace": "minecraft",
+      "folder": "block",
+      "path": "assets/minecraft/textures/block/sandstone_top.png",
+      "relative_path": "assets/minecraft/textures/block/sandstone_top.png"
+    },
+    {
+      "name": "cut_sandstone.png",
+      "id": "cut_sandstone",
+      "uuid": "e6a1be2c-8c5b-5914-860c-2bfe4659f8b2",
+      "mode": "link",
+      "namespace": "minecraft",
+      "folder": "block",
+      "path": "assets/minecraft/textures/block/cut_sandstone.png",
+      "relative_path": "assets/minecraft/textures/block/cut_sandstone.png"
+    },
+    {
+      "name": "chiseled_sandstone.png",
+      "id": "chiseled_sandstone",
+      "uuid": "e699fe80-866d-5385-b021-f3b9598de5bb",
+      "mode": "link",
+      "namespace": "minecraft",
+      "folder": "block",
+      "path": "assets/minecraft/textures/block/chiseled_sandstone.png",
+      "relative_path": "assets/minecraft/textures/block/chiseled_sandstone.png"
+    },
+    {
+      "name": "brown_terracotta.png",
+      "id": "brown_terracotta",
+      "uuid": "77b9d6c6-a77f-58ca-91c9-46f1fed8f6d3",
+      "mode": "link",
+      "namespace": "minecraft",
+      "folder": "block",
+      "path": "assets/minecraft/textures/block/brown_terracotta.png",
+      "relative_path": "assets/minecraft/textures/block/brown_terracotta.png"
+    }
+  ]
+}

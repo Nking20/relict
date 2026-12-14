@@ -2,6 +2,6 @@
   "parent":"relict:old_world/relic",
   "display":{"icon":{"id":"relict:mob_trophy","components":{"relict:trophy_data":{"subject":"relict:notch","grade":"netherite","shiny":true}}},
     "title":{"translate":"advancements.relict.thank_you.title"},"description":{"translate":"advancements.relict.thank_you.description"},
-    "frame":"challenge","hidden":true},
+    "frame":"challenge","hidden":true,"announce_to_chat":false},
   "criteria":{"returned":{"trigger":"minecraft:impossible"}}
 }

@@ -85,6 +85,26 @@ public final class V59GameTest {
         test.succeed();
     }
     @GameTest(template="survival_update")
+    public static void caravanPair(GameTestHelper test){
+        var level=test.getLevel();
+        var center=test.absolutePos(new BlockPos(3,3,3));
+        int y=level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,center.getX(),center.getZ())+4;
+        var at=new BlockPos(center.getX(),y,center.getZ());
+        for(int x=-2;x<=2;x++)level.setBlockAndUpdate(at.offset(x,0,0),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+        test.assertTrue(com.foam.relict.historical.WandererCaravan.spawn(level,at),"Caravan placement");
+        var box=new net.minecraft.world.phys.AABB(at).inflate(4);
+        var merchants=level.getEntitiesOfClass(com.foam.relict.historical.RelictWanderer.class,box);
+        var pair=level.getEntitiesOfClass(com.foam.relict.historical.HistoricalMobs.WobblySteve.class,box);
+        test.assertTrue(merchants.size()==1&&pair.size()==2&&pair.stream().allMatch(s->s.getLeashHolder()==merchants.getFirst()),"Both leads");
+        var trader=merchants.getFirst();
+        trader.getPersistentData().putLong("relict:caravan_end",level.getGameTime());
+        pair.forEach(s->s.getPersistentData().putLong("relict:caravan_end",level.getGameTime()));
+        test.runAfterDelay(3,()->{
+            test.assertTrue(trader.isRemoved()&&pair.stream().allMatch(s->s.isRemoved()),"Group expires");
+            test.succeed();
+        });
+    }
+    @GameTest(template="survival_update")
     public static void twelveRelics(GameTestHelper test){
         var player=test.makeMockServerPlayerInLevel();
         try{
@@ -93,11 +113,18 @@ public final class V59GameTest {
             var pool=TechnicalRelics.rewardPool().stream().distinct().limit(12).toList();
             var hand=InteractionHand.MAIN_HAND;
             for(int i=0;i<12;i++){
+                if(i==1){
+                    // v0.4.7 saved only the key set. The next donation must preserve that entry.
+                    player.getPersistentData().getCompound(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG)
+                            .getCompound("relict:manor").remove("order");
+                }
                 player.setItemInHand(hand,new ItemStack(pool.get(i),2));
                 mob.interact(player,hand);
                 int count=player.getItemInHand(hand).getCount();
                 mob.interact(player,hand);
                 test.assertTrue(count==1&&player.getItemInHand(hand).getCount()==1,"No duplicate consumption "+i);
+                var shown=ManorKeeper.collection(player);
+                test.assertTrue(shown.equals(pool.subList(0,i+1).stream().map(net.minecraft.core.registries.BuiltInRegistries.ITEM::getKey).toList()),"Chest display order");
                 test.assertTrue(ManorKeeper.wearing(player)==(i==11),"12 different relics required");
             }
             test.assertTrue(player.getInventory().countItem(AprilContent.TROPHY_ITEM.get())==1,"Single trophy");
@@ -105,6 +132,15 @@ public final class V59GameTest {
             test.assertTrue(!ManorKeeper.wearing(player),"Hide cape");
             mob.interact(player,hand);
             test.assertTrue(ManorKeeper.wearing(player),"Restore cape");
+            player.setShiftKeyDown(false);
+            for(int expected:new int[]{2,3,1}){
+                mob.interact(player,hand);
+                test.assertTrue(ManorKeeper.style(player)==expected && ManorKeeper.wearing(player),"Cycle cape");
+                player.setShiftKeyDown(true);
+                mob.interact(player,hand);mob.interact(player,hand);
+                test.assertTrue(ManorKeeper.style(player)==expected && ManorKeeper.wearing(player),"Preserve selection");
+                player.setShiftKeyDown(false);
+            }
         }finally{player.server.getPlayerList().remove(player);}
         test.succeed();
     }

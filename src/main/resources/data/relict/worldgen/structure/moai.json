@@ -1,0 +1,14 @@
+{
+  "type": "relict:wonder",
+  "kind": 0,
+  "biomes": [
+    "relict:old_ocean",
+    "relict:old_plains",
+    "relict:old_desert",
+    "relict:old_forest",
+    "relict:old_snowy_plains"
+  ],
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

@@ -45,34 +45,48 @@ public final class PrimRenderers {
         e.registerEntityRenderer(PrimContent.NOTCH.get(),KeeperRenderer::new);
         e.registerEntityRenderer(PrimContent.HEROBRINE.get(),HimRenderer::new);e.registerEntityRenderer(PrimContent.CAMERA.get(),CameraRenderer::new);
     }
+    static java.util.List<ItemStack> collection=java.util.List.of();
     private static final class KeeperRenderer extends MobRenderer<ManorKeeper,HumanoidModel<ManorKeeper>> {
-        KeeperRenderer(EntityRendererProvider.Context c){super(c,new HumanoidModel<>(c.bakeLayer(ModelLayers.PLAYER)),.5F);}
-        @Override public ResourceLocation getTextureLocation(ManorKeeper keeper){return texture("human_caretaker");}
-    }
-    public static final java.util.Set<java.util.UUID> CAPES=java.util.concurrent.ConcurrentHashMap.newKeySet();
-    private static ResourceLocation cape;
-    public static ResourceLocation cape(){
-        if(cape!=null)return cape;
-        var pixels=new com.mojang.blaze3d.platform.NativeImage(64,32,true);
-        // Crimson cloth, double gold hem and an hourglass on the outward panel.
-        String[] glass={"########"," ###### "," #....# ","  #..#  ","   ##   ","   ##   ","  #  #  "," # .. # "," #....# ","########"};
-        for(int y=0;y<17;y++)for(int x=0;x<22;x++){
-            int c=y==15||y==1?0xff3b9ee6:y==16||x%11==0?0xff181346:0xff262094;
-            if(y>=3&&y<13&&x>=2&&x<10){
-                char cell=glass[y-3].charAt(x-2);
-                if(cell=='#')c=0xff55c7ff;
-                if(cell=='.')c=0xffb2edff;
-            }
-            pixels.setPixelRGBA(x,y,c);
+        KeeperRenderer(EntityRendererProvider.Context c){
+            super(c,new HumanoidModel<>(c.bakeLayer(ClassicHumanoidModels.ZOMBIE)),.5F);
+            // The legacy skin has an opaque black hat layer.
+            this.model.hat.visible=false;
+            addLayer(new net.minecraft.client.renderer.entity.layers.RenderLayer<ManorKeeper,HumanoidModel<ManorKeeper>>(this){
+                @Override public void render(PoseStack poses,MultiBufferSource buffers,int light,ManorKeeper keeper,
+                        float swing,float amount,float partial,float age,float yaw,float pitch){
+                    if(keeper.isInvisible()||collection.isEmpty())return;
+                    poses.pushPose();
+                    getParentModel().body.translateAndRotate(poses);
+                    for(int i=0;i<collection.size();i++){
+                        poses.pushPose();
+                        poses.translate((2.5-i%6)*.078,.16+i/6*.09,-.166);
+                        poses.mulPose(Axis.ZP.rotationDegrees(180));
+                        poses.scale(.073F,.073F,.073F);
+                        Minecraft.getInstance().getItemRenderer().renderStatic(collection.get(i),ItemDisplayContext.FIXED,
+                                light,OverlayTexture.NO_OVERLAY,poses,buffers,keeper.level(),i);
+                        poses.popPose();
+                    }
+                    poses.popPose();
+                }
+            });
         }
-        return cape=Minecraft.getInstance().getTextureManager().register("relict_creator",new net.minecraft.client.renderer.texture.DynamicTexture(pixels));
+        @Override public ResourceLocation getTextureLocation(ManorKeeper keeper){return texture("notch");}
     }
+    public static final java.util.Map<java.util.UUID,ResourceLocation> CAPES=new java.util.concurrent.ConcurrentHashMap<>();
+    private static final ResourceLocation[] CREATOR_CAPES={
+        texture("cape_mojang_classic"),texture("cape_mojang"),texture("cape_mojang_studios")
+    };
     @SubscribeEvent public static void setup(FMLClientSetupEvent e){e.enqueueWork(()->{
         CameraCapturePayload.clientHandler=PeCameraCapture::request;
         CameraCapturePayload.arm=PeCameraCapture::arm;
         PhotoArchive.open=PhotoViewer::open;
+        CreatorCape.display=p->collection=p.items().stream()
+                .map(id->net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id).getDefaultInstance()).toList();
         PhotoArchive.receive=PhotoViewer::receive;
-        CreatorCape.receive=p->{if(p.enabled()) CAPES.add(p.owner()); else CAPES.remove(p.owner());};
+        CreatorCape.receive=p->{
+            if(p.style()>=1 && p.style()<=CREATOR_CAPES.length) CAPES.put(p.owner(),CREATOR_CAPES[p.style()-1]);
+            else CAPES.remove(p.owner());
+        };
     });}
     @SubscribeEvent public static void items(RegisterClientExtensionsEvent e){
         e.registerItem(new IClientItemExtensions(){

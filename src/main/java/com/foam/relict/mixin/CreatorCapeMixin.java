@@ -13,9 +13,10 @@ abstract class CreatorCapeMixin {
     @Inject(method="getSkin", at=@At("RETURN"), cancellable=true)
     private void relict$creatorCape(CallbackInfoReturnable<PlayerSkin> cir) {
         var player=(AbstractClientPlayer)(Object)this;
-        if(!PrimRenderers.CAPES.contains(player.getUUID())) return;
+        var cape=PrimRenderers.CAPES.get(player.getUUID());
+        if(cape==null)return;
         var skin=cir.getReturnValue();
-        cir.setReturnValue(new PlayerSkin(skin.texture(),skin.textureUrl(),PrimRenderers.cape(),
+        cir.setReturnValue(new PlayerSkin(skin.texture(),skin.textureUrl(),cape,
                 skin.elytraTexture(),skin.model(),skin.secure()));
     }
 }

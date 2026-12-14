@@ -67,22 +67,37 @@ public final class OldVillageStructure extends Structure {
         boolean desert = context.biomeSource().getNoiseBiome(cx >> 2, y >> 2, cz >> 2,
                 context.randomState().sampler()).is(ClassicExpansion.id("old_desert"));
         int minimumGround = context.chunkGenerator().getSeaLevel() + (desert ? 1 : 2);
-        int maximumRelief = desert ? 6 : 3;
-        int min = 128, max = 0;
+        int maximumRelief = desert ? 10 : 8;
+        if(y<minimumGround||y>105)return Optional.empty();
+        int min=y,max=y,wet=0;
         // Dry plains or gentle dunes only: never terrace an ocean or flatten a steep hillside.
         for (int dx = -32; dx <= 32; dx += 8) for (int dz = -32; dz <= 32; dz += 8) {
             int height = ground(context, cx + dx, cz + dz);
+            if(height<minimumGround){
+                if(++wet>10||Math.abs(dx)<=8&&Math.abs(dz)<=8)return Optional.empty();
+                continue;
+            }
             min = Math.min(min, height); max = Math.max(max, height);
-            if (min < minimumGround || max - min > maximumRelief || max > 92) return Optional.empty();
+            if (max - min > maximumRelief || max > 105) return Optional.empty();
         }
+        int[][] plots = {{2,-28,-14,2},{3,-12,-17,2},{2,-26,6,0},{4,-10,6,0},{5,7,6,0},{6,7,-14,0},{7,20,7,0}};
+        var houses=new java.util.ArrayList<VillagePiece>();
+        for(var plot:plots){
+            int x=cx+plot[1],z=cz+plot[2],w=width(plot[0]),depth=depth(plot[0]);
+            int floor=ground(context,x+w/2,z+depth/2);
+            if(floor<minimumGround||floor>105)continue;
+            boolean safe=true;
+            for(int dx:new int[]{0,w/2,w-1})for(int dz:new int[]{0,depth/2,depth-1}){
+                int h=ground(context,x+dx,z+dz);
+                if(h<minimumGround||h>floor+2||h<floor-4)safe=false;
+            }
+            if(safe)houses.add(new VillagePiece(plot[0],x,floor,z,plot[3],desert));
+        }
+        if(houses.size()<4)return Optional.empty();
         return Optional.of(new GenerationStub(new BlockPos(cx, y, cz), builder -> {
             builder.addPiece(new VillagePiece(0, cx - 32, y, cz - 32, 0, desert));
             builder.addPiece(new VillagePiece(1, cx - 3, y, cz - 3, 0, desert));
-            int[][] plots = {{2,-28,-14,2},{3,-12,-17,2},{2,-26,6,0},{4,-10,6,0},{5,7,6,0},{6,7,-14,0},{7,20,7,0}};
-            for (int[] plot : plots) {
-                int floor = ground(context, cx + plot[1] + width(plot[0])/2, cz + plot[2] + depth(plot[0])/2);
-                builder.addPiece(new VillagePiece(plot[0], cx + plot[1], floor, cz + plot[2], plot[3], desert));
-            }
+            houses.forEach(builder::addPiece);
         }));
     }
 
@@ -206,7 +221,7 @@ public final class OldVillageStructure extends Structure {
                 int y=level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG,column.getX(),column.getZ())-1;
                 BlockPos pos=new BlockPos(column.getX(),y,column.getZ());
                 if(!clip.isInside(pos)) continue;
-                if(!level.getFluidState(pos).isEmpty()) continue;
+                if(!level.getFluidState(pos).isEmpty()||!level.getFluidState(pos.above()).isEmpty()) continue;
                 level.setBlock(pos,(desert ? ClassicExpansion.SANDSTONE.get() : ModBlocks.GRAVEL.get()).defaultBlockState(),2);
                 for(int clear=1;clear<=2;clear++) if(level.getBlockState(pos.above(clear)).canBeReplaced()) level.setBlock(pos.above(clear),Blocks.AIR.defaultBlockState(),2);
             }

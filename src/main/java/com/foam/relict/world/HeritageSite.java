@@ -159,6 +159,7 @@ public final class HeritageSite extends Structure {
                 for(int x=3;x<=7;x++)if(x!=5)put(x,1,6,ModBlocks.OAK_STAIRS.get().defaultBlockState()
                         .setValue(StairBlock.FACING,Direction.SOUTH));
                 for(int z=3;z<=7;z++)put(2,1,z,z==3||z==7?log:board);
+                put(2,2,5,com.foam.relict.prim.PrimContent.MINI_MINECART.get().defaultBlockState());
                 for(int x=10;x<=15;x++)for(int z=0;z<=14;z++){
                     put(x,0,z,x<=12?board:stone);
                     put(x,1,z,x==14&&z>0&&z<14?Blocks.RAIL.defaultBlockState():empty);

@@ -16,6 +16,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Old PE's 80-tick smoke/shutter sequence; reusable and persistent as a modern safety adaptation. */
 public final class PeCameraEntity extends Entity {
+    boolean standardPhoto;
     private int captureTicks;
     private UUID photographer;
     private boolean shotSent;
@@ -43,7 +44,7 @@ public final class PeCameraEntity extends Entity {
         if(captureTicks>8&&captureTicks%4==0)server.sendParticles(ParticleTypes.SMOKE,getX(),getY()+1.2,getZ(),1,.06,.06,.06,.01);
         if(captureTicks==8&&!shotSent){
             shotSent=true;
-            PacketDistributor.sendToPlayer(player,new CameraCapturePayload(getId(),getUUID(),PhotoArchive.begin(player,this)));
+            PacketDistributor.sendToPlayer(player,new CameraCapturePayload(getId(),getUUID(),PhotoArchive.begin(player,this),standardPhoto));
             server.sendParticles(ParticleTypes.POOF,getX(),getY()+1,getZ(),3,.08,.2,.08,.01);
             server.playSound(null,blockPosition(),SoundEvents.DISPENSER_DISPENSE,SoundSource.BLOCKS,.5F,1.3F);
         }
@@ -51,13 +52,22 @@ public final class PeCameraEntity extends Entity {
     }
     @Override public boolean hurt(DamageSource source,float amount){
         if(isRemoved()||isInvulnerableTo(source)||!(source.getEntity() instanceof Player player))return false;
-        if(!level().isClientSide){if(!player.getAbilities().instabuild)spawnAtLocation(PrimContent.CAMERA_ITEM.get());discard();}
+        if(!level().isClientSide){
+            if(!player.getAbilities().instabuild){
+                var stack=PrimContent.CAMERA_ITEM.get().getDefaultInstance();
+                if(standardPhoto)PeCameraItem.setStandard(stack,true);
+                spawnAtLocation(stack);
+            }
+            discard();
+        }
         return true;
     }
     @Override protected void addAdditionalSaveData(CompoundTag tag){
+        tag.putBoolean("StandardPhoto",standardPhoto);
         tag.putInt("CaptureTicks",captureTicks);tag.putBoolean("ShotSent",shotSent);if(photographer!=null)tag.putUUID("Photographer",photographer);
     }
     @Override protected void readAdditionalSaveData(CompoundTag tag){
+        standardPhoto=tag.getBoolean("StandardPhoto");
         captureTicks=Math.clamp(tag.getInt("CaptureTicks"),0,80);shotSent=tag.getBoolean("ShotSent");photographer=tag.hasUUID("Photographer")?tag.getUUID("Photographer"):null;
         if(photographer==null)captureTicks=0;
     }

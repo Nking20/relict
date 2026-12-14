@@ -54,7 +54,19 @@ public final class PrimContent {
     public static final DeferredItem<PeCameraItem> CAMERA_ITEM=ITEMS.register("pe_camera",()->new PeCameraItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<PhotoArchive.Print> PHOTOGRAPH=ITEMS.register("photograph",PhotoArchive.Print::new);
     public static final DeferredItem<DeferredSpawnEggItem> HEROBRINE_EGG=ITEMS.register("herobrine_spawn_egg",()->new DeferredSpawnEggItem(HEROBRINE,0x00aaaa,0xffffff,new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> NOTCH_EGG=ITEMS.register("notch_spawn_egg",()->new DeferredSpawnEggItem(NOTCH,0x57382B,0xE4A78C,new Item.Properties()));
     public static final DeferredHolder<Feature<?>,LeaflessBirchFeature> LEAFLESS_BIRCH=FEATURES.register("leafless_birch",LeaflessBirchFeature::new);
+    public static final DeferredBlock<SouvenirBlock> MOAI=souvenir("moai");
+    public static final DeferredBlock<SouvenirBlock> MOSSY_MOAI=souvenir("mossy_moai");
+    public static final DeferredBlock<SouvenirBlock> RED_HAT_MOAI=souvenir("red_hat_moai");
+    public static final DeferredBlock<SouvenirBlock> MINI_MINECART=souvenir("mini_minecart");
+    public static final DeferredBlock<SouvenirBlock> MINI_PYRAMID=souvenir("mini_pyramid");
+    private static DeferredBlock<SouvenirBlock> souvenir(String name){
+        var block=BLOCKS.registerBlock(name,SouvenirBlock::new,BlockBehaviour.Properties.of()
+                .mapColor(MapColor.STONE).strength(1.3F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops());
+        ITEMS.registerSimpleBlockItem(block);
+        return block;
+    }
     public static void register(IEventBus bus){
         ENTITIES.register(bus);ITEMS.register(bus);FEATURES.register(bus);
         BLOCKS.register(bus);
@@ -70,10 +82,20 @@ public final class PrimContent {
             if(e.getTabKey().equals(ModCreativeTabs.MAIN.getKey())){
                 e.accept(CAMERA_ITEM.get());
                 e.accept(HEROBRINE_EGG.get());
+                e.accept(NOTCH_EGG.get());
                 e.accept(GEAR_ITEM.get());
+                e.accept(MOAI.get());
+                e.accept(MOSSY_MOAI.get());
+                e.accept(RED_HAT_MOAI.get());
+                e.accept(MINI_MINECART.get());
+                e.accept(MINI_PYRAMID.get());
+
                 e.accept(QUIVER_ITEM.get());
             }
-            if(e.getTabKey().equals(CreativeModeTabs.SPAWN_EGGS))e.accept(HEROBRINE_EGG.get());
+            if(e.getTabKey().equals(CreativeModeTabs.SPAWN_EGGS)){
+                e.accept(HEROBRINE_EGG.get());
+                e.accept(NOTCH_EGG.get());
+            }
         });
     }
 }

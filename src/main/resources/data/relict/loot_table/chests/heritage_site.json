@@ -38,6 +38,7 @@
           "name": "relict:classic_gear"
         }
       ]
-    }
+    },
+    {"rolls": 2, "entries": [{"type": "minecraft:item", "name": "relict:photograph_fragment", "weight": 3}, {"type": "minecraft:item", "name": "relict:temporal_dust", "weight": 3}, {"type": "minecraft:item", "name": "relict:ruby"}, {"type": "minecraft:item", "name": "relict:classic_gear"}]}
   ]
 }

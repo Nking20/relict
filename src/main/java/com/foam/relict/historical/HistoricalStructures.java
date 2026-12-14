@@ -80,6 +80,11 @@ public final class HistoricalStructures {
                     int cap=top-Math.max(Math.abs(x-centerX),Math.abs(z-centerZ));
                     // Ground conformity is per column; ocean water is replaced down to the seabed.
                     int floor=l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG,x,z);
+                    if(x==centerX&&z==centerZ&&cap>floor){
+                        var apex=new BlockPos(x,cap,z);
+                        if(clip.isInside(apex)&&l.isEmptyBlock(apex))
+                            l.setBlock(apex,com.foam.relict.prim.PrimContent.MINI_PYRAMID.get().defaultBlockState(),2);
+                    }
                     for(int y=Math.max(floor,l.getMinBuildHeight());y<=cap;y++){
                         BlockPos p=new BlockPos(x,y,z);if(clip.isInside(p)&&(l.getBlockState(p).isAir()||!l.getFluidState(p).isEmpty()))l.setBlock(p,com.foam.relict.expansion.ClassicExpansion.BRICKS.get().defaultBlockState(),2);
                     }

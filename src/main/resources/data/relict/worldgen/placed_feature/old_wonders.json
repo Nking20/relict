@@ -1,0 +1,8 @@
+{
+  "feature": "relict:old_wonders",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

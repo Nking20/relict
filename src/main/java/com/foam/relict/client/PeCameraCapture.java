@@ -51,7 +51,7 @@ public final class PeCameraCapture {
             // The vanilla callback reports the real asynchronous disk-write success/failure.
             Screenshot.grab(mc.gameDirectory,mc.getMainRenderTarget(),message->mc.execute(()->mc.gui.getChat().addMessage(message)));
             if(photoCamera!=null&&mc.getCameraEntity()==photoCamera&&!pending.ticket().equals(PhotoArchive.LOCAL_ONLY))
-                PhotoViewer.capture(mc,pending.ticket());
+                PhotoViewer.capture(mc,pending.ticket(),pending.standard());
             restore(mc);
         }catch(RuntimeException failure){
             mc.gui.getChat().addMessage(Component.translatable("message.relict.camera.failed",failure.getMessage()));restore(mc);

@@ -70,7 +70,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:rail",
+          "name": "relict:iron_ingot",
           "weight": 10,
           "functions": [
             {
@@ -85,7 +85,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:pumpkin_seeds",
+          "name": "relict:photograph_fragment",
           "weight": 5,
           "functions": [
             {
@@ -105,7 +105,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_pickaxe",
+          "name": "relict:iron_pickaxe",
           "weight": 1
         }
       ]
@@ -149,6 +149,8 @@
           "name": "relict:classic_gear"
         }
       ]
-    }
+    },
+    {"rolls": 3, "entries": [{"type": "minecraft:item", "name": "relict:iron_ingot", "weight": 6, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 3, "max": 7}}]}, {"type": "minecraft:item", "name": "relict:gold_ingot", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 5}}]}, {"type": "minecraft:item", "name": "relict:diamond", "weight": 2}, {"type": "minecraft:item", "name": "relict:ruby", "weight": 2}, {"type": "minecraft:item", "name": "relict:iron_pickaxe", "weight": 2}, {"type": "minecraft:item", "name": "relict:classic_gear"}]},
+    {"rolls": 1, "conditions": [{"condition": "minecraft:random_chance", "chance": 0.12}], "entries": [{"type": "minecraft:item", "name": "relict:mini_minecart"}]}
   ]
 }

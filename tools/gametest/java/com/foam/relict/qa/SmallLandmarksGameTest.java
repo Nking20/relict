@@ -154,8 +154,8 @@ public final class SmallLandmarksGameTest {
                 var items = table.getRandomItems(params, i);
                 if (name.equals("pasture")) test.assertTrue(items.stream().anyMatch(s -> s.is(ModItems.WHEAT.get()))
                         && items.stream().anyMatch(s -> s.is(ModItems.WHEAT_SEEDS.get())), "Feed and seeds");
-                if (name.equals("camp")) test.assertTrue(items.stream().anyMatch(s -> s.is(Items.PAPER))
-                        && items.stream().anyMatch(s -> s.is(Items.LADDER)), "Clue and ladders");
+                if (name.equals("camp")) test.assertTrue(items.stream().noneMatch(s -> s.is(Items.PAPER))
+                        && items.stream().anyMatch(s -> s.is(Items.LADDER)), "Ladders without notes");
                 if (name.equals("miner")) {
                     gear |= items.stream().anyMatch(s -> s.getOrDefault(
                             net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false));

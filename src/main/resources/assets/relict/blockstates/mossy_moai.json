@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "relict:block/mossy_moai",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "relict:block/mossy_moai",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "relict:block/mossy_moai",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "relict:block/mossy_moai",
+      "y": 270
+    }
+  }
+}

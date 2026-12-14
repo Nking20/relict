@@ -1,0 +1,1188 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "sandstone": "minecraft:block/sandstone",
+    "sandstone_top": "minecraft:block/sandstone_top",
+    "cut_sandstone": "minecraft:block/cut_sandstone",
+    "chiseled_sandstone": "minecraft:block/chiseled_sandstone",
+    "brown_terracotta": "minecraft:block/brown_terracotta",
+    "particle": "#sandstone"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        24,
+        150,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ]
+    }
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0.0,
+        1
+      ],
+      "to": [
+        15,
+        1.5,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sandstone",
+          "uv": [
+            0,
+            13.0,
+            16,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#sandstone",
+          "uv": [
+            0,
+            13.0,
+            16,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#sandstone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#sandstone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#sandstone",
+          "uv": [
+            0,
+            13.0,
+            16,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#sandstone",
+          "uv": [
+            0,
+            13.0,
+            16,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        0.0,
+        0.25
+      ],
+      "to": [
+        10,
+        0.75,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            14.5,
+            16,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            14.5,
+            16,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            14,
+            16,
+            15.5
+          ]
+        },
+        "down": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            14,
+            16,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#sandstone_top",
+          "uv": [
+            0.5,
+            14.5,
+            2.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#sandstone_top",
+          "uv": [
+            0.5,
+            14.5,
+            2.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        1.5,
+        2
+      ],
+      "to": [
+        14,
+        3.0,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            0,
+            10.0,
+            16,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            0,
+            10.0,
+            16,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            0,
+            10.0,
+            16,
+            13.0
+          ]
+        },
+        "west": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            0,
+            10.0,
+            16,
+            13.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        1.5,
+        1.25
+      ],
+      "to": [
+        10,
+        2.25,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            11.5,
+            16,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            11.5,
+            16,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            12,
+            16,
+            13.5
+          ]
+        },
+        "down": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            12,
+            16,
+            13.5
+          ]
+        },
+        "east": {
+          "texture": "#sandstone_top",
+          "uv": [
+            2.5,
+            11.5,
+            4.0,
+            13.0
+          ]
+        },
+        "west": {
+          "texture": "#sandstone_top",
+          "uv": [
+            2.5,
+            11.5,
+            4.0,
+            13.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        3.0,
+        3
+      ],
+      "to": [
+        13,
+        4.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sandstone",
+          "uv": [
+            0,
+            7.0,
+            16,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#sandstone",
+          "uv": [
+            0,
+            7.0,
+            16,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#sandstone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#sandstone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#sandstone",
+          "uv": [
+            0,
+            7.0,
+            16,
+            10.0
+          ]
+        },
+        "west": {
+          "texture": "#sandstone",
+          "uv": [
+            0,
+            7.0,
+            16,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        3.0,
+        2.25
+      ],
+      "to": [
+        10,
+        3.75,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            8.5,
+            16,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            8.5,
+            16,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            10,
+            16,
+            11.5
+          ]
+        },
+        "down": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            10,
+            16,
+            11.5
+          ]
+        },
+        "east": {
+          "texture": "#sandstone_top",
+          "uv": [
+            4.5,
+            8.5,
+            6.0,
+            10.0
+          ]
+        },
+        "west": {
+          "texture": "#sandstone_top",
+          "uv": [
+            4.5,
+            8.5,
+            6.0,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4.5,
+        4
+      ],
+      "to": [
+        12,
+        6.0,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            0,
+            4.0,
+            16,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            0,
+            4.0,
+            16,
+            7.0
+          ]
+        },
+        "up": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            0,
+            4.0,
+            16,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            0,
+            4.0,
+            16,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        4.5,
+        3.25
+      ],
+      "to": [
+        10,
+        5.25,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            5.5,
+            16,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            5.5,
+            16,
+            7.0
+          ]
+        },
+        "up": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            8,
+            16,
+            9.5
+          ]
+        },
+        "down": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            8,
+            16,
+            9.5
+          ]
+        },
+        "east": {
+          "texture": "#sandstone_top",
+          "uv": [
+            6.5,
+            5.5,
+            8.0,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#sandstone_top",
+          "uv": [
+            6.5,
+            5.5,
+            8.0,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        6.0,
+        5
+      ],
+      "to": [
+        11,
+        7.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sandstone",
+          "uv": [
+            4,
+            1.0,
+            16,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#sandstone",
+          "uv": [
+            4,
+            1.0,
+            16,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": "#sandstone",
+          "uv": [
+            4,
+            4,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#sandstone",
+          "uv": [
+            4,
+            4,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#sandstone",
+          "uv": [
+            4,
+            1.0,
+            16,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": "#sandstone",
+          "uv": [
+            4,
+            1.0,
+            16,
+            4.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        6.0,
+        4.25
+      ],
+      "to": [
+        10,
+        6.75,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            2.5,
+            16,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            2.5,
+            16,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            6,
+            16,
+            7.5
+          ]
+        },
+        "down": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            6,
+            16,
+            7.5
+          ]
+        },
+        "east": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8.5,
+            2.5,
+            10.0,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8.5,
+            2.5,
+            10.0,
+            4.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        7.5,
+        6
+      ],
+      "to": [
+        10,
+        9.0,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            8,
+            13.0,
+            16,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            8,
+            13.0,
+            16,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            8,
+            13.0,
+            16,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            8,
+            13.0,
+            16,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        7.5,
+        5.25
+      ],
+      "to": [
+        10,
+        8.25,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            14.5,
+            16,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            14.5,
+            16,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            4,
+            16,
+            5.5
+          ]
+        },
+        "down": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            4,
+            16,
+            5.5
+          ]
+        },
+        "east": {
+          "texture": "#sandstone_top",
+          "uv": [
+            10.5,
+            14.5,
+            12.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#sandstone_top",
+          "uv": [
+            10.5,
+            14.5,
+            12.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        9,
+        6.5
+      ],
+      "to": [
+        9.5,
+        11,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chiseled_sandstone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#chiseled_sandstone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#chiseled_sandstone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#chiseled_sandstone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#chiseled_sandstone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#chiseled_sandstone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        0,
+        0.18
+      ],
+      "to": [
+        9,
+        2.5,
+        2.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brown_terracotta",
+          "uv": [
+            12,
+            11.0,
+            16,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#brown_terracotta",
+          "uv": [
+            12,
+            11.0,
+            16,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#brown_terracotta",
+          "uv": [
+            12,
+            11.5,
+            16,
+            15.64
+          ]
+        },
+        "down": {
+          "texture": "#brown_terracotta",
+          "uv": [
+            12,
+            11.5,
+            16,
+            15.64
+          ]
+        },
+        "east": {
+          "texture": "#brown_terracotta",
+          "uv": [
+            0.36,
+            11.0,
+            4.5,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#brown_terracotta",
+          "uv": [
+            0.36,
+            11.0,
+            4.5,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        0,
+        0.15
+      ],
+      "to": [
+        7,
+        2.5,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            12,
+            11.0,
+            14,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            12,
+            11.0,
+            14,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            12,
+            12,
+            14,
+            15.7
+          ]
+        },
+        "down": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            12,
+            12,
+            14,
+            15.7
+          ]
+        },
+        "east": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            0.3,
+            11.0,
+            4.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            0.3,
+            11.0,
+            4.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        0,
+        0.15
+      ],
+      "to": [
+        10,
+        2.5,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            2,
+            11.0,
+            4,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            2,
+            11.0,
+            4,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            2,
+            12,
+            4,
+            15.7
+          ]
+        },
+        "down": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            2,
+            12,
+            4,
+            15.7
+          ]
+        },
+        "east": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            0.3,
+            11.0,
+            4.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#cut_sandstone",
+          "uv": [
+            0.3,
+            11.0,
+            4.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        2.5,
+        0.15
+      ],
+      "to": [
+        10,
+        3,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            10,
+            16,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            10,
+            16,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            10,
+            16,
+            15.7
+          ]
+        },
+        "down": {
+          "texture": "#sandstone_top",
+          "uv": [
+            8,
+            10,
+            16,
+            15.7
+          ]
+        },
+        "east": {
+          "texture": "#sandstone_top",
+          "uv": [
+            0.3,
+            10,
+            6.0,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#sandstone_top",
+          "uv": [
+            0.3,
+            10,
+            6.0,
+            11.0
+          ]
+        }
+      }
+    }
+  ]
+}

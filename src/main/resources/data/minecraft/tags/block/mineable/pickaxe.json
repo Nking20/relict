@@ -1,6 +1,12 @@
 {
   "replace": false,
   "values": [
+    "relict:moai",
+    "relict:mossy_moai",
+    "relict:red_hat_moai",
+    "relict:mini_minecart",
+    "relict:mini_pyramid",
+
     "relict:stone",
     "relict:cobblestone",
     "relict:mossy_cobblestone",

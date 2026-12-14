@@ -30,30 +30,33 @@ public final class PhotoViewer extends Screen {
     private final CompoundTag tag;
     private PhotoViewer(ItemStack print){super(print.getHoverName());tag=metadata(print);}
     static void open(ItemStack print){Minecraft.getInstance().setScreen(new PhotoViewer(print));}
-    static void capture(Minecraft mc,UUID ticket){
-        byte[] bytes=new byte[SIZE];
+    static void capture(Minecraft mc,UUID ticket,boolean standard){
+        int factor=standard?2:1,w=WIDTH*factor,h=HEIGHT*factor;
+        byte[] bytes=new byte[w*h*2];
         try(var source=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
-            double scale=Math.min(source.getWidth()/(double)WIDTH,source.getHeight()/(double)HEIGHT);
+            double scale=Math.min(source.getWidth()/(double)w,source.getHeight()/(double)h);
             int i=0;
-            for(int y=0;y<HEIGHT;y++)for(int x=0;x<WIDTH;x++){
-                int sx=(int)(source.getWidth()*.5+(x+.5-WIDTH*.5)*scale);
-                int sy=(int)(source.getHeight()*.5+(y+.5-HEIGHT*.5)*scale);
+            for(int y=0;y<h;y++)for(int x=0;x<w;x++){
+                int sx=(int)(source.getWidth()*.5+(x+.5-w*.5)*scale);
+                int sy=(int)(source.getHeight()*.5+(y+.5-h*.5)*scale);
                 int abgr=source.getPixelRGBA(sx,sy);
                 int rgb=((abgr&248)<<8)|((abgr>>5)&2016)|((abgr>>19)&31);
                 bytes[i++]=(byte)(rgb>>8);bytes[i++]=(byte)rgb;
             }
         }
-        for(int n=0;n<3;n++)PacketDistributor.sendToServer(new Part(ticket,n,Arrays.copyOfRange(bytes,n*PART,(n+1)*PART)));
+        for(int n=0;n<bytes.length/PART;n++)PacketDistributor.sendToServer(new Part(ticket,n,Arrays.copyOfRange(bytes,n*PART,(n+1)*PART)));
     }
     static void receive(PhotoArchive.Image image){
         if(!requested.containsKey(image.id()))return;
-        if(image.bytes().length!=SIZE){requested.put(image.id(),Long.MAX_VALUE);return;}
+        int size=image.bytes().length;
+        if(size!=SIZE&&size!=STANDARD_SIZE){requested.put(image.id(),Long.MAX_VALUE);return;}
         requested.remove(image.id());
-        var pixels=new NativeImage(WIDTH,HEIGHT,false);
-        for(int i=0;i<SIZE;i+=2){
+        int factor=size==SIZE?1:2,w=WIDTH*factor;
+        var pixels=new NativeImage(w,HEIGHT*factor,false);
+        for(int i=0;i<size;i+=2){
             int rgb=((image.bytes()[i]&255)<<8)|(image.bytes()[i+1]&255);
             int r=(rgb>>11)*255/31,g=((rgb>>5)&63)*255/63,b=(rgb&31)*255/31;
-            pixels.setPixelRGBA((i/2)%WIDTH,(i/2)/WIDTH,0xff000000|(b<<16)|(g<<8)|r);
+            pixels.setPixelRGBA((i/2)%w,(i/2)/w,0xff000000|(b<<16)|(g<<8)|r);
         }
         var textures=Minecraft.getInstance().getTextureManager();
         cache.put(image.id(),textures.register("relict_print",new DynamicTexture(pixels)));
@@ -74,7 +77,7 @@ public final class PhotoViewer extends Screen {
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut event){
         var textures=Minecraft.getInstance().getTextureManager();
         cache.values().forEach(textures::release);cache.clear();requested.clear();nextRequest=0;
-        PeCameraCapture.disconnect();PrimRenderers.CAPES.clear();
+        PeCameraCapture.disconnect();PrimRenderers.CAPES.clear();PrimRenderers.collection=java.util.List.of();
     }
     @Override public boolean isPauseScreen(){return false;}
     @Override public void render(GuiGraphics g,int mx,int my,float partial){
@@ -107,21 +110,15 @@ public final class PhotoViewer extends Screen {
         event.setCanceled(true);
         int light=frame instanceof GlowItemFrame?LightTexture.FULL_BRIGHT:event.getPackedLight();
         var pose=event.getPoseStack().last();
-        quad(event.getMultiBufferSource().getBuffer(RenderType.entityCutoutNoCull(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS)),
-                pose,.394f,.231f,.006f,light,0xfff4efdd,true);
-        quad(event.getMultiBufferSource().getBuffer(RenderType.entityCutoutNoCull(image)),pose,.375f,.2109375f,.009f,light,-1,false);
+        // In frame space the viewer is on -Z and screen right is -X, as for vanilla maps.
+        var out=event.getMultiBufferSource().getBuffer(RenderType.text(image));
+        float x=.375f,y=.2109375f,z=-1f/128f;
+        vertex(out,pose,x,-y,z,0,1,light);
+        vertex(out,pose,-x,-y,z,1,1,light);
+        vertex(out,pose,-x,y,z,1,0,light);
+        vertex(out,pose,x,y,z,0,0,light);
     }
-    private static void quad(VertexConsumer out,PoseStack.Pose pose,float x,float y,float z,int light,int color,boolean border){
-        float u=0,v=0,du=1,dv=1;
-        if(border){
-            var sprite=Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
-                    .apply(ResourceLocation.withDefaultNamespace("block/white_concrete"));
-            u=sprite.getU0();v=sprite.getV0();du=sprite.getU1()-u;dv=sprite.getV1()-v;
-        }
-        vertex(out,pose,-x,-y,z,u,v+dv,light,color);vertex(out,pose,x,-y,z,u+du,v+dv,light,color);
-        vertex(out,pose,x,y,z,u+du,v,light,color);vertex(out,pose,-x,y,z,u,v,light,color);
-    }
-    private static void vertex(VertexConsumer out,PoseStack.Pose pose,float x,float y,float z,float u,float v,int light,int color){
-        out.addVertex(pose,x,y,z).setColor(color).setUv(u,v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose,0,0,1);
+    private static void vertex(VertexConsumer out,PoseStack.Pose pose,float x,float y,float z,float u,float v,int light){
+        out.addVertex(pose,x,y,z).setColor(-1).setUv(u,v).setLight(light);
     }
 }

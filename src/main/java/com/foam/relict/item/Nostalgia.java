@@ -4,7 +4,6 @@ import com.foam.relict.RelictMod;
 import com.foam.relict.world.OldWorldKeys;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.DamageTypeTags;
@@ -25,7 +24,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
@@ -107,15 +105,4 @@ public final class Nostalgia {
         if (total != 0) event.setNewDamage(event.getNewDamage() * (1F - 0.01F * total));
     }
 
-    @SubscribeEvent
-    public static void tooltip(ItemTooltipEvent event) {
-        var player = event.getEntity();
-        if (player == null) return;
-        var enchantment = player.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolder(KEY);
-        if (enchantment.isPresent() && EnchantmentHelper.getEnchantmentsForCrafting(event.getItemStack())
-                .getLevel(enchantment.get()) > 0) {
-            event.getToolTip().add(Component.translatable("enchantment.relict.nostalgia.desc")
-                    .withStyle(net.minecraft.ChatFormatting.GRAY));
-        }
-    }
 }

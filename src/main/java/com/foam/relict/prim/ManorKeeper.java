@@ -52,48 +52,80 @@ public final class ManorKeeper extends PathfinderMob {
         var data=player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getCompound("relict:manor");
         return data.getBoolean("complete") && !data.getBoolean("hidden");
     }
+    public static int style(Player player){
+        return Math.clamp(journal(player).getInt("style"),1,3);
+    }
     public static boolean accepts(Item item) {
         return item==RelictExtras.CLASSIC_SPONGE.get().asItem() || TechnicalRelics.rewardPool().contains(item);
     }
+    // Existing saves only have an unordered compound. Keep every original key and
+    // give older entries a stable order before appending newly donated items.
+    public static java.util.List<ResourceLocation> collection(Player player){
+        var data=journal(player);
+        var items=data.getCompound("items");
+        var ordered=new java.util.LinkedHashSet<String>();
+        for(var entry:data.getList("order",net.minecraft.nbt.Tag.TAG_STRING)){
+            if(items.contains(entry.getAsString()))ordered.add(entry.getAsString());
+        }
+        ordered.addAll(new java.util.TreeSet<>(items.getAllKeys()));
+        return ordered.stream().map(ResourceLocation::tryParse).filter(java.util.Objects::nonNull)
+                .limit(REQUIRED).toList();
+    }
+    private void react(Player player,String... options){
+        String line=options[random.nextInt(options.length)];
+        if(!line.isEmpty())player.displayClientMessage(Component.literal(line),true);
+    }
     @Override protected InteractionResult mobInteract(Player player,InteractionHand hand) {
         var stack=player.getItemInHand(hand);
-        if(!stack.isEmpty() && !accepts(stack.getItem()))return InteractionResult.PASS;
         if(!(player instanceof ServerPlayer visitor))return InteractionResult.SUCCESS;
         var data=journal(player);
-        if(data.getBoolean("complete")){
-            if(stack.isEmpty() && player.isShiftKeyDown()){
-                data.putBoolean("hidden",!data.getBoolean("hidden"));
+        if(!stack.isEmpty()&&!accepts(stack.getItem())){
+            react(player,"...?","?!","@#%","...","._.");
+        }else if(data.getBoolean("complete")){
+            if(!stack.isEmpty()){
+                react(player,"...","?!",":)");
+            }else{
+                if(player.isShiftKeyDown())data.putBoolean("hidden",!data.getBoolean("hidden"));
+                else{
+                    data.putInt("style",style(player)%3+1);
+                    data.putBoolean("hidden",false);
+                }
                 CreatorCape.sync(visitor);
+                react(player,":)","...","!");
             }
-            player.displayClientMessage(Component.translatable(wearing(player)?"message.relict.cape.on":"message.relict.cape.off"),true);
-            return InteractionResult.CONSUME;
+        }else if(stack.isEmpty()){
+            react(player,"...","",":)","?");
+        }else{
+            offer(visitor,stack);
         }
+        return InteractionResult.CONSUME;
+    }
+    private void offer(ServerPlayer player,net.minecraft.world.item.ItemStack stack){
+        var data=journal(player);
         var offered=data.getCompound("items");
-        if(stack.isEmpty()){
-            var summary=Component.translatable("message.relict.manor.progress",offered.size(),REQUIRED);
-            for(String key:offered.getAllKeys()) BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(key))
-                    .ifPresent(i->summary.append(" · ").append(i.getDescription()));
-            player.displayClientMessage(summary,false);
-            return InteractionResult.CONSUME;
-        }
         String id=BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
         if(offered.contains(id)){
-            player.displayClientMessage(Component.translatable("message.relict.manor.duplicate"),true);
-            return InteractionResult.CONSUME;
+            react(player,"...?","...","?!","._.","%#@");
+            return;
         }
+        var order=new net.minecraft.nbt.ListTag();
+        for(var key:collection(player))order.add(net.minecraft.nbt.StringTag.valueOf(key.toString()));
+        order.add(net.minecraft.nbt.StringTag.valueOf(id));
+        data.put("order",order);
         offered.putBoolean(id,true);
         data.put("items",offered);
+        CreatorCape.syncCollection(player);
+        if(offered.size()<REQUIRED)react(player,"Hmm...","Ah!","Interesting.","Not bad.","Nice!","Hey!",":)");
+        else react(player,"Thank you for playing.");
         stack.consume(1,player);
-        visitor.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER,getX(),getEyeY(),getZ(),9,.3,.3,.3,.05);
-        player.displayClientMessage(Component.translatable("message.relict.manor.progress",offered.size(),REQUIRED),true);
+        player.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER,getX(),getEyeY(),getZ(),9,.3,.3,.3,.05);
         if(offered.size()>=REQUIRED) {
             data.putBoolean("complete",true);
             var reward=MobTrophy.stack(new MobTrophy.Data(PrimContent.NOTCH.getId(),MobTrophy.Grade.NETHERITE,true));
             if(!player.addItem(reward)) player.drop(reward,false);
-            CreatorCape.sync(visitor);
-            var adv=visitor.server.getAdvancements().get(ResourceLocation.fromNamespaceAndPath("relict","old_world/thank_you"));
-            if(adv!=null) visitor.getAdvancements().award(adv,"returned");
+            CreatorCape.sync(player);
+            var adv=player.server.getAdvancements().get(ResourceLocation.fromNamespaceAndPath("relict","old_world/thank_you"));
+            if(adv!=null) player.getAdvancements().award(adv,"returned");
         }
-        return InteractionResult.CONSUME;
     }
 }

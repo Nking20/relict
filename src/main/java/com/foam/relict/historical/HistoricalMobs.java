@@ -58,13 +58,24 @@ public final class HistoricalMobs {
             }
         }
         public static AttributeSupplier.Builder attributes(){return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,20).add(Attributes.MOVEMENT_SPEED,.25);}
+        @Override public void leashTooFarBehaviour(){
+            if(getLeashHolder() instanceof RelictWanderer trader&&getPersistentData().hasUUID("relict:caravan_owner")
+                    &&trader.getUUID().equals(getPersistentData().getUUID("relict:caravan_owner"))){
+                getNavigation().moveTo(trader,1.25);
+                return;
+            }
+            super.leashTooFarBehaviour();
+        }
         @Override protected void registerGoals() {}
         @Override protected void dropCustomDeathLoot(ServerLevel level,DamageSource source,boolean recentlyHit){
             super.dropCustomDeathLoot(level,source,recentlyHit);
             spawnAtLocation(com.foam.relict.history.TechnicalRelics.reward(random,2+random.nextInt(6)));
         }
         @Override protected void customServerAiStep(){
-            super.customServerAiStep();if(isPassenger()){getNavigation().stop();return;}heading+=turning;
+            super.customServerAiStep();
+            if(isPassenger()){getNavigation().stop();return;}
+            if(WandererCaravan.follow(this))return;
+            heading+=turning;
             turning=turning*.99F+(random.nextFloat()-random.nextFloat())*random.nextFloat()*random.nextFloat()*.08F;
             getMoveControl().setWantedPosition(getX()+Math.sin(heading)*4,getY(),getZ()+Math.cos(heading)*4,1);
             if(onGround()&&random.nextFloat()<.08F)getJumpControl().jump();

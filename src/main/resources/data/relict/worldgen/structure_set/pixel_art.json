@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "relict:pixel_art",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 16,
+    "separation": 8,
+    "salt": 13579274
+  }
+}

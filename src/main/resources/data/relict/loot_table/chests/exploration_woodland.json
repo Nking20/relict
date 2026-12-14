@@ -133,7 +133,8 @@
           "weight": 4
         }
       ]
-    }
+    },
+    {"rolls": 2, "entries": [{"type": "minecraft:item", "name": "relict:stone_axe"}, {"type": "minecraft:item", "name": "relict:apple", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 5}}]}, {"type": "minecraft:item", "name": "relict:oak_log", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 3, "max": 6}}]}]}
   ],
   "random_sequence": "relict:chests/exploration_woodland"
 }

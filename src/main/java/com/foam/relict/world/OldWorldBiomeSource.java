@@ -38,8 +38,12 @@ public final class OldWorldBiomeSource extends BiomeSource {
         if (grove.isEmpty() && biomes.size() > 5 && biomes.get(5).is(OLD_BIRCH)) {
             grove = lookup.get(LEAFLESS_BIRCH).map(holder -> holder);
         }
-        return new OldWorldBiomeSource(biomes, chance, potato, woods, grove);
+        var anomalies=List.of("classic_chunk","infdev_chunk","error_chunk").stream()
+                .map(name->(Holder<Biome>)lookup.getOrThrow(ResourceKey.create(Registries.BIOME,
+                        ResourceLocation.fromNamespaceAndPath("relict",name)))).toList();
+        return new OldWorldBiomeSource(biomes, chance, potato, woods, grove, anomalies);
     }));
+    private final List<Holder<Biome>> anomalies;
     private final List<Holder<Biome>> biomes;
     private final List<Holder<Biome>> potatoBiomes;
     private final Optional<Holder<Biome>> indevWoods;
@@ -54,10 +58,11 @@ public final class OldWorldBiomeSource extends BiomeSource {
     }
     public OldWorldBiomeSource(List<Holder<Biome>> biomes,int chance,List<Holder<Biome>> potatoBiomes,
                                Optional<Holder<Biome>> indevWoods){
-        this(biomes, chance, potatoBiomes, indevWoods, Optional.empty());
+        this(biomes, chance, potatoBiomes, indevWoods, Optional.empty(),List.of());
     }
     private OldWorldBiomeSource(List<Holder<Biome>> biomes, int chance, List<Holder<Biome>> potatoBiomes,
-                                Optional<Holder<Biome>> indevWoods, Optional<Holder<Biome>> leaflessBirch) {
+                                Optional<Holder<Biome>> indevWoods, Optional<Holder<Biome>> leaflessBirch,List<Holder<Biome>> anomalies) {
+        this.anomalies=anomalies;
         this.indevWoods=indevWoods;
         this.leaflessBirch = leaflessBirch;
         if(biomes.size()<8 || biomes.size()>10)throw new IllegalArgumentException("Expected eight legacy biomes, optional rainforest and classic jungle");
@@ -69,7 +74,7 @@ public final class OldWorldBiomeSource extends BiomeSource {
     public void bindSeed(long seed){if(seeded.seed!=seed)seeded=new Seeded(seed,landChance);}
     @Override protected MapCodec<? extends BiomeSource> codec(){return CODEC;}
     @Override protected Stream<Holder<Biome>> collectPossibleBiomes(){
-        return Stream.concat(Stream.concat(biomes.stream(), potatoBiomes.stream()),
+        return Stream.concat(Stream.concat(Stream.concat(biomes.stream(),anomalies.stream()), potatoBiomes.stream()),
                 Stream.concat(indevWoods.stream(), leaflessBirch.stream()));
     }
     PotatoRegion potatoRegion(){return potatoBiomes.isEmpty() ? null : seeded.potato;}
@@ -82,6 +87,14 @@ public final class OldWorldBiomeSource extends BiomeSource {
         }
         long key=((long)cx<<32)^(cz&0xffffffffL);
         int[] tile=state.tiles.get().computeIfAbsent(key,k->state.layers.surface(cx*16,cz*16,16,16));
+        // One selection per 16x16 column. Keep serialized legacy layer indices unchanged.
+        if(!anomalies.isEmpty() && (tile[136]==1||tile[136]==4||tile[136]==5)){
+            long hash=net.minecraft.util.Mth.getSeed(cx,37,cz)^state.seed;
+            hash=(hash^(hash>>>30))*0xbf58476d1ce4e5b9L;
+            hash=(hash^(hash>>>27))*0x94d049bb133111ebL;
+            int pick=(int)((hash^(hash>>>31))&255);
+            if(pick<3)return anomalies.get(pick);
+        }
         int id=tile[(bx&15)+(bz&15)*16];
         // A coherent climate overlay on legacy forest. It does not touch the terrain density
         // mapping or the eight indices serialized by older versions of PRIM.
