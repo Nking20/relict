@@ -13,20 +13,34 @@ NeoForge 1.21.1 / Java 21 初版工程。
 
 ## 运行命令
 
-```bat
-cd C:\Users\潘迈杰\Desktop\relict
-E:\temurin-21\bin\java.exe -classpath gradle\wrapper\gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain runClient
+在项目根目录使用 Java 21。在 Windows 上执行以下命令。
+
+```powershell
+.\gradlew.bat runClient
+```
+
+在 Linux 或 macOS 上执行以下命令。
+
+```bash
+./gradlew runClient
 ```
 
 ## 构建命令
 
-```bat
-cd C:\Users\潘迈杰\Desktop\relict
-E:\temurin-21\bin\java.exe -classpath gradle\wrapper\gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain build
+Windows 构建命令如下。
+
+```powershell
+.\gradlew.bat build
+```
+
+Linux 或 macOS 构建命令如下。
+
+```bash
+./gradlew build
 ```
 
 ## 注意
 
-项目使用 NeoForge 1.21.1 和 Java 21。当前完整贴图、模型、音效及其动画配置均保存在 `src/main/resources/assets/relict` 中，普通 `jar`、`build`、`runClient` 及 `exportLocalJar` 均使用这套资源。
+项目使用 NeoForge 1.21.1 和 Java 21。贴图、模型、音效及其动画配置均保存在 `src/main/resources/assets/relict` 中，结构模板与生成配置保存在 `src/main/resources/data/relict` 中。普通 `jar`、`build`、`runClient` 和 `exportLocalJar` 均使用这套资源。
 
-`preparePrimHistoricalPack` 用于历史资源考据和重新提取。克隆仓库后可直接使用 Gradle wrapper 构建或启动开发客户端。
+`preparePrimHistoricalPack` 与 `prepareDevTutorialRuins` 用于历史资源考据和独立预览。克隆仓库后可直接使用 Gradle wrapper 构建或启动开发客户端。构建后可使用 `python tools/validate_relict_release.py --jar build/libs/relict-0.4.8.jar` 核对源码与 JAR 内的资源。

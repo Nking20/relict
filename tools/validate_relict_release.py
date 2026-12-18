@@ -38,6 +38,8 @@ def strings(value, field):
 def check_source():
     files = {p.relative_to(RESOURCES).as_posix(): p for p in RESOURCES.rglob("*") if p.is_file()}
     data = {name: parse_json(file.read_bytes()) for name, file in files.items() if file.suffix in (".json", ".mcmeta")}
+    atlas_sprites = {source["sprite"] for path, atlas in data.items() if "/atlases/" in path
+                     for source in atlas.get("sources", []) if "sprite" in source}
     english = data["assets/relict/lang/en_us.json"]
     chinese = data["assets/relict/lang/zh_cn.json"]
     assert english.keys() == chinese.keys(), (english.keys() - chinese.keys(), chinese.keys() - english.keys())
@@ -56,18 +58,35 @@ def check_source():
         if path.startswith("data/relict/advancement/"):
             for key in strings(entry.get("display", {}), "translate"):
                 assert ".relict." not in key or key in english, (path, key)
+        if path.startswith("data/relict/worldgen/structure/"):
+            template = entry.get("template", "")
+            if template.startswith("relict:"):
+                assert f"data/relict/structure/{template[7:]}.nbt" in files, (path, template)
+        elif path.startswith("data/relict/worldgen/structure_set/"):
+            for structure in entry.get("structures", []):
+                reference = structure["structure"]
+                if reference.startswith("relict:"):
+                    assert f"data/relict/worldgen/structure/{reference[7:]}.json" in files, (path, reference)
+        if path.startswith("assets/relict/particles/"):
+            for texture in entry.get("textures", []):
+                if texture.startswith("relict:"):
+                    assert f"assets/relict/textures/particle/{texture[7:]}.png" in files, (path, texture)
         if path.startswith("assets/relict/blockstates/"):
             model_refs = strings(entry, "model")
         elif path.startswith("assets/relict/models/"):
             model_refs = [entry.get("parent", ""), *strings(entry.get("overrides", []), "model")]
             for texture in entry.get("textures", {}).values():
                 if isinstance(texture, str) and texture.startswith("relict:"):
-                    assert f"assets/relict/textures/{texture[7:]}.png" in files, (path, texture)
+                    assert texture in atlas_sprites or f"assets/relict/textures/{texture[7:]}.png" in files, (path, texture)
         else:
             continue
         for model in model_refs:
             if model.startswith("relict:"):
                 assert f"assets/relict/models/{model[7:]}.json" in data, (path, model)
+
+    tutorial_templates = ROOT / "research/historical_structures/adapted/templates"
+    for template in tutorial_templates.glob("tu*.nbt"):
+        assert f"data/relict/structure/tutorial/{template.name}" in files, template.name
 
     for event, info in data["assets/relict/sounds.json"].items():
         subtitle = info.get("subtitle", "")
@@ -107,6 +126,9 @@ def check_jar(path, source, art_pack):
         names = set(jar.namelist())
         assert jar.testzip() is None, path
         assert all(name in names for name in source), set(source) - names
+        for name, file in source.items():
+            if name.startswith(("assets/", "data/")):
+                assert jar.read(name) == file.read_bytes(), name
         stray = [name for name in names if name.endswith((".java", ".jar", ".bbmodel", ".ps1", ".log"))
                  or name.startswith(("relict_survival_test/", "data/relict_survival_test/", "research/", "tools/",
                                      "com/foam/relict/qa/"))
@@ -118,10 +140,12 @@ def check_jar(path, source, art_pack):
         assert not (stray := [name for name in names if any(word.casefold() in name.casefold() for word in excluded)]), stray
         mods = jar.read("META-INF/neoforge.mods.toml").decode("utf-8")
         metadata = tomllib.loads(mods)
-        assert [(mod["modId"], mod["version"]) for mod in metadata["mods"]] == [("relict", "0.4.7")]
+        properties = dict(line.split("=", 1) for line in (ROOT / "gradle.properties").read_text(encoding="utf-8").splitlines()
+                          if "=" in line and not line.lstrip().startswith("#"))
+        assert [(mod["modId"], mod["version"]) for mod in metadata["mods"]] == [("relict", properties["mod_version"])]
         dependencies = {dependency["modId"]: dependency for dependency in metadata["dependencies"]["relict"]}
-        assert dependencies["minecraft"]["versionRange"] == "[1.21.1]", dependencies["minecraft"]
-        assert dependencies["neoforge"]["versionRange"] == "[21.1.219,)", dependencies["neoforge"]
+        assert dependencies["minecraft"]["versionRange"] == properties["minecraft_version_range"], dependencies["minecraft"]
+        assert dependencies["neoforge"]["versionRange"] == properties["neo_version_range"], dependencies["neoforge"]
         assert all(dependencies[name]["side"] == "BOTH" for name in ("minecraft", "neoforge"))
         assert all(chr(36) + "{" not in jar.read(name).decode() for name in ("META-INF/neoforge.mods.toml", "pack.mcmeta"))
         assert "com/foam/relict/block/ClassicSpongeBlock.class" in names

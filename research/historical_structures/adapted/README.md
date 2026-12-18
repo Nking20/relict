@@ -22,7 +22,7 @@
 
 ## 历史模板预览
 
-历史适配模板留作对照。使用开发数据包或本地全资源 JAR 时，可在验证存档用 `/place template relict:tutorial/<模板名> ~ ~ ~` 摆放其中任意一份。下面列出其他原型若要原样落地仍需验证的条件。
+历史适配模板留作对照。自 v80 起，可在普通模组中用 `/place template relict:tutorial/<模板名> ~ ~ ~` 摆放其中任意一份。下面列出其他原型若要原样落地仍需验证的条件。
 
 | 模板名 | 尚待验证 |
 | --- | --- |
@@ -34,7 +34,7 @@
 | `tu69_cave_shrine` | 神龛和天然洞道的连通 |
 | `tu69_underwater_ruins` | 长跨水下石桥两端的地基承托与桥下水道 |
 
-原始和适配 NBT 均保留在研究目录。开发数据包和本地全资源 JAR 包含 13 份历史适配参考，普通 JAR 包含 9 份原创建筑。
+原始和适配 NBT 均保留在研究目录。13 份用于手动试放的历史适配参考内置于 `src/main/resources/data/relict/structure/tutorial/`，9 份自然生成的原创建筑使用 `structure/exploration/`。
 
 ## 候选清单
 

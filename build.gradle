@@ -20,14 +20,13 @@ base {
 }
 
 def jungleGameTest = providers.gradleProperty('primJungleGameTest').isPresent()
-def tutorialRuinsGameTest = providers.gradleProperty('relictTutorialRuinsTest').isPresent()
 def tutorialRuinsSource = file('research/historical_structures/adapted')
 def tutorialRuinsPack = layout.buildDirectory.dir('relict-local/tutorial-ruins')
-def prepareTutorialRuins = tasks.register('prepareDevTutorialRuins', Sync) {
+tasks.register('prepareDevTutorialRuins', Sync) {
     from(new File(tutorialRuinsSource, 'dev_pack')) {
         include 'pack.mcmeta'
     }
-    from(new File(tutorialRuinsSource, 'templates')) {
+    from('src/main/resources/data/relict/structure/tutorial') {
         include 'tu*.nbt'
         into 'data/relict/structure/tutorial'
     }
@@ -63,7 +62,6 @@ neoForge {
     runs {
         client {
             client()
-            systemProperty 'relict.devTutorialRuinsPack', tutorialRuinsPack.get().asFile.absolutePath
             if (providers.gradleProperty('primQaDir').isPresent()) {
                 gameDirectory = file(providers.gradleProperty('primQaDir').get())
                 def qaWorld = providers.gradleProperty('primQaWorld')
@@ -75,7 +73,6 @@ neoForge {
         }
         server {
             server()
-            systemProperty 'relict.devTutorialRuinsPack', tutorialRuinsPack.get().asFile.absolutePath
             def surveyDir = providers.gradleProperty('primFlowerSurveyDir')
             gameDirectory = file(jungleGameTest && surveyDir.isPresent() ? surveyDir.get() : 'run-server')
             if (jungleGameTest && surveyDir.isPresent()) {
@@ -91,9 +88,6 @@ neoForge {
         if (jungleGameTest) {
             jungleTest {
                 type = 'gameTestServer'
-                if (tutorialRuinsGameTest) {
-                    systemProperty 'relict.devTutorialRuinsPack', tutorialRuinsPack.get().asFile.absolutePath
-                }
                 gameDirectory = providers.gradleProperty('primGameTestDir').isPresent()
                         ? file(providers.gradleProperty('primGameTestDir').get())
                         : layout.buildDirectory.dir('jungle-gametest').get().asFile
@@ -112,12 +106,6 @@ neoForge {
             sourceSet(sourceSets.main)
         }
     }
-}
-
-tasks.named('runClient').configure { dependsOn prepareTutorialRuins }
-tasks.named('runServer').configure { dependsOn prepareTutorialRuins }
-if (jungleGameTest && tutorialRuinsGameTest) {
-    tasks.named('runJungleTest').configure { dependsOn prepareTutorialRuins }
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
@@ -176,8 +164,8 @@ baseModJar.configure {
 }
 tasks.register('exportLocalJar', Zip) {
     group = 'build'
-    description = 'Builds a self-contained mod JAR with embedded assets and the tutorial ruins.'
-    dependsOn baseModJar, prepareTutorialRuins
+    description = 'Exports the self-contained mod JAR.'
+    dependsOn baseModJar
     archiveBaseName = project.mod_id
     archiveVersion = project.version.toString()
     archiveClassifier = 'local'
@@ -185,9 +173,6 @@ tasks.register('exportLocalJar', Zip) {
     destinationDirectory = layout.buildDirectory.dir('local-export')
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 
-    from(tutorialRuinsPack) {
-        include 'data/**'
-    }
     from({ zipTree(baseModJar.get().archiveFile.get().asFile) })
 
     doFirst {
