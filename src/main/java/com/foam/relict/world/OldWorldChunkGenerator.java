@@ -81,7 +81,7 @@ public final class OldWorldChunkGenerator extends NoiseBasedChunkGenerator {
     }
     private void bindSeed(long seed, ChunkGeneratorStructureState structures, List<InfdevMonoliths.ReservedSite> sites){
         var source=(OldWorldBiomeSource)getBiomeSource();
-        source.bindSeed(seed);
+        source.bindSeed(seed, coordinateWallRadius, farLandsStart);
         var region = source.potatoRegion();
         var legacy = new LegacyBetaTerrain(seed,source.landChance,getSeaLevel(),farLandsStart,
                 !gentleRelief ? null : (x,z) -> region == null || region.sample(x,z).kind() == null);
@@ -91,7 +91,7 @@ public final class OldWorldChunkGenerator extends NoiseBasedChunkGenerator {
     }
     @Override public ChunkGeneratorStructureState createState(HolderLookup<StructureSet> structures,RandomState random,long seed){
         // Native state creation also takes the list of possible biomes.
-        ((OldWorldBiomeSource)getBiomeSource()).bindSeed(seed);
+        ((OldWorldBiomeSource)getBiomeSource()).bindSeed(seed, coordinateWallRadius, farLandsStart);
         var state=super.createState(structures,random,seed);
         var sites=new ArrayList<InfdevMonoliths.ReservedSite>();
         if(monolithsEnabled){
@@ -118,6 +118,8 @@ public final class OldWorldChunkGenerator extends NoiseBasedChunkGenerator {
         case 3->ModBlocks.DIRT.get().defaultBlockState();case 7->Blocks.BEDROCK.defaultBlockState();
         case 9->Blocks.WATER.defaultBlockState();case 12->ModBlocks.SAND.get().defaultBlockState();
         case 13->ModBlocks.GRAVEL.get().defaultBlockState();case 24->ClassicExpansion.SANDSTONE.get().defaultBlockState();
+        case AnomalyTerrain.COAL -> ModBlocks.COAL_ORE.get().defaultBlockState();
+        case AnomalyTerrain.IRON -> ModBlocks.IRON_ORE.get().defaultBlockState();
         default->Blocks.AIR.defaultBlockState();
     };}
     @Override public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender,RandomState random,StructureManager structures,ChunkAccess chunk){
@@ -130,11 +132,13 @@ public final class OldWorldChunkGenerator extends NoiseBasedChunkGenerator {
             int offset=(x*16+z)*TERRAIN_HEIGHT;
             var monolith=field==null?null:field.covering(bx,bz);
             int depth=monolith==null?-1:monolith.depth(bx,bz);
-            int floor=depth<0?regionalFloor(region,raw,offset,bx,bz):-1;
+            var anomaly=depth<0?anomalyColumn(bx,bz,raw,offset):null;
+            int floor=depth<0&&anomaly==null?regionalFloor(region,raw,offset,bx,bz):-1;
             int legacyTop=floor<0 ? TERRAIN_HEIGHT : solidTop(raw,offset);
             for(int y=0;y<TERRAIN_HEIGHT;y++){
                 int id=depth>=0?monolith.block(depth,bx,bz,y):raw[offset+y]&255;
-                if(y>legacyTop && y<=floor)id=1;
+                if(anomaly!=null)id=anomaly.block(y,id);
+                else if(y>legacyTop && y<=floor)id=1;
                 if(id!=0)chunk.setBlockState(p.set(bx,y,bz),state(id),false);
             }
         }
@@ -146,6 +150,11 @@ public final class OldWorldChunkGenerator extends NoiseBasedChunkGenerator {
         applyPotatoSurface(chunk);
         applyCoordinateWalls(chunk);
     }
+    private AnomalyTerrain.Column anomalyColumn(int x,int z,byte[] raw,int offset){
+        var region=((OldWorldBiomeSource)getBiomeSource()).anomalyAt(x,z);
+        return region==null?null:region.column(x,z,solidTop(raw,offset),getSeaLevel());
+    }
+
     private int regionalFloor(PotatoRegion region,byte[] raw,int offset,int x,int z){
         if(region==null)return -1;
         var sample=region.sample(x,z);
@@ -196,6 +205,7 @@ public final class OldWorldChunkGenerator extends NoiseBasedChunkGenerator {
         for(int x=0;x<16;x++)for(int z=0;z<16;z++){
             int bx=chunk.getPos().getBlockX(x),bz=chunk.getPos().getBlockZ(z);
             if(field!=null && field.covering(bx,bz)!=null)continue;
+            if(((OldWorldBiomeSource)getBiomeSource()).anomalyAt(bx,bz)!=null)continue;
             for(int y=0;y<TERRAIN_HEIGHT;y++){
                 int index=(x*16+z)*TERRAIN_HEIGHT+y;
                 if(raw[index]!=surface[index])chunk.setBlockState(p.set(bx,y,bz),state(surface[index]&255),false);
@@ -237,11 +247,13 @@ public final class OldWorldChunkGenerator extends NoiseBasedChunkGenerator {
         var field=sampler.monolithField(x,z);
         if(field!=null && field.covering(x,z)!=null)return TERRAIN_HEIGHT;
         byte[] raw=sampler.legacy.raw(x>>4,z>>4);int offset=((x&15)*16+(z&15))*TERRAIN_HEIGHT;
-        int floor=regionalFloor(((OldWorldBiomeSource)getBiomeSource()).potatoRegion(),raw,offset,x,z);
+        var anomaly=anomalyColumn(x,z,raw,offset);
+        int floor=anomaly==null?regionalFloor(((OldWorldBiomeSource)getBiomeSource()).potatoRegion(),raw,offset,x,z):-1;
         int legacyTop=floor<0 ? TERRAIN_HEIGHT : solidTop(raw,offset);
         for(int y=TERRAIN_HEIGHT-1;y>=0;y--){
             int id=raw[offset+y]&255;
-            if(y>legacyTop && y<=floor)id=1;
+            if(anomaly!=null)id=anomaly.block(y,id);
+            else if(y>legacyTop && y<=floor)id=1;
             if(type.isOpaque().test(state(id)))return y+1;
         }
         return 0;
@@ -256,11 +268,14 @@ public final class OldWorldChunkGenerator extends NoiseBasedChunkGenerator {
             for(int y=0;y<TERRAIN_HEIGHT;y++)column[y]=state(monolith.block(depth,x,z,y));
         }else{
             byte[] raw=sampler.legacy.raw(x>>4,z>>4);int offset=((x&15)*16+(z&15))*TERRAIN_HEIGHT;
-            int floor=regionalFloor(((OldWorldBiomeSource)getBiomeSource()).potatoRegion(),raw,offset,x,z);
+            var anomaly=anomalyColumn(x,z,raw,offset);
+            int floor=anomaly==null?regionalFloor(((OldWorldBiomeSource)getBiomeSource()).potatoRegion(),raw,offset,x,z):-1;
             int legacyTop=floor<0 ? TERRAIN_HEIGHT : solidTop(raw,offset);
             for(int y=0;y<TERRAIN_HEIGHT;y++){
                 int id=raw[offset+y]&255;
-                column[y]=state(y>legacyTop && y<=floor ? 1 : id);
+                if(anomaly!=null)id=anomaly.block(y,id);
+                else if(y>legacyTop && y<=floor)id=1;
+                column[y]=state(id);
             }
         }
         Arrays.fill(column,TERRAIN_HEIGHT,column.length,Blocks.AIR.defaultBlockState());

@@ -16,6 +16,61 @@ import static com.foam.relict.world.FarmsteadStructure.id;
 @PrefixGameTestTemplate(false)
 public final class OldWondersGameTest {
     @GameTest(template="survival_update",timeoutTicks=400)
+    public static void anomalyRegionsGenerateAcrossChunks(GameTestHelper test) {
+        var old=test.getLevel().getServer().getLevel(com.foam.relict.world.OldWorldKeys.OLD_WORLD);
+        var source=old.getChunkSource();
+        var generator=(com.foam.relict.world.OldWorldChunkGenerator)source.getGenerator();
+        var randomState=source.randomState();
+        var biomeSource=generator.getBiomeSource();
+        var biomes=old.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.BIOME);
+        var heightmap=Heightmap.Types.OCEAN_FLOOR_WG;
+        int sea=generator.getSeaLevel();
+
+        for(String name:new String[]{"classic_chunk","infdev_chunk","error_chunk"}){
+            var biome=id(name);
+            boolean found=false;
+            search:for(int radius=0;radius<=160;radius++){
+                for(var offset:BlockPos.spiralAround(BlockPos.ZERO,radius,Direction.EAST,Direction.SOUTH)){
+                    if(Math.max(Math.abs(offset.getX()),Math.abs(offset.getZ()))!=radius)continue;
+                    int x=offset.getX()*32+8,z=offset.getZ()*32+8;
+                    if(!biomeSource.getNoiseBiome(x>>2,16,z>>2,randomState.sampler()).is(biome))continue;
+                    var samples=java.util.List.of(new BlockPos(x,0,z),new BlockPos(x+16,0,z),new BlockPos(x-16,0,z),
+                            new BlockPos(x,0,z+16),new BlockPos(x,0,z-16));
+                    if(samples.stream().anyMatch(p->!biomeSource.getNoiseBiome(p.getX()>>2,16,p.getZ()>>2,randomState.sampler()).is(biome)))continue;
+                    var tops=samples.stream().map(p->generator.getBaseHeight(p.getX(),p.getZ(),heightmap,old,randomState)).toList();
+                    boolean distinctive=switch(name){
+                        case "classic_chunk" -> tops.stream().filter(y->y==sea+8).count()>=2;
+                        case "infdev_chunk" -> tops.stream().anyMatch(y->y>sea+40);
+                        default -> java.util.Collections.max(tops)-java.util.Collections.min(tops)>=12;
+                    };
+                    if(!distinctive)continue;
+                    var highestSample=samples.get(tops.indexOf(java.util.Collections.max(tops)));
+                    if(name.equals("infdev_chunk")&&!generator.getBaseColumn(highestSample.getX(),highestSample.getZ(),old,randomState)
+                            .getBlock(sea+28).isAir())continue;
+
+                    for(int i=0;i<samples.size();i++){
+                        var pos=samples.get(i);
+                        var chunkPos=new net.minecraft.world.level.ChunkPos(pos);
+                        var chunk=new net.minecraft.world.level.chunk.ProtoChunk(chunkPos,
+                                net.minecraft.world.level.chunk.UpgradeData.EMPTY,old,biomes,null);
+                        generator.fillFromNoise(null,randomState,null,chunk).join();
+                        generator.applyLegacySurface(chunk);
+                        var top=pos.atY(tops.get(i)-1);
+                        var expected=generator.getBaseColumn(pos.getX(),pos.getZ(),old,randomState).getBlock(top.getY());
+                        test.assertTrue(!expected.isAir()&&chunk.getBlockState(top)==expected,"Matching terrain in adjacent chunks for "+name);
+                        test.assertTrue(chunk.getBlockState(top.above()).isAir(),"Height matches the generated surface for "+name);
+                    }
+                    System.out.println("Relict biome "+name+" crosses five chunks near "+x+","+z+" with surface heights "+tops);
+                    found=true;
+                    break search;
+                }
+            }
+            test.assertTrue(found,"Could not find adjacent chunks with distinctive terrain for "+name);
+        }
+        test.succeed();
+    }
+
+    @GameTest(template="survival_update",timeoutTicks=400)
     public static void commands(GameTestHelper test) throws Exception {
         var level=test.getLevel();
         var cmd=level.getServer().createCommandSourceStack().withLevel(level).withSuppressedOutput();
@@ -98,12 +153,68 @@ public final class OldWondersGameTest {
         }
         test.succeed();
     }
+    @GameTest(template="survival_update",timeoutTicks=200)
+    public static void potatoMoaiRuins(GameTestHelper test) {
+        var level=test.getLevel();
+        var baseChunk=level.getChunk(test.absolutePos(BlockPos.ZERO)).getPos();
+        var pieceType=(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType.ContextlessType)
+                net.minecraft.core.registries.BuiltInRegistries.STRUCTURE_PIECE.get(id("potato_region_site"));
+        for(int variant=0;variant<6;variant++){
+            var at=baseChunk.getBlockAt(8,0,8).offset(256+48*(variant%3),0,240+48*(variant/3));
+            level.getChunkAt(at);
+            int surface=level.getHeight(Heightmap.Types.WORLD_SURFACE,at.getX(),at.getZ())-1;
+            var center=at.atY(surface);
+            var bounds=new net.minecraft.world.level.levelgen.structure.BoundingBox(
+                    center.getX()-14,surface-18,center.getZ()-14,center.getX()+14,surface+16,center.getZ()+14);
+            long seed=0;
+            while(RandomSource.create(seed).nextInt(6)!=variant)seed++;
+
+            var tag=new net.minecraft.nbt.CompoundTag();
+            tag.put("BB",net.minecraft.world.level.levelgen.structure.BoundingBox.CODEC
+                    .encodeStart(net.minecraft.nbt.NbtOps.INSTANCE,bounds).getOrThrow());
+            tag.putInt("O",-1);
+            tag.putString("Kind","MOAI");
+            tag.putLong("Center",center.asLong());
+            tag.putLong("Seed",seed);
+            var piece=pieceType.load(tag);
+            var untouched=center.offset(12,3,10);
+            level.setBlock(untouched,Blocks.STONE.defaultBlockState(),2);
+            for(int x=bounds.minX()>>4;x<=bounds.maxX()>>4;x++)for(int z=bounds.minZ()>>4;z<=bounds.maxZ()>>4;z++){
+                var chunk=level.getChunk(x,z).getPos();
+                var clip=new net.minecraft.world.level.levelgen.structure.BoundingBox(chunk.getMinBlockX(),
+                        level.getMinBuildHeight(),chunk.getMinBlockZ(),chunk.getMaxBlockX(),
+                        level.getMaxBuildHeight()-1,chunk.getMaxBlockZ());
+                piece.postProcess(level,level.structureManager(),level.getChunkSource().getGenerator(),
+                        RandomSource.create(seed),clip,chunk,center);
+            }
+            test.assertTrue(level.getBlockState(untouched).is(Blocks.STONE),"Ground outside the ruin is undisturbed");
+            boolean placed=switch(variant){
+                case 0 -> level.getBlockState(center.above(12)).is(com.foam.relict.world.PotatoIslandBlocks.POTONE.get());
+                case 1 -> level.getBlockState(center.above(14)).is(Blocks.RED_SANDSTONE);
+                case 2 -> level.getBlockState(center.offset(0,6,-3)).is(com.foam.relict.world.PotatoIslandBlocks.GRAVTATER.get());
+                case 3 -> level.getBlockState(center.offset(-2,7,0)).is(com.foam.relict.world.PotatoIslandBlocks.GRAVTATER.get());
+                case 4 -> level.getBlockState(center.offset(-8,10,-2)).is(com.foam.relict.world.PotatoIslandBlocks.POTONE.get())
+                        &&level.getBlockState(center.offset(8,10,-1)).is(com.foam.relict.world.PotatoIslandBlocks.POTONE.get());
+                default -> level.getBlockState(center.offset(-3,1,-1)).is(com.foam.relict.world.PotatoIslandBlocks.POTATO_MOAI.get())
+                        &&level.getBlockState(center.offset(3,1,-1)).is(com.foam.relict.world.PotatoIslandBlocks.GOLDEN_POTATO_MOAI.get());
+            };
+            test.assertTrue(placed,"Potato moai ruin variant "+variant+" near "+center
+                    +" outer pedestals "+level.getBlockState(center.offset(-3,1,-1))
+                    +" and "+level.getBlockState(center.offset(3,1,-1)));
+        }
+        test.succeed();
+    }
+
     @GameTest(template="survival_update")
     public static void souvenirs(GameTestHelper test){
         var level=test.getLevel();
         var at=test.absolutePos(new BlockPos(1,2,1));
         for(var entry:java.util.List.of(PrimContent.MOAI,PrimContent.MOSSY_MOAI,PrimContent.RED_HAT_MOAI,
-                PrimContent.MINI_MINECART,PrimContent.MINI_PYRAMID)){
+                PrimContent.MINI_MINECART,PrimContent.MINI_PYRAMID,
+                com.foam.relict.world.PotatoIslandBlocks.POTATO_MOAI,
+                com.foam.relict.world.PotatoIslandBlocks.CORRUPTED_POTATO_MOAI,
+                com.foam.relict.world.PotatoIslandBlocks.BAKED_POTATO_MOAI,
+                com.foam.relict.world.PotatoIslandBlocks.GOLDEN_POTATO_MOAI)){
             var block=entry.get();
             var state=block.defaultBlockState();
             test.assertTrue(new ItemStack(Items.IRON_PICKAXE).isCorrectToolForDrops(state),"Pickaxe "+entry.getId());

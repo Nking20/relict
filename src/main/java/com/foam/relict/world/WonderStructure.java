@@ -49,24 +49,24 @@ public final class WonderStructure extends Structure {
         if(!manual){
             if(!(gen instanceof OldWorldChunkGenerator old))return Optional.empty();
             if(kind==0){
-                if(y<sea-15||y>sea+5)return Optional.empty();
-                int highest=Integer.MIN_VALUE,lowest=Integer.MAX_VALUE;
+                if(y<sea-15||y>sea+44)return Optional.empty();
+                int highest=Integer.MIN_VALUE;
                 for(var side:Direction.Plane.HORIZONTAL){
                     var probe=center.relative(side,16);
                     int h=height(c,probe.getX(),probe.getZ());
                     if(h>highest){highest=h;front=side;}
-                    lowest=Math.min(lowest,h);
                 }
-                if(lowest>=sea||highest<sea-3)return Optional.empty();
+                if(highest<sea-12)return Optional.empty();
             }else if(y<sea)return Optional.empty();
             if(!TutorialRuinStructure.clearOfLandmarks(old,new BoundingBox(x-14,0,z-14,x+14,128,z+14)))return Optional.empty();
             int reach=kind==1?12:kind==0?13:kind==3?7:4;
+            int tolerance=kind==0?6:4;
             for(int i=-reach;i<=reach;i+=3)for(int k=-4;k<=4;k+=2){
                 var sample=center.relative(front.getCounterClockWise(),i).relative(front,k);
                 int sx=sample.getX(),sz=sample.getZ();
                 if(PotatoRegion.contains(c.biomeSource().getNoiseBiome(sx>>2,16,sz>>2,c.randomState().sampler())))return Optional.empty();
                 int h=height(c,sx,sz);
-                if(Math.abs(h-y)>4||kind!=0&&h<sea)return Optional.empty();
+                if(Math.abs(h-y)>tolerance||kind!=0&&h<sea)return Optional.empty();
             }
         }
         if(y+18>=c.heightAccessor().getMaxBuildHeight())return Optional.empty();

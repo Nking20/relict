@@ -69,33 +69,54 @@ public final class OldWorldBiomeSource extends BiomeSource {
         if(!potatoBiomes.isEmpty() && potatoBiomes.size()!=PotatoRegion.BiomeKind.values().length)
             throw new IllegalArgumentException("Expected five potato biomes in region order");
         this.potatoBiomes=List.copyOf(potatoBiomes);
-        this.biomes=List.copyOf(biomes);landChance=chance;seeded=new Seeded(0,chance);
+        this.biomes=List.copyOf(biomes);landChance=chance;seeded=new Seeded(0,chance,0,0);
     }
-    public void bindSeed(long seed){if(seeded.seed!=seed)seeded=new Seeded(seed,landChance);}
+    public void bindSeed(long seed) {
+        bindSeed(seed, seeded.wallRadius, seeded.farLandsStart);
+    }
+
+    void bindSeed(long seed, int wallRadius, int farLandsStart) {
+        if (seeded.seed != seed || seeded.wallRadius != wallRadius || seeded.farLandsStart != farLandsStart) {
+            seeded = new Seeded(seed, landChance, wallRadius, farLandsStart);
+        }
+    }
     @Override protected MapCodec<? extends BiomeSource> codec(){return CODEC;}
     @Override protected Stream<Holder<Biome>> collectPossibleBiomes(){
         return Stream.concat(Stream.concat(Stream.concat(biomes.stream(),anomalies.stream()), potatoBiomes.stream()),
                 Stream.concat(indevWoods.stream(), leaflessBirch.stream()));
     }
     PotatoRegion potatoRegion(){return potatoBiomes.isEmpty() ? null : seeded.potato;}
+    AnomalyTerrain.Region anomalyAt(int blockX, int blockZ) {
+        var state = seeded;
+        int x = (blockX & ~3) + 2;
+        int z = (blockZ & ~3) + 2;
+        return anomalyAt(state, x, z);
+    }
+
+    private AnomalyTerrain.Region anomalyAt(Seeded state, int x, int z) {
+        if (anomalies.isEmpty()) return null;
+        var region = AnomalyTerrain.regionAt(state.seed, x, z, state.wallRadius, state.farLandsStart);
+        if (region == null || !potatoBiomes.isEmpty() && state.potato.sample(x, z).kind() != null) return null;
+        for (int[] offset : LAND_PROBES) {
+            int sampleX = x + offset[0], sampleZ = z + offset[1];
+            int id = state.biomeAt(sampleX, sampleZ);
+            if (id == 0 || id == 7) return null; // Do not replace legacy oceans or rivers.
+        }
+        return region;
+    }
+
+    private static final int[][] LAND_PROBES = {{0, 0}, {-4, 0}, {4, 0}, {0, -4}, {0, 4}};
+
     @Override public Holder<Biome> getNoiseBiome(int x,int y,int z,Climate.Sampler ignored){
-        int bx=(x<<2)+2,bz=(z<<2)+2,cx=bx>>4,cz=bz>>4;
+        int bx=(x<<2)+2,bz=(z<<2)+2;
         var state=seeded;
         if(!potatoBiomes.isEmpty()){
             var kind=state.potato.sample(bx,bz).kind();
             if(kind!=null)return potatoBiomes.get(kind.ordinal());
         }
-        long key=((long)cx<<32)^(cz&0xffffffffL);
-        int[] tile=state.tiles.get().computeIfAbsent(key,k->state.layers.surface(cx*16,cz*16,16,16));
-        // One selection per 16x16 column. Keep serialized legacy layer indices unchanged.
-        if(!anomalies.isEmpty() && (tile[136]==1||tile[136]==4||tile[136]==5)){
-            long hash=net.minecraft.util.Mth.getSeed(cx,37,cz)^state.seed;
-            hash=(hash^(hash>>>30))*0xbf58476d1ce4e5b9L;
-            hash=(hash^(hash>>>27))*0x94d049bb133111ebL;
-            int pick=(int)((hash^(hash>>>31))&255);
-            if(pick<3)return anomalies.get(pick);
-        }
-        int id=tile[(bx&15)+(bz&15)*16];
+        var region = anomalyAt(state, bx, bz);
+        if (region != null) return anomalies.get(region.kind().ordinal());
+        int id = state.biomeAt(bx, bz);
         // A coherent climate overlay on legacy forest. It does not touch the terrain density
         // mapping or the eight indices serialized by older versions of PRIM.
         if(id==4){
@@ -108,12 +129,22 @@ public final class OldWorldBiomeSource extends BiomeSource {
     }
     private static final class Seeded {
         final long seed;final LegacyBiomeLayers layers;
+        final int wallRadius, farLandsStart;
         final ImprovedNoise warmth, moisture, jungle, woods;
         final PotatoRegion potato;
         final ThreadLocal<LinkedHashMap<Long,int[]>> tiles=ThreadLocal.withInitial(()->new LinkedHashMap<>(64,.75F,true){
             @Override protected boolean removeEldestEntry(Map.Entry<Long,int[]> e){return size()>64;}
         });
-        Seeded(long seed,int chance){
+        int biomeAt(int x, int z) {
+            int cx = x >> 4, cz = z >> 4;
+            long key = ((long) cx << 32) ^ (cz & 0xffffffffL);
+            int[] tile = tiles.get().computeIfAbsent(key, ignored -> layers.surface(cx * 16, cz * 16, 16, 16));
+            return tile[(x & 15) + (z & 15) * 16];
+        }
+
+        Seeded(long seed,int chance,int wallRadius,int farLandsStart){
+            this.wallRadius = wallRadius;
+            this.farLandsStart = farLandsStart;
             this.seed=seed;layers=new LegacyBiomeLayers(seed,chance);
             potato=new PotatoRegion(seed);
             var random=RandomSource.create(seed^0x41F2F7629AE17239L);

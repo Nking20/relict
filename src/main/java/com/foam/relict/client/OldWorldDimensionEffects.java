@@ -24,11 +24,6 @@ public final class OldWorldDimensionEffects extends DimensionSpecialEffects {
         super(CLOUD_HEIGHT, true, SkyType.NORMAL, false, false);
     }
 
-    @Override
-    public float getCloudHeight() {
-        return Mth.lerp(potatoSkyBlend(), CLOUD_HEIGHT, 112.0F);
-    }
-
     private static float potatoSkyBlend() {
         var client = Minecraft.getInstance();
         return OldWorldFogEvents.potatoBlend(client.level, client.gameRenderer.getMainCamera());

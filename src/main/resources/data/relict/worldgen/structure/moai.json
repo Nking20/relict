@@ -6,7 +6,9 @@
     "relict:old_plains",
     "relict:old_desert",
     "relict:old_forest",
-    "relict:old_snowy_plains"
+    "relict:old_snowy_plains",
+    "relict:old_mountains",
+    "relict:rainforest"
   ],
   "step": "surface_structures",
   "terrain_adaptation": "none",

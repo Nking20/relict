@@ -5,11 +5,12 @@ import com.foam.relict.block.AlbumPortalBlock;
 import com.foam.relict.block.OldAlbumBlock;
 import com.foam.relict.registry.ModBlocks;
 import com.foam.relict.registry.ModItems;
+import com.foam.relict.registry.ModParticles;
 import com.foam.relict.world.AlbumPortalLinks.Endpoint;
 import java.util.*;
 import net.minecraft.core.*;
-import net.minecraft.core.particles.*;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundLevelEventPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.*;
 import net.minecraft.sounds.*;
@@ -30,11 +31,11 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 /** Loads paired gates using temporary chunk tickets before looking for a safe landing. */
 @EventBusSubscriber(modid=RelictMod.MODID)
 public final class OldWorldTeleporter {
-    public static final int SEARCH_RADIUS=8,COOLDOWN_TICKS=20,LOAD_TIMEOUT_TICKS=100;
+    public static final int SEARCH_RADIUS=8,COOLDOWN_TICKS=20,LOAD_TIMEOUT_TICKS=100,PORTAL_WAIT_TICKS=80;
     private static final TicketType<UUID> TICKET=TicketType.create("relict_photo",UUID::compareTo,LOAD_TIMEOUT_TICKS+20);
     private static final Map<UUID,Pending> PENDING=new HashMap<>();
     private record Pending(ServerLevel source, ServerLevel target, Endpoint entrance, BlockPos origin,
-                           boolean entering, int deadline, List<ChunkPos> chunks) {}
+                           boolean entering, int deadline, int portalTicks, List<ChunkPos> chunks) {}
     private OldWorldTeleporter(){}
     private static void message(ServerPlayer player,String key){player.displayClientMessage(Component.translatable("message.relict.travel."+key),true);}
 
@@ -54,7 +55,8 @@ public final class OldWorldTeleporter {
     }
 
     private static void request(ServerPlayer player, BlockPos album, boolean entering) {
-        request(player, album, entering, player.server.getTickCount() + LOAD_TIMEOUT_TICKS);
+        request(player, album, entering, player.server.getTickCount() + LOAD_TIMEOUT_TICKS
+                + (entering ? PORTAL_WAIT_TICKS : 0));
     }
 
     private static void request(ServerPlayer player, BlockPos album, boolean entering, int deadline) {
@@ -64,8 +66,10 @@ public final class OldWorldTeleporter {
         var pending = PENDING.get(player.getUUID());
         if (pending != null && pending.entrance.equals(entrance)) {
             if (entering && !pending.entering) {
+                int effectiveDeadline = Math.max(pending.deadline,
+                        player.server.getTickCount() + LOAD_TIMEOUT_TICKS + PORTAL_WAIT_TICKS);
                 PENDING.put(player.getUUID(), new Pending(source, pending.target, entrance, pending.origin, true,
-                        pending.deadline, pending.chunks));
+                        effectiveDeadline, 0, pending.chunks));
                 advance(player);
             }
             return;
@@ -90,7 +94,7 @@ public final class OldWorldTeleporter {
                 target.getChunkSource().addRegionTicket(TICKET, chunk, 0, player.getUUID());
             }
         }
-        PENDING.put(player.getUUID(), new Pending(source, target, entrance, origin, entering, deadline, chunks));
+        PENDING.put(player.getUUID(), new Pending(source, target, entrance, origin, entering, deadline, 0, chunks));
         advance(player);
     }
     private static void release(UUID id,Pending pending){
@@ -123,6 +127,11 @@ public final class OldWorldTeleporter {
             else request(player, album, pending.entering, pending.deadline);
             return;
         }
+        if (pending.entering && pending.portalTicks < PORTAL_WAIT_TICKS) {
+            pending = new Pending(pending.source, pending.target, pending.entrance, pending.origin,
+                    true, pending.deadline, pending.portalTicks + 1, pending.chunks);
+            PENDING.put(player.getUUID(), pending);
+        }
         for(var chunk:pending.chunks)if(pending.target.getChunkSource().getChunkNow(chunk.x,chunk.z)==null){
             if(player.server.getTickCount()>=pending.deadline){release(player.getUUID(),pending);travelFailed(player,"timeout");}return;
         }
@@ -144,6 +153,7 @@ public final class OldWorldTeleporter {
             if (peer == null) message(player, "unsafe");
             return;
         }
+        if (pending.portalTicks < PORTAL_WAIT_TICKS) return;
         var at = peer == null ? null : linkedLanding(pending.target, peer.album(), player);
         if (at == null) {
             release(player.getUUID(), pending);
@@ -157,6 +167,8 @@ public final class OldWorldTeleporter {
         if(!moved){travelFailed(player,"unsafe");return;}
         player.fallDistance=0;player.setDeltaMovement(Vec3.ZERO);
         player.getCooldowns().addCooldown(ModItems.OLD_PHOTOGRAPH.get(),COOLDOWN_TICKS);
+        // Same client level event as vanilla's DimensionTransition.PLAY_PORTAL_SOUND.
+        player.connection.send(new ClientboundLevelEventPacket(1032, BlockPos.ZERO, 0, false));
         feedback(pending.source,departure);feedback(pending.target,player.position());
     }
 
@@ -280,7 +292,7 @@ public final class OldWorldTeleporter {
                 ||state.is(ModBlocks.ALBUM_PORTAL.get());
     }
     private static void feedback(ServerLevel level,Vec3 p){
-        level.playSound(null,p.x,p.y+1,p.z,SoundEvents.BOOK_PAGE_TURN,SoundSource.PLAYERS,.35F,.85F);
-        level.sendParticles(new DustParticleOptions(new org.joml.Vector3f(.78F,.72F,.55F),.7F),p.x,p.y+1,p.z,10,.35,.55,.35,.015);
+        level.playSound(null,p.x,p.y+1,p.z,SoundEvents.PORTAL_TRIGGER,SoundSource.PLAYERS,.45F,.85F);
+        level.sendParticles(ModParticles.ALBUM_PORTAL.get(),p.x,p.y+1,p.z,48,.45,.9,.45,.2);
     }
 }

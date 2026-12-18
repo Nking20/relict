@@ -114,6 +114,13 @@ public final class IcePhotoGameTest {
         level.getBlockState(album).useItemOn(stack, level, player, InteractionHand.MAIN_HAND,
                 new BlockHitResult(Vec3.atCenterOf(album), Direction.NORTH, album, false));
     }
+    private static void tickPortal(ServerPlayer player, int ticks) {
+        for (int i = 0; i < ticks; i++) OldWorldTeleporter.tick(new net.neoforged.neoforge.event.tick.PlayerTickEvent.Post(player));
+    }
+    private static void enterPortal(ServerLevel level, BlockPos portal, ServerPlayer player) {
+        level.getBlockState(portal).entityInside(level, portal, player);
+        tickPortal(player, OldWorldTeleporter.PORTAL_WAIT_TICKS);
+    }
 
     @GameTest(batch="ice_photo_travel",template="survival_update",timeoutTicks=200)
     public static void albumGatePairsAndReturns(GameTestHelper t) {
@@ -159,6 +166,9 @@ public final class IcePhotoGameTest {
                     "Activating the entrance creates an active matching gate without moving the player");
             player.teleportTo(source,lower.getX()+.5,lower.getY(),lower.getZ()+.5,Set.of(),0,0);
             source.getBlockState(lower).entityInside(source,lower,player);
+            tickPortal(player, OldWorldTeleporter.PORTAL_WAIT_TICKS - 2);
+            t.assertTrue(player.serverLevel()==source, "The portal waits while the confusion overlay builds");
+            tickPortal(player, 2);
             t.assertTrue(player.serverLevel()==target && player.blockPosition().equals(at),
                     "Entering the portal uses the safe arrival area beside the matched album");
             t.assertTrue(player.getMainHandItem().getCount()==1,"Opening and travelling do not consume the photograph");
@@ -173,7 +183,7 @@ public final class IcePhotoGameTest {
             }
             player.getCooldowns().removeCooldown(ModItems.OLD_PHOTOGRAPH.get());
             player.teleportTo(target,lower.getX()+.5,lower.getY(),lower.getZ()+.5,Set.of(),0,0);
-            target.getBlockState(lower).entityInside(target,lower,player);
+            enterPortal(target,lower,player);
             t.assertTrue(player.serverLevel()==source && player.blockPosition().equals(at),
                     "The other side leads back to the same source gate");
         } finally { source.getServer().getPlayerList().remove(player); }

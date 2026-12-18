@@ -31,6 +31,7 @@ public final class ModItems {
             new Item.Properties().food(Foods.POISONOUS_POTATO));
 
     public static final DeferredItem<Item> OLD_PHOTOGRAPH = ITEMS.registerItem("old_photograph", Item::new, new Item.Properties().stacksTo(1));
+    public static final DeferredItem<Item> PAPER = ITEMS.registerSimpleItem("paper");
     public static final DeferredItem<DeferredSpawnEggItem> MINE_SPRITE_SPAWN_EGG = ITEMS.registerItem("mine_sprite_spawn_egg",
             props -> new DeferredSpawnEggItem(ModEntities.MINE_SPRITE, 0x777E8B, 0x88DDDD, props));
 

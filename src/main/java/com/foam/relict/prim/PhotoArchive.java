@@ -31,13 +31,25 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /** Only the sequence is SavedData. Individual prints are immutable and shared by copies. */
 public final class PhotoArchive extends SavedData {
-    public static final int WIDTH=256,HEIGHT=144,SIZE=WIDTH*HEIGHT*2,PART=SIZE/3,STANDARD_SIZE=SIZE*4;
+    public static final int WIDTH=256,HEIGHT=144,SQUARE_WIDTH=256,SQUARE_HEIGHT=256;
+    public static final int SIZE=WIDTH*HEIGHT*2,STANDARD_SIZE=SIZE*4;
+    public static final int SQUARE_SIZE=SQUARE_WIDTH*SQUARE_HEIGHT*2,SQUARE_STANDARD_SIZE=SQUARE_SIZE*4;
+    public static final int PART=SIZE/3,MAX_SIZE=SQUARE_STANDARD_SIZE;
     public static final UUID LOCAL_ONLY=new UUID(0,0);
     public static Consumer<ItemStack> open=s->{};
     public static Consumer<Image> receive=p->{};
     private static final Map<ServerPlayer,Session> sessions=new WeakHashMap<>();
     private int next;
     private PhotoArchive(int next){this.next=next;}
+    public static boolean validSize(int size){return size==SIZE||size==STANDARD_SIZE||size==SQUARE_SIZE||size==SQUARE_STANDARD_SIZE;}
+    public static int widthForSize(int size){
+        return size==STANDARD_SIZE?WIDTH*2:size==SQUARE_SIZE?SQUARE_WIDTH:size==SQUARE_STANDARD_SIZE?SQUARE_WIDTH*2:WIDTH;
+    }
+    public static int heightForSize(int size){
+        return size==STANDARD_SIZE?HEIGHT*2:size==SQUARE_SIZE?SQUARE_HEIGHT:size==SQUARE_STANDARD_SIZE?SQUARE_HEIGHT*2:HEIGHT;
+    }
+    public static int metadataWidth(CompoundTag tag){return tag.getInt("Width")>0?tag.getInt("Width"):WIDTH;}
+    public static int metadataHeight(CompoundTag tag){return tag.getInt("Height")>0?tag.getInt("Height"):HEIGHT;}
     public static int successor(int n){return n>=99999999?1:n+1;}
     @Override public CompoundTag save(CompoundTag tag,HolderLookup.Provider provider){tag.putInt("Next",next);return tag;}
     private String issue(){
@@ -77,8 +89,11 @@ public final class PhotoArchive extends SavedData {
         long now=player.level().getGameTime();
         if(now<session.available)return LOCAL_ONLY;
         session.available=now+60;session.expires=now+400;
-        session.ticket=UUID.randomUUID();session.size=camera.standardPhoto?STANDARD_SIZE:SIZE;session.offset=0;session.buffer=null;
+        int width=camera.standardPhoto?512:256;
+        int height=(camera.squarePhoto?256:144)*(camera.standardPhoto?2:1);
+        session.ticket=UUID.randomUUID();session.size=width*height*2;session.offset=0;session.buffer=null;
         var tag=session.info=new CompoundTag();
+        tag.putInt("Width",width);tag.putInt("Height",height);
         var level=player.serverLevel();var pos=camera.blockPosition();
         tag.putString("World",level.dimension().location().toString());
         tag.putString("Biome",level.getBiome(pos).unwrapKey().map(k->k.location().toLanguageKey("biome")).orElse(""));
@@ -92,12 +107,14 @@ public final class PhotoArchive extends SavedData {
     }
     public static void upload(ServerPlayer player,Part part){
         var s=sessions.get(player);
-        if(s==null||!part.id.equals(s.ticket)||part.bytes.length!=PART||part.order!=s.offset/PART||!enabled()
+        if(s==null||!part.id.equals(s.ticket)||part.bytes.length==0||part.bytes.length>PART||part.order!=s.offset/PART||!enabled()
                 ||player.level().getGameTime()>s.expires||!player.isAlive()
-                ||!player.level().dimension().location().toString().equals(s.info.getString("World")))return;
+                ||!player.level().dimension().location().toString().equals(s.info.getString("World"))
+                ||s.offset+part.bytes.length>s.size
+                ||s.offset+part.bytes.length<s.size&&part.bytes.length!=PART)return;
         if(s.offset==0)s.buffer=new byte[s.size];
-        System.arraycopy(part.bytes,0,s.buffer,s.offset,PART);
-        s.offset+=PART;
+        System.arraycopy(part.bytes,0,s.buffer,s.offset,part.bytes.length);
+        s.offset+=part.bytes.length;
         if(s.offset!=s.size)return;
         s.ticket=null;
         var id=UUID.randomUUID();var file=path(player,id);
@@ -126,8 +143,8 @@ public final class PhotoArchive extends SavedData {
         }else if(!(player.level().getEntity(p.frame) instanceof ItemFrame f)||f.distanceToSqr(player)>64*64||!matches(f.getItem(),p.id))return;
         byte[] data;
         try(var in=new GZIPInputStream(Files.newInputStream(path(player,p.id)))){
-            data=in.readNBytes(STANDARD_SIZE+1);
-            if(data.length!=SIZE&&data.length!=STANDARD_SIZE)data=new byte[0];
+            data=in.readNBytes(MAX_SIZE+1);
+            if(!validSize(data.length))data=new byte[0];
         }catch(IOException missing){data=new byte[0];}
         PacketDistributor.sendToPlayer(player,new Image(p.id,data));
     }
@@ -147,13 +164,13 @@ public final class PhotoArchive extends SavedData {
         @Override public Type<?> type(){return TYPE;}
     }
     public static void register(RegisterPayloadHandlersEvent event){
-        var r=event.registrar("2");
+        var r=event.registrar("3");
         r.playToServer(Part.TYPE,StreamCodec.of((b,p)->{b.writeUUID(p.id);b.writeByte(p.order);b.writeByteArray(p.bytes);},
                 b->new Part(b.readUUID(),b.readUnsignedByte(),b.readByteArray(PART))),
                 (p,c)->c.enqueueWork(()->upload((ServerPlayer)c.player(),p)));
         r.playToServer(Fetch.TYPE,StreamCodec.of((b,p)->{b.writeUUID(p.id);b.writeInt(p.frame);},
                 b->new Fetch(b.readUUID(),b.readInt())),(p,c)->c.enqueueWork(()->fetch((ServerPlayer)c.player(),p)));
         r.playToClient(Image.TYPE,StreamCodec.of((b,p)->{b.writeUUID(p.id);b.writeByteArray(p.bytes);},
-                b->new Image(b.readUUID(),b.readByteArray(STANDARD_SIZE))),(p,c)->c.enqueueWork(()->receive.accept(p)));
+                b->new Image(b.readUUID(),b.readByteArray(MAX_SIZE))),(p,c)->c.enqueueWork(()->receive.accept(p)));
     }
 }

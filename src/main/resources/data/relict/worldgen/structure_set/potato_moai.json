@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "relict:potato_moai",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 20,
+    "separation": 8,
+    "salt": 24142027,
+    "exclusion_zone": {
+      "other_set": "relict:potato_colosseum",
+      "chunk_count": 4
+    }
+  }
+}

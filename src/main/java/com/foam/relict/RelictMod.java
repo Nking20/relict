@@ -22,6 +22,7 @@ public class RelictMod {
         container.registerConfig(ModConfig.Type.CLIENT, VoidFogConfig.SPEC);
         container.registerConfig(ModConfig.Type.SERVER, AprilConfig.SPEC);
         ModMobEffects.register(modBus);
+        com.foam.relict.registry.ModParticles.register(modBus);
         ModBlocks.register(modBus);
         com.foam.relict.world.OldStrongholdMaterials.register(modBus);
         com.foam.relict.expansion.ClassicExpansion.register(modBus);

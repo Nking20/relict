@@ -38,7 +38,7 @@ public final class PotatoRegionStructure extends Structure {
     private final Kind kind;
 
     public enum Kind implements StringRepresentable {
-        VILLAGE("village", 23), MINE("mine", 19), PORTATOL("portatol", 12), ARENA("arena", 33);
+        VILLAGE("village", 23), MINE("mine", 19), PORTATOL("portatol", 12), ARENA("arena", 33), MOAI("moai", 14);
 
         private static final com.mojang.serialization.Codec<Kind> CODEC = StringRepresentable.fromEnum(Kind::values);
         private final String key;

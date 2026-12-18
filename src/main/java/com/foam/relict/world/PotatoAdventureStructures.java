@@ -45,6 +45,7 @@ final class PotatoAdventureStructures {
     static void build(WorldGenLevel level, BoundingBox clip, BlockPos center, PotatoRegionStructure.Kind kind, long seed) {
         var site = new PotatoAdventureStructures(level, clip, center, seed);
         switch (kind) {
+            case MOAI -> PotatoMoaiRuin.build(level, clip, center, seed);
             case PORTATOL -> {
                 site.foundation(9, 10);
                 site.portatol();

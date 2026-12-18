@@ -194,24 +194,47 @@ public final class OldWonders extends Feature<NoneFeatureConfiguration> {
 
         void moai(boolean drowned){
             int variant=drowned?0:rng.nextInt(8);
-            boolean cap=variant==2,fallen=variant==3,quarry=variant==4;
+            boolean row=variant==1||variant==6,platform=variant==6,cap=variant==2,fallen=variant==3,quarry=variant==4;
             int y=variant==5?-4:0;
             Block t=Blocks.TUFF,brow=Blocks.POLISHED_TUFF,dark=Blocks.GRAY_TERRACOTTA;
-            int count=variant==1&&clip!=null?3:1;
+            int count=row&&clip!=null?3:1;
+            if(platform&&clip!=null){
+                // A long ceremonial platform connects the three statues to one offering place.
+                for(int a=-12;a<=12;a++)for(int b=-3;b<=6;b++){
+                    boolean edge=a==-12||a==12||b==-3||b==6;
+                    base(a,b,0,edge?brow:Blocks.TUFF_BRICKS);
+                    fill(a,0,b,a,0,b,edge?brow:Blocks.TUFF_BRICKS);
+                }
+                for(int a:new int[]{-12,12}){
+                    fill(a,1,5,a,2,5,brow);
+                    put(a,3,5,Blocks.CHISELED_RED_SANDSTONE);
+                }
+                base(0,5,0,Blocks.RED_SANDSTONE);
+                fill(0,0,5,0,0,5,Blocks.RED_SANDSTONE);
+                put(0,1,5,Blocks.CHISELED_RED_SANDSTONE);
+            }
             for(int n=0;n<count;n++){
                 int x=count==1?0:(n-1)*9;
+                boolean capped=cap;
+                boolean toppled=fallen;
+                if(row&&clip!=null){
+                    // Every statue in a row rolls its own pose and headwear.
+                    int style=rng.nextInt(4);
+                    capped=style==1;
+                    toppled=style==2;
+                }
                 for(int a=-4;a<=4;a++)for(int b=-3;b<=3;b++){
                     if(Math.abs(a)+Math.abs(b)>6)continue;
                     if(y==0)base(x+a,b,0,Blocks.TUFF_BRICKS);
                 }
-                if(fallen){
-                    for(int a=-2;a<=2;a++)for(int b=-6;b<=6;b++)base(a,b,0,t);
-                    fill(-2,0,-6,2,3,6,t);
-                    fill(-2,4,4,2,4,4,brow);
-                    fill(-1,4,3,1,4,3,dark);
-                    fill(0,4,1,0,5,4,brow);
-                    fill(-1,4,-1,1,4,-1,dark);
-                    fill(-3,0,-5,3,2,-4,Blocks.TUFF_BRICKS);
+                if(toppled){
+                    for(int a=-2;a<=2;a++)for(int b=-6;b<=6;b++)base(x+a,b,0,t);
+                    fill(x-2,0,-6,x+2,3,6,t);
+                    fill(x-2,4,4,x+2,4,4,brow);
+                    fill(x-1,4,3,x+1,4,3,dark);
+                    fill(x,4,1,x,5,4,brow);
+                    fill(x-1,4,-1,x+1,4,-1,dark);
+                    fill(x-3,0,-5,x+3,2,-4,Blocks.TUFF_BRICKS);
                     continue;
                 }
                 fill(x-3,y,-2,x+3,y+1,2,Blocks.TUFF_BRICKS);
@@ -231,16 +254,33 @@ public final class OldWonders extends Feature<NoneFeatureConfiguration> {
                 fill(x,y+9,2,x,y+11,3,brow);
                 put(x,y+9,4,t);
                 fill(x-1,y+13,-1,x+1,y+13,1,t);
-                if(cap){
+                if(capped){
                     fill(x-2,y+13,-2,x+2,y+14,2,Blocks.RED_SANDSTONE);
                     fill(x-1,y+15,-1,x+1,y+15,1,Blocks.CHISELED_RED_SANDSTONE);
                 }
                 if(quarry){
-                    for(int a=-5;a<=5;a++)for(int b=-6;b<=-3;b++){
-                        base(a,b,0,t);
-                        fill(a,0,b,a,12-Math.abs(a)+rng.nextInt(2),b,t);
+                    // Stepped quarry face, a half-carved head and loose cut blocks.
+                    for(int a=-6;a<=6;a++){
+                        int high=Math.max(3,11-Math.abs(a)+rng.nextInt(2));
+                        for(int b=-6;b<=-3;b++){
+                            Block wall=b==-3?brow:(Math.abs(a)%3==0?rock:t);
+                            fill(x+a,0,b,x+a,high,b,wall);
+                        }
                     }
-                    fill(2,0,-2,4,6,1,t);
+                    int hx=x+4;
+                    fill(hx-2,1,-5,hx+2,4,-4,t);
+                    fill(hx-2,5,-5,hx+2,5,-4,brow);
+                    fill(hx-1,3,-3,hx-1,3,-3,dark);
+                    fill(hx+1,3,-3,hx+1,3,-3,dark);
+                    fill(hx,3,-3,hx,5,-3,brow);
+                    for(int a=-6;a<=6;a++)for(int b=3;b<=5;b++){
+                        if(rng.nextInt(7)!=0)continue;
+                        base(x+a,b,0,t);
+                        fill(x+a,0,b,x+a,0,b,t);
+                    }
+                    base(x+6,1,0,brow);
+                    fill(x+6,0,1,x+6,2,1,brow);
+                    put(x+6,3,1,dark);
                 }
             }
             if(!drowned&&rng.nextInt(3)!=0){

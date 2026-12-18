@@ -105,6 +105,10 @@ final class OldTrailSites extends Feature<NoneFeatureConfiguration> {
             level.setBlock(top.relative(side, -1).relative(axis, i), log.setValue(RotatedPillarBlock.AXIS, axis.getAxis()), 2);
         level.setBlock(top.relative(axis), ModBlocks.MOSSY_COBBLESTONE.get().defaultBlockState(), 2);
         chest(level, top.relative(axis, -1).relative(side), axis, "trail_camp");
+        var ring = top.relative(axis).relative(side);
+        level.setBlock(ring, ModBlocks.COBBLESTONE.get().defaultBlockState(), 2);
+        level.setBlock(ring.above(), Blocks.TORCH.defaultBlockState(), 2);
+        level.setBlock(top.relative(side), ModBlocks.MOSSY_COBBLESTONE.get().defaultBlockState(), 2);
 
         var post = cave.relative(axis);
         level.setBlock(post, log, 2);
@@ -119,6 +123,9 @@ final class OldTrailSites extends Feature<NoneFeatureConfiguration> {
         var fence = HistoricalContent.OAK_FENCE.get().defaultBlockState();
         var back = p.relative(side, -1);
         level.setBlock(p.relative(axis), Blocks.HAY_BLOCK.defaultBlockState(), 2);
+        level.setBlock(p.relative(side), Blocks.HAY_BLOCK.defaultBlockState(), 2);
+        level.setBlock(p.relative(axis).relative(side),
+                Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3), 2);
         level.setBlock(p.relative(axis, -1).relative(side), ModBlocks.OAK_LOG.get().defaultBlockState(), 2);
         chest(level, p.relative(axis, -1), axis, "trail_pasture");
         for (int i = -1; i <= 1; i++) level.setBlock(back.relative(axis, i), fence, 2);
@@ -138,6 +145,15 @@ final class OldTrailSites extends Feature<NoneFeatureConfiguration> {
             for (var dir : Direction.Plane.HORIZONTAL) if (!rock(level, cell.relative(dir))) return false;
         }
         for (var cell : cells) level.setBlock(cell, Blocks.WATER.defaultBlockState(), 2);
+        var mossy = ModBlocks.MOSSY_COBBLESTONE.get().defaultBlockState();
+        var cobble = ModBlocks.COBBLESTONE.get().defaultBlockState();
+        for (var cell : cells) {
+            for (var dir : Direction.Plane.HORIZONTAL) {
+                var rim = cell.relative(dir);
+                if (cells.contains(rim) || !rock(level, rim)) continue;
+                level.setBlock(rim, ((rim.getX() + rim.getY() + rim.getZ()) & 1) == 0 ? mossy : cobble, 2);
+            }
+        }
         return true;
     }
 

@@ -140,7 +140,9 @@
     [
       "relict:spring_lava_sparse"
     ],
-    [],
+    [
+      "relict:patch_short_grass"
+    ],
     []
   ]
 }

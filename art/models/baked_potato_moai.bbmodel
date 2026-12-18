@@ -1,0 +1,1169 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "baked_potato_moai",
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        5
+      ],
+      "to": [
+        13,
+        1,
+        12
+      ],
+      "type": "cube",
+      "name": "Stone base",
+      "uuid": "02154d9b-8409-5889-8f57-3a486719bda9",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            3,
+            15,
+            13,
+            16
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            3,
+            15,
+            13,
+            16
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            3,
+            5,
+            13,
+            12
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            3,
+            5,
+            13,
+            12
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            4,
+            15,
+            11,
+            16
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            5,
+            15,
+            12,
+            16
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        3.5,
+        1,
+        5.5
+      ],
+      "to": [
+        12.5,
+        3,
+        12
+      ],
+      "type": "cube",
+      "name": "Shoulders",
+      "uuid": "60de3e1e-546b-5fef-9702-99e6fcc9df56",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            3.5,
+            13,
+            12.5,
+            15
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            3.5,
+            13,
+            12.5,
+            15
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            3.5,
+            5.5,
+            12.5,
+            12
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            3.5,
+            5.5,
+            12.5,
+            12
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            4,
+            13,
+            10.5,
+            15
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            5.5,
+            13,
+            12,
+            15
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        4.5,
+        3,
+        5.5
+      ],
+      "to": [
+        11.5,
+        5,
+        11.5
+      ],
+      "type": "cube",
+      "name": "Chest",
+      "uuid": "adb8bf71-1ca4-5c83-9312-2173033641e8",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            4.5,
+            11,
+            11.5,
+            13
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            4.5,
+            11,
+            11.5,
+            13
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            4.5,
+            5.5,
+            11.5,
+            11.5
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            4.5,
+            5.5,
+            11.5,
+            11.5
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            4.5,
+            11,
+            10.5,
+            13
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            5.5,
+            11,
+            11.5,
+            13
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        5.15,
+        5,
+        5.85
+      ],
+      "to": [
+        10.85,
+        6.5,
+        11
+      ],
+      "type": "cube",
+      "name": "Neck",
+      "uuid": "9d78ce3a-901f-5b39-87dd-1b0893e85560",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            5.15,
+            9.5,
+            10.85,
+            11
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            5.15,
+            9.5,
+            10.85,
+            11
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            5.15,
+            5.85,
+            10.85,
+            11
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            5.15,
+            5.85,
+            10.85,
+            11
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            5,
+            9.5,
+            10.15,
+            11
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            5.85,
+            9.5,
+            11,
+            11
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        5.25,
+        6.5,
+        4.5
+      ],
+      "to": [
+        10.75,
+        7.75,
+        10.75
+      ],
+      "type": "cube",
+      "name": "Chin",
+      "uuid": "6def84f1-7d9b-5c5e-9559-4c8a346df194",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            5.25,
+            8.25,
+            10.75,
+            9.5
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            5.25,
+            8.25,
+            10.75,
+            9.5
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            5.25,
+            4.5,
+            10.75,
+            10.75
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            5.25,
+            4.5,
+            10.75,
+            10.75
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            5.25,
+            8.25,
+            11.5,
+            9.5
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            4.5,
+            8.25,
+            10.75,
+            9.5
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        6,
+        7.75,
+        4.7
+      ],
+      "to": [
+        10,
+        8.3,
+        10.75
+      ],
+      "type": "cube",
+      "name": "Recessed mouth",
+      "uuid": "6eb2df84-9b22-5f5f-b1e9-e1c1e8f6d882",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            6,
+            7.699999999999999,
+            10,
+            8.25
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            6,
+            7.699999999999999,
+            10,
+            8.25
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            6,
+            4.7,
+            10,
+            10.75
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            6,
+            4.7,
+            10,
+            10.75
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            5.25,
+            7.699999999999999,
+            11.3,
+            8.25
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            4.7,
+            7.699999999999999,
+            10.75,
+            8.25
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        4.75,
+        8.3,
+        4.4
+      ],
+      "to": [
+        11.25,
+        10.2,
+        11.25
+      ],
+      "type": "cube",
+      "name": "Cheeks",
+      "uuid": "3814e90c-7c09-59c5-b528-bb917e369d6d",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            4.75,
+            5.800000000000001,
+            11.25,
+            7.699999999999999
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            4.75,
+            5.800000000000001,
+            11.25,
+            7.699999999999999
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            4.75,
+            4.4,
+            11.25,
+            11.25
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            4.75,
+            4.4,
+            11.25,
+            11.25
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            4.75,
+            5.800000000000001,
+            11.6,
+            7.699999999999999
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            4.4,
+            5.800000000000001,
+            11.25,
+            7.699999999999999
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        5,
+        10.2,
+        5.8
+      ],
+      "to": [
+        11,
+        11.45,
+        11.25
+      ],
+      "type": "cube",
+      "name": "Eye recess",
+      "uuid": "84f33876-cd43-5d5c-ae8f-6a67abe9461b",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            5,
+            4.550000000000001,
+            11,
+            5.800000000000001
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            5,
+            4.550000000000001,
+            11,
+            5.800000000000001
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            5,
+            5.8,
+            11,
+            11.25
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            5,
+            5.8,
+            11,
+            11.25
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            4.75,
+            4.550000000000001,
+            10.2,
+            5.800000000000001
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            5.8,
+            4.550000000000001,
+            11.25,
+            5.800000000000001
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        7.25,
+        8.75,
+        2.35
+      ],
+      "to": [
+        8.75,
+        11.45,
+        5.8
+      ],
+      "type": "cube",
+      "name": "Nose ridge",
+      "uuid": "5cb34d3b-5eb0-55a6-889e-cdabdc83e07a",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 1,
+          "uv": [
+            7.25,
+            4.550000000000001,
+            8.75,
+            7.25
+          ]
+        },
+        "south": {
+          "texture": 1,
+          "uv": [
+            7.25,
+            4.550000000000001,
+            8.75,
+            7.25
+          ]
+        },
+        "up": {
+          "texture": 1,
+          "uv": [
+            7.25,
+            2.35,
+            8.75,
+            5.8
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            7.25,
+            2.35,
+            8.75,
+            5.8
+          ]
+        },
+        "east": {
+          "texture": 1,
+          "uv": [
+            10.2,
+            4.550000000000001,
+            13.65,
+            7.25
+          ]
+        },
+        "west": {
+          "texture": 1,
+          "uv": [
+            2.35,
+            4.550000000000001,
+            5.8,
+            7.25
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        4.5,
+        11.45,
+        3.7
+      ],
+      "to": [
+        11.5,
+        12.4,
+        11.45
+      ],
+      "type": "cube",
+      "name": "Brow",
+      "uuid": "008f1700-1049-5dcd-8252-55a326b911c7",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 1,
+          "uv": [
+            4.5,
+            3.5999999999999996,
+            11.5,
+            4.550000000000001
+          ]
+        },
+        "south": {
+          "texture": 1,
+          "uv": [
+            4.5,
+            3.5999999999999996,
+            11.5,
+            4.550000000000001
+          ]
+        },
+        "up": {
+          "texture": 1,
+          "uv": [
+            4.5,
+            3.7,
+            11.5,
+            11.45
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            4.5,
+            3.7,
+            11.5,
+            11.45
+          ]
+        },
+        "east": {
+          "texture": 1,
+          "uv": [
+            4.550000000000001,
+            3.5999999999999996,
+            12.3,
+            4.550000000000001
+          ]
+        },
+        "west": {
+          "texture": 1,
+          "uv": [
+            3.7,
+            3.5999999999999996,
+            11.45,
+            4.550000000000001
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        5,
+        12.4,
+        4.6
+      ],
+      "to": [
+        11,
+        14,
+        11.5
+      ],
+      "type": "cube",
+      "name": "Head",
+      "uuid": "8334e7f5-7f59-5b7f-a993-69502b1592ec",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            5,
+            2,
+            11,
+            3.5999999999999996
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            5,
+            2,
+            11,
+            3.5999999999999996
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            5,
+            4.6,
+            11,
+            11.5
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            5,
+            4.6,
+            11,
+            11.5
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            4.5,
+            2,
+            11.4,
+            3.5999999999999996
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            4.6,
+            2,
+            11.5,
+            3.5999999999999996
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        3.9,
+        8.7,
+        7.25
+      ],
+      "to": [
+        4.75,
+        11.35,
+        9.2
+      ],
+      "type": "cube",
+      "name": "Left ear",
+      "uuid": "d9932460-cbfe-5b43-abec-ed185d968b45",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            3.9,
+            4.65,
+            4.75,
+            7.300000000000001
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            11.25,
+            4.65,
+            12.1,
+            7.300000000000001
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            3.9,
+            7.25,
+            4.75,
+            9.2
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            3.9,
+            7.25,
+            4.75,
+            9.2
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            6.800000000000001,
+            4.65,
+            8.75,
+            7.300000000000001
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            7.25,
+            4.65,
+            9.2,
+            7.300000000000001
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        11.25,
+        8.7,
+        7.25
+      ],
+      "to": [
+        12.1,
+        11.35,
+        9.2
+      ],
+      "type": "cube",
+      "name": "Right ear",
+      "uuid": "ad0420f3-df64-5276-aa01-b653d234f92f",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            11.25,
+            4.65,
+            12.1,
+            7.300000000000001
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            3.9000000000000004,
+            4.65,
+            4.75,
+            7.300000000000001
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            11.25,
+            7.25,
+            12.1,
+            9.2
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            11.25,
+            7.25,
+            12.1,
+            9.2
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            6.800000000000001,
+            4.65,
+            8.75,
+            7.300000000000001
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            7.25,
+            4.65,
+            9.2,
+            7.300000000000001
+          ]
+        }
+      },
+      "box_uv": false
+    },
+    {
+      "from": [
+        5.8,
+        14,
+        5.7
+      ],
+      "to": [
+        10.2,
+        14.65,
+        10.4
+      ],
+      "type": "cube",
+      "name": "Fired crest",
+      "uuid": "5e6252ad-5181-54f1-9acd-0079a0f55326",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 3,
+          "uv": [
+            5.8,
+            1.3499999999999996,
+            10.2,
+            2
+          ]
+        },
+        "south": {
+          "texture": 3,
+          "uv": [
+            5.800000000000001,
+            1.3499999999999996,
+            10.2,
+            2
+          ]
+        },
+        "up": {
+          "texture": 3,
+          "uv": [
+            5.8,
+            5.7,
+            10.2,
+            10.4
+          ]
+        },
+        "down": {
+          "texture": 3,
+          "uv": [
+            5.8,
+            5.7,
+            10.2,
+            10.4
+          ]
+        },
+        "east": {
+          "texture": 3,
+          "uv": [
+            5.6,
+            1.3499999999999996,
+            10.3,
+            2
+          ]
+        },
+        "west": {
+          "texture": 3,
+          "uv": [
+            5.7,
+            1.3499999999999996,
+            10.4,
+            2
+          ]
+        }
+      },
+      "box_uv": false
+    }
+  ],
+  "outliner": [
+    "02154d9b-8409-5889-8f57-3a486719bda9",
+    "60de3e1e-546b-5fef-9702-99e6fcc9df56",
+    "adb8bf71-1ca4-5c83-9312-2173033641e8",
+    "9d78ce3a-901f-5b39-87dd-1b0893e85560",
+    "6def84f1-7d9b-5c5e-9559-4c8a346df194",
+    "6eb2df84-9b22-5f5f-b1e9-e1c1e8f6d882",
+    "3814e90c-7c09-59c5-b528-bb917e369d6d",
+    "84f33876-cd43-5d5c-ae8f-6a67abe9461b",
+    "5cb34d3b-5eb0-55a6-889e-cdabdc83e07a",
+    "008f1700-1049-5dcd-8252-55a326b911c7",
+    "8334e7f5-7f59-5b7f-a993-69502b1592ec",
+    "d9932460-cbfe-5b43-abec-ed185d968b45",
+    "ad0420f3-df64-5276-aa01-b653d234f92f",
+    "5e6252ad-5181-54f1-9acd-0079a0f55326"
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        22,
+        155,
+        0
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    }
+  },
+  "textures": [
+    {
+      "name": "charred_baked_potato_bricks.png",
+      "id": "stone",
+      "uuid": "223f9b31-e71d-51a1-99f7-af5dff7d78c3",
+      "mode": "link",
+      "namespace": "relict",
+      "folder": "block/potato_island",
+      "path": "../../src/main/resources/assets/relict/textures/block/potato_island/charred_baked_potato_bricks.png",
+      "relative_path": "../../src/main/resources/assets/relict/textures/block/potato_island/charred_baked_potato_bricks.png"
+    },
+    {
+      "name": "potone.png",
+      "id": "light",
+      "uuid": "1372a4e0-6aa6-583b-9159-074a326a5a7b",
+      "mode": "link",
+      "namespace": "relict",
+      "folder": "block/potato_island",
+      "path": "../../src/main/resources/assets/relict/textures/block/potato_island/potone.png",
+      "relative_path": "../../src/main/resources/assets/relict/textures/block/potato_island/potone.png"
+    },
+    {
+      "name": "charred_baked_potato_bricks.png",
+      "id": "dark",
+      "uuid": "470826a6-9985-5d29-9ff6-af4b130d829d",
+      "mode": "link",
+      "namespace": "relict",
+      "folder": "block/potato_island",
+      "path": "../../src/main/resources/assets/relict/textures/block/potato_island/charred_baked_potato_bricks.png",
+      "relative_path": "../../src/main/resources/assets/relict/textures/block/potato_island/charred_baked_potato_bricks.png"
+    },
+    {
+      "name": "baked_potato_bricks.png",
+      "id": "accent",
+      "uuid": "638a65df-84a8-539a-8741-ad499d949f6d",
+      "mode": "link",
+      "namespace": "relict",
+      "folder": "block/potato_island",
+      "path": "../../src/main/resources/assets/relict/textures/block/potato_island/baked_potato_bricks.png",
+      "relative_path": "../../src/main/resources/assets/relict/textures/block/potato_island/baked_potato_bricks.png"
+    }
+  ]
+}

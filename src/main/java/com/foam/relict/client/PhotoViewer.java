@@ -24,14 +24,15 @@ import static com.foam.relict.prim.PhotoArchive.*;
 
 @EventBusSubscriber(modid="relict",value=Dist.CLIENT)
 public final class PhotoViewer extends Screen {
-    private static final LinkedHashMap<UUID,ResourceLocation> cache=new LinkedHashMap<>(64,.75f,true);
+    private record CachedPrint(ResourceLocation texture,int width,int height){}
+    private static final LinkedHashMap<UUID,CachedPrint> cache=new LinkedHashMap<>(64,.75f,true);
     private static final LinkedHashMap<UUID,Long> requested=new LinkedHashMap<>();
     private static long nextRequest;
     private final CompoundTag tag;
     private PhotoViewer(ItemStack print){super(print.getHoverName());tag=metadata(print);}
     static void open(ItemStack print){Minecraft.getInstance().setScreen(new PhotoViewer(print));}
-    static void capture(Minecraft mc,UUID ticket,boolean standard){
-        int factor=standard?2:1,w=WIDTH*factor,h=HEIGHT*factor;
+    static void capture(Minecraft mc,UUID ticket,boolean standard,boolean square){
+        int factor=standard?2:1,w=WIDTH*factor,h=(square?SQUARE_HEIGHT:HEIGHT)*factor;
         byte[] bytes=new byte[w*h*2];
         try(var source=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
             double scale=Math.min(source.getWidth()/(double)w,source.getHeight()/(double)h);
@@ -44,25 +45,28 @@ public final class PhotoViewer extends Screen {
                 bytes[i++]=(byte)(rgb>>8);bytes[i++]=(byte)rgb;
             }
         }
-        for(int n=0;n<bytes.length/PART;n++)PacketDistributor.sendToServer(new Part(ticket,n,Arrays.copyOfRange(bytes,n*PART,(n+1)*PART)));
+        for(int order=0,offset=0;offset<bytes.length;order++,offset+=PART){
+            int end=Math.min(bytes.length,offset+PART);
+            PacketDistributor.sendToServer(new Part(ticket,order,Arrays.copyOfRange(bytes,offset,end)));
+        }
     }
     static void receive(PhotoArchive.Image image){
         if(!requested.containsKey(image.id()))return;
         int size=image.bytes().length;
-        if(size!=SIZE&&size!=STANDARD_SIZE){requested.put(image.id(),Long.MAX_VALUE);return;}
+        if(!validSize(size)){requested.put(image.id(),Long.MAX_VALUE);return;}
         requested.remove(image.id());
-        int factor=size==SIZE?1:2,w=WIDTH*factor;
-        var pixels=new NativeImage(w,HEIGHT*factor,false);
+        int w=widthForSize(size),h=heightForSize(size);
+        var pixels=new NativeImage(w,h,false);
         for(int i=0;i<size;i+=2){
             int rgb=((image.bytes()[i]&255)<<8)|(image.bytes()[i+1]&255);
             int r=(rgb>>11)*255/31,g=((rgb>>5)&63)*255/63,b=(rgb&31)*255/31;
             pixels.setPixelRGBA((i/2)%w,(i/2)/w,0xff000000|(b<<16)|(g<<8)|r);
         }
         var textures=Minecraft.getInstance().getTextureManager();
-        cache.put(image.id(),textures.register("relict_print",new DynamicTexture(pixels)));
-        if(cache.size()>64)textures.release(cache.pollFirstEntry().getValue());
+        cache.put(image.id(),new CachedPrint(textures.register("relict_print",new DynamicTexture(pixels)),w,h));
+        if(cache.size()>64)textures.release(cache.pollFirstEntry().getValue().texture());
     }
-    private static ResourceLocation texture(CompoundTag tag,int frame){
+    private static CachedPrint texture(CompoundTag tag,int frame){
         if(!tag.hasUUID("Print"))return null;
         var id=tag.getUUID("Print");var result=cache.get(id);
         long now=Util.getMillis();
@@ -76,16 +80,22 @@ public final class PhotoViewer extends Screen {
     }
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut event){
         var textures=Minecraft.getInstance().getTextureManager();
-        cache.values().forEach(textures::release);cache.clear();requested.clear();nextRequest=0;
+        cache.values().forEach(p->textures.release(p.texture()));cache.clear();requested.clear();nextRequest=0;
         PeCameraCapture.disconnect();PrimRenderers.CAPES.clear();PrimRenderers.collection=java.util.List.of();
     }
     @Override public boolean isPauseScreen(){return false;}
     @Override public void render(GuiGraphics g,int mx,int my,float partial){
         super.render(g,mx,my,partial);
-        int w=Math.min(width-28,(height-78)*16/9),h=w*9/16,c=width/2,x=c-w/2,y=(height-h)/2-10;
-        g.fill(x-6,y-6,x+w+6,y+h+33,0xfff4efdd);
         var image=texture(tag,-1);
-        if(image!=null)g.blit(image,x,y,w,h,0f,0f,WIDTH,HEIGHT,WIDTH,HEIGHT);
+        int imgW=image!=null?image.width():metadataWidth(tag);
+        int imgH=image!=null?image.height():metadataHeight(tag);
+        int maxW=Math.max(1,width-28),maxH=Math.max(1,height-78);
+        float aspect=(float)imgW/imgH;
+        int w=maxW,h=Math.round(w/aspect);
+        if(h>maxH){h=maxH;w=Math.round(h*aspect);}
+        int c=width/2,x=c-w/2,y=(height-h)/2-10;
+        g.fill(x-6,y-6,x+w+6,y+h+33,0xfff4efdd);
+        if(image!=null)g.blit(image.texture(),x,y,w,h,0f,0f,image.width(),image.height(),image.width(),image.height());
         else g.drawCenteredString(font,Component.translatable(tag.hasUUID("Print")&&requested.getOrDefault(tag.getUUID("Print"),0L)!=Long.MAX_VALUE?
                 "message.relict.photo.loading":"message.relict.photo.missing"),c,y+h/2,0xff9c6352);
         long ticks=tag.getLong("Ticks");
@@ -111,8 +121,8 @@ public final class PhotoViewer extends Screen {
         int light=frame instanceof GlowItemFrame?LightTexture.FULL_BRIGHT:event.getPackedLight();
         var pose=event.getPoseStack().last();
         // In frame space the viewer is on -Z and screen right is -X, as for vanilla maps.
-        var out=event.getMultiBufferSource().getBuffer(RenderType.text(image));
-        float x=.375f,y=.2109375f,z=-1f/128f;
+        var out=event.getMultiBufferSource().getBuffer(RenderType.text(image.texture()));
+        float x=.375f,y=x*image.height()/image.width(),z=-1f/128f;
         vertex(out,pose,x,-y,z,0,1,light);
         vertex(out,pose,-x,-y,z,1,1,light);
         vertex(out,pose,-x,y,z,1,0,light);

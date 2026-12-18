@@ -121,7 +121,13 @@ public final class LegacyRiverAndForestFeatures extends Feature<NoneFeatureConfi
                 if (!state.is(ModBlocks.GRASS_BLOCK.get()) && !state.is(ModBlocks.DIRT.get())) continue;
                 var stone = (random.nextInt(4) == 0 ? ModBlocks.MOSSY_COBBLESTONE : ModBlocks.COBBLESTONE)
                         .get().defaultBlockState();
-                if (level.setBlock(placed == 0 ? top : floor, stone, 2)) placed++;
+                if (level.setBlock(placed == 0 ? top : floor, stone, 2)) {
+                    if (placed == 0 && random.nextInt(3) == 0) {
+                        var extra = top.above();
+                        if (level.ensureCanWrite(extra) && level.isEmptyBlock(extra)) level.setBlock(extra, stone, 2);
+                    }
+                    placed++;
+                }
             }
             return placed > 0;
         }
@@ -229,6 +235,32 @@ public final class LegacyRiverAndForestFeatures extends Feature<NoneFeatureConfi
             }
             if (overhang != null) level.setBlock(overhang,
                     layout == BROKEN_ARCH ? slab : spruce.setValue(RotatedPillarBlock.AXIS, axis.getAxis()), 2);
+            int tallest = layout.stream().mapToInt(Column::height).max().orElse(0);
+            for (int i = 0; i < layout.size(); i++) {
+                if (layout.get(i).height() != tallest) continue;
+                var capAt = planned.get(i).above(tallest);
+                if (!canPlace(level, capAt, terrain)) continue;
+                var cap = switch (terrain) {
+                    case GRASS -> (layout == CAIRN ? Blocks.MOSSY_COBBLESTONE_SLAB : Blocks.COBBLESTONE_SLAB)
+                            .defaultBlockState();
+                    case DESERT -> slab;
+                    case SNOW -> Blocks.SPRUCE_SLAB.defaultBlockState();
+                };
+                level.setBlock(capAt, cap, 2);
+            }
+            if (terrain == Terrain.DESERT) {
+                if (layout == BROKEN_ARCH) {
+                    var capstone = start.above(3);
+                    if (canPlace(level, capstone, terrain)) {
+                        level.setBlock(capstone, Blocks.CHISELED_SANDSTONE.defaultBlockState(), 2);
+                    }
+                } else if (layout == FOUNDATION) {
+                    var pier = start.above(1);
+                    if (canPlace(level, pier, terrain)) {
+                        level.setBlock(pier, Blocks.CHISELED_SANDSTONE.defaultBlockState(), 2);
+                    }
+                }
+            }
             return true;
         }
 

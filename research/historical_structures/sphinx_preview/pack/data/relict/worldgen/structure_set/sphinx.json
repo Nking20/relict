@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "relict:sphinx",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 20,
+    "separation": 9,
+    "salt": 62901423
+  }
+}

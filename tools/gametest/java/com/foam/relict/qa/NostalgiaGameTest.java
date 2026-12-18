@@ -89,7 +89,7 @@ public final class NostalgiaGameTest {
             var wanderer = HistoricalContent.WANDERER.get().create(old);
             wanderer.setUUID(new UUID(0x9814, i));
             var offers = wanderer.getOffers();
-            test.assertTrue(offers.size() >= 7 && offers.size() <= 9, "The wanderer keeps 7–9 total offers");
+            test.assertTrue(offers.size() >= 8 && offers.size() <= 12, "The wanderer keeps 8–12 total offers");
             for (var offer : offers) {
                 var stored = offer.getResult().get(DataComponents.STORED_ENCHANTMENTS);
                 if (stored == null || stored.getLevel(nostalgia) == 0) continue;

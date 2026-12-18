@@ -26,6 +26,9 @@ public final class ModCreativeTabs {
     private static final List<String> GROUND_PLANTS = List.of(
             "dandelion", "poppy", "classic_poppy", "cyan_rose", "buttercup", "paeonia",
             "classic_brown_mushroom", "classic_red_mushroom", "old_shrub", "classic_sugar_cane", "short_grass");
+    private static final List<String> SOUVENIRS = List.of(
+            "moai", "mossy_moai", "red_hat_moai", "mini_minecart", "mini_pyramid",
+            "potato_moai", "corrupted_potato_moai", "baked_potato_moai", "golden_potato_moai");
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.relict.main"))
@@ -82,6 +85,11 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.GOLD_INGOT.get());
                 output.accept(ModItems.DIAMOND.get());
                 output.accept(ModItems.PHOTOGRAPH_FRAGMENT.get());
+                output.accept(ModItems.PAPER.get());
+                output.accept(com.foam.relict.world.PotatoIslandBlocks.POTATO_MOAI.get());
+                output.accept(com.foam.relict.world.PotatoIslandBlocks.CORRUPTED_POTATO_MOAI.get());
+                output.accept(com.foam.relict.world.PotatoIslandBlocks.BAKED_POTATO_MOAI.get());
+                output.accept(com.foam.relict.world.PotatoIslandBlocks.GOLDEN_POTATO_MOAI.get());
                 output.accept(ModItems.IRON_SWORD.get());
                 output.accept(ModItems.IRON_PICKAXE.get());
                 output.accept(ModItems.IRON_AXE.get());
@@ -171,6 +179,7 @@ public final class ModCreativeTabs {
         if (!id.getNamespace().equals(RelictMod.MODID)) return "";
         String name = id.getPath();
         if (GROUND_PLANTS.contains(name)) return "ground_plants";
+        if (SOUVENIRS.contains(name)) return "souvenirs";
         if (name.endsWith("poisonous_potato_block")) return "poisonous_potato_block";
         if (name.contains("sandstone")) return "sandstone";
         if (name.contains("stone_brick")) return "stone_bricks";
@@ -186,6 +195,7 @@ public final class ModCreativeTabs {
         if (family.isEmpty()) return 0;
         String name = BuiltInRegistries.ITEM.getKey(item).getPath();
         if (family.equals("ground_plants")) return GROUND_PLANTS.indexOf(name);
+        if (family.equals("souvenirs")) return SOUVENIRS.indexOf(name);
         if (family.equals("poisonous_potato_block")) {
             return switch (name) {
                 case "compressed_poisonous_potato_block" -> 1;
@@ -222,7 +232,8 @@ public final class ModCreativeTabs {
         if (photoOrder(item) >= 0) return -1;
         String family = blockFamily(item);
         if (family.equals("ground_plants")) return 3;
-        if (!family.isEmpty()) return family.equals("sandstone") || family.equals("stone_bricks") || family.equals("poisonous_potato_block") ? 0 : 1;
+        if (!family.isEmpty()) return family.equals("sandstone") || family.equals("stone_bricks")
+                || family.equals("souvenirs") || family.equals("poisonous_potato_block") ? 0 : 1;
         if(item instanceof net.minecraft.world.item.SpawnEggItem)return 10;
         if(item instanceof net.minecraft.world.item.ArmorItem)return 8;
         if(item instanceof net.minecraft.world.item.DiggerItem||item instanceof net.minecraft.world.item.SwordItem||name.contains("bow"))return 7;

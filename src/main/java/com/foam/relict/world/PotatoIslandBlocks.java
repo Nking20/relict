@@ -2,6 +2,7 @@ package com.foam.relict.world;
 
 import com.foam.relict.registry.ModItems;
 import com.foam.relict.RelictMod;
+import com.foam.relict.prim.SouvenirBlock;
 import com.foam.relict.registry.ModCreativeTabs;
 import com.foam.relict.block.OldCrops;
 import com.foam.relict.potato.PotatoMobs;
@@ -77,6 +78,14 @@ public final class PotatoIslandBlocks {
     public static final DeferredBlock<Block> LIME_PEELS = peel("lime_potato_peels_block");
     public static final DeferredBlock<Block> VICIOUS = BLOCKS.registerBlock("vicious_potato",
             ViciousPotato::new, BlockBehaviour.Properties.ofFullCopy(Blocks.PUMPKIN).randomTicks());
+    public static final DeferredBlock<SouvenirBlock> POTATO_MOAI = BLOCKS.registerBlock("potato_moai",
+            SouvenirBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).noOcclusion());
+    public static final DeferredBlock<SouvenirBlock> CORRUPTED_POTATO_MOAI = BLOCKS.registerBlock("corrupted_potato_moai",
+            SouvenirBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).noOcclusion());
+    public static final DeferredBlock<SouvenirBlock> BAKED_POTATO_MOAI = BLOCKS.registerBlock("baked_potato_moai",
+            SouvenirBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).noOcclusion());
+    public static final DeferredBlock<SouvenirBlock> GOLDEN_POTATO_MOAI = BLOCKS.registerBlock("golden_potato_moai",
+            SouvenirBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).noOcclusion());
 
     private static DeferredBlock<Block> peel(String id) {
         return BLOCKS.registerSimpleBlock(id, BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA));
@@ -84,7 +93,8 @@ public final class PotatoIslandBlocks {
 
     static {
         for (var block : List.of(POTONE, TERRE, PEELGRASS, CORRUPTED, STEM, LEAVES, SPROUTS, ROOTS, BRICKS,
-                GRAVTATER, PATH, FARMLAND, GRAY_PEELS, GREEN_PEELS, LIME_PEELS, VICIOUS)) {
+                GRAVTATER, PATH, FARMLAND, GRAY_PEELS, GREEN_PEELS, LIME_PEELS, VICIOUS, POTATO_MOAI,
+                CORRUPTED_POTATO_MOAI, BAKED_POTATO_MOAI, GOLDEN_POTATO_MOAI)) {
             ITEMS.registerSimpleBlockItem(block);
         }
     }

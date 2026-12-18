@@ -143,9 +143,9 @@ public final class TechnicalDisplaysGameTest {
             var wanderer = HistoricalContent.WANDERER.get().create(level);
             wanderer.setUUID(new UUID(0x68343D29L, index * 246871L));
             var offers = wanderer.getOffers();
-            test.assertTrue(offers.size() >= 7 && offers.size() <= 9
+            test.assertTrue(offers.size() >= 8 && offers.size() <= 12
                     && offers.stream().map(offer -> offer.getResult().getItem()).distinct().count() == offers.size(),
-                    "A wanderer rolls seven to nine distinct products");
+                    "A wanderer rolls eight to twelve distinct products");
             offers.forEach(offer -> found.add(offer.getResult().getItem()));
         }
         test.assertTrue(found.containsAll(expected) && found.contains(ModItems.PHOTOGRAPH_FRAGMENT.get()),

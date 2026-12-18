@@ -7,6 +7,7 @@ import com.foam.relict.history.TechnicalRelics;
 import com.foam.relict.potato.LashingPotatoHook;
 import com.foam.relict.potato.PotatoAdventure;
 import com.foam.relict.potato.PotatoMaterials;
+import com.foam.relict.prim.PrimContent;
 import com.foam.relict.registry.ModBlocks;
 import com.foam.relict.world.OldWorldKeys;
 import java.util.ArrayList;
@@ -44,26 +45,40 @@ public final class WandererGameTest {
     public static void travelSuppliesAndOrePrices(GameTestHelper test) {
         var ores = java.util.Map.of(ModBlocks.COAL_ORE.get().asItem(), 4, ModBlocks.IRON_ORE.get().asItem(), 3,
                 ModBlocks.REDSTONE_ORE.get().asItem(), 2, ModBlocks.LAPIS_ORE.get().asItem(), 2);
+        var modelItems = java.util.Set.of(PrimContent.MOAI.get().asItem(), PrimContent.MOSSY_MOAI.get().asItem(),
+                PrimContent.RED_HAT_MOAI.get().asItem(), PrimContent.MINI_MINECART.get().asItem(),
+                PrimContent.MINI_PYRAMID.get().asItem());
+        var seenModels = new java.util.HashSet<net.minecraft.world.item.Item>();
         int books = 0;
         for (int seed = 0; seed < 64; seed++) {
             var trader = HistoricalContent.WANDERER.get().create(test.getLevel());
             trader.setUUID(new java.util.UUID(0, seed));
             var offers = trader.getOffers();
-            test.assertTrue(offers.size() >= 7 && offers.size() <= 9 && offers.stream().filter(o ->
+            test.assertTrue(offers.size() >= 8 && offers.size() <= 12 && offers.stream().filter(o ->
                     TechnicalRelics.rewardPool().contains(o.getResult().getItem())).count() == 3,
-                    "Even a book merchant keeps three relics and 7-9 slots");
+                    "Even a book merchant keeps three relics and 8-12 slots");
             test.assertTrue(offers.stream().anyMatch(o -> o.getResult().is(com.foam.relict.ecology.EcologyContent.DUST.get())
                     || o.getResult().is(com.foam.relict.registry.ModItems.PHOTOGRAPH_FRAGMENT.get())), "Travel supplies");
             int count = 0;
+            int modelCount = 0;
             for (var offer : offers) {
                 if (offer.getResult().is(net.minecraft.world.item.Items.ENCHANTED_BOOK)) books++;
+                if (modelItems.contains(offer.getResult().getItem())) {
+                    modelCount++;
+                    seenModels.add(offer.getResult().getItem());
+                    test.assertTrue(offer.getCostA().is(HistoricalContent.RUBY.get())
+                                    && offer.getCostA().getCount() >= 32 && offer.getCostA().getCount() <= 48,
+                            "Souvenir models cost 32-48 rubies");
+                }
                 var amount = ores.get(offer.getResult().getItem());
                 if (amount == null) continue;
                 count++;
                 test.assertTrue(offer.getCostA().getCount() == 1 && offer.getResult().getCount() == amount, "Ore bundle");
             }
             test.assertTrue(count >= 2 && count <= 3, "Two or three ore offers");
+            test.assertTrue(modelCount >= 1 && modelCount <= 3, "One to three souvenir models are for sale");
         }
+        test.assertTrue(seenModels.size() == 5, "Different wanderers rotate through all five souvenir models");
         test.assertTrue(books > 0 && books < 64, "Sample includes both kinds of stock");
         test.succeed();
     }
@@ -82,9 +97,9 @@ public final class WandererGameTest {
                 "Right-click opens the vanilla merchant menu with the wanderer");
         var menu = (MerchantMenu) player.containerMenu;
         var offers = wanderer.getOffers();
-        test.assertTrue(offers.size() >= 7 && offers.size() <= 9
+        test.assertTrue(offers.size() >= 8 && offers.size() <= 12
                         && offers.stream().allMatch(offer -> offer.getCostA().is(HistoricalContent.RUBY.get())),
-                "Seven to nine initial offers all use existing rubies");
+                "Eight to twelve initial offers all use existing rubies");
         test.assertTrue(offers.stream().filter(offer -> TechnicalRelics.rewardPool().contains(offer.getResult().getItem())).count() == 3,
                 "The traveler stocks three technical relics");
         var first = offers.getFirst();
@@ -108,7 +123,7 @@ public final class WandererGameTest {
         wanderer.overrideOffers(legacy);
         clone.load(wanderer.saveWithoutId(new CompoundTag()));
         var expanded = clone.getOffers();
-        test.assertTrue(expanded.size() >= 7 && expanded.size() <= 9 && expanded.getFirst().getUses() == 1
+        test.assertTrue(expanded.size() >= 8 && expanded.size() <= 12 && expanded.getFirst().getUses() == 1
                         && ItemStack.matches(first.getResult(), expanded.getFirst().getResult()),
                 "Legacy offers are expanded without replacing existing stock or uses");
         data.putLong("WandererRestock", Math.max(1, level.getGameTime() - 1));

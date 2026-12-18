@@ -70,7 +70,7 @@ public final class OldWorldStartGameTest {
                     "An unlinked old-world album builds its matching gate in the modern dimension");
             var portal = album.above();
             player.teleportTo(old, portal.getX() + .5, portal.getY(), portal.getZ() + .5, 0, 0);
-            old.getBlockState(portal).entityInside(old, portal, player);
+            enterPortal(old, portal, player);
             test.assertTrue(player.serverLevel() == overworld, "The new link takes players to the modern overworld");
 
             var bed = album.south(3);
@@ -86,12 +86,19 @@ public final class OldWorldStartGameTest {
 
             player.getCooldowns().removeCooldown(ModItems.OLD_PHOTOGRAPH.get());
             player.teleportTo(overworld, portal.getX() + .5, portal.getY(), portal.getZ() + .5, 0, 0);
-            overworld.getBlockState(portal).entityInside(overworld, portal, player);
+            enterPortal(overworld, portal, player);
             test.assertTrue(player.serverLevel() == old, "The paired album can travel back to the old world");
         } finally {
             server.getPlayerList().remove(player);
         }
         test.succeed();
+    }
+
+    private static void enterPortal(ServerLevel level, BlockPos portal, net.minecraft.server.level.ServerPlayer player) {
+        level.getBlockState(portal).entityInside(level, portal, player);
+        for (int i = 0; i < OldWorldTeleporter.PORTAL_WAIT_TICKS; i++) {
+            OldWorldTeleporter.tick(new net.neoforged.neoforge.event.tick.PlayerTickEvent.Post(player));
+        }
     }
 
     private static void prepareGateFixture(ServerLevel level, BlockPos center) {

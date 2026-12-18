@@ -3,6 +3,7 @@ package com.foam.relict.historical;
 import com.foam.relict.ecology.EcologyContent;
 import com.foam.relict.history.TechnicalRelics;
 import com.foam.relict.item.Nostalgia;
+import com.foam.relict.prim.PrimContent;
 import com.foam.relict.registry.ModBlocks;
 import com.foam.relict.registry.ModItems;
 import java.util.ArrayList;
@@ -136,16 +137,33 @@ public final class RelictWanderer extends HistoricalMobs.Human implements Mercha
             int amount = item == ModItems.ANCESTRAL_COAL.get() ? 6 : 2 + range.nextInt(3);
             list.add(sale(1, new ItemStack(item, amount), 4));
         }
+        var models = new ArrayList<>(List.of(PrimContent.MOAI.get().asItem(), PrimContent.MOSSY_MOAI.get().asItem(),
+                PrimContent.RED_HAT_MOAI.get().asItem(), PrimContent.MINI_MINECART.get().asItem(),
+                PrimContent.MINI_PYRAMID.get().asItem()));
+        int modelCount = 1 + range.nextInt(Math.min(3, models.size()));
+        while (modelCount-- > 0) {
+            var model = models.remove(range.nextInt(models.size()));
+            list.add(sale(32 + range.nextInt(17), new ItemStack(model), 1));
+        }
         return list;
     }
 
     private void expandSavedOffers(MerchantOffers saved) {
-        if (saved.size() >= MIN_OFFERS) return;
         var candidates = createOffers();
+        boolean legacyComplete = saved.size() >= MIN_OFFERS;
         for (var candidate : candidates) {
-            if (saved.size() == candidates.size()) break;
+            if (legacyComplete && !isModel(candidate.getResult())) continue;
             if (saved.stream().noneMatch(offer -> offer.getResult().is(candidate.getResult().getItem()))) saved.add(candidate);
         }
+    }
+
+    private static boolean isModel(ItemStack stack) {
+        var item = stack.getItem();
+        return item == PrimContent.MOAI.get().asItem()
+                || item == PrimContent.MOSSY_MOAI.get().asItem()
+                || item == PrimContent.RED_HAT_MOAI.get().asItem()
+                || item == PrimContent.MINI_MINECART.get().asItem()
+                || item == PrimContent.MINI_PYRAMID.get().asItem();
     }
 
     private static MerchantOffer sale(int ruby, ItemStack output, int maxUses) {

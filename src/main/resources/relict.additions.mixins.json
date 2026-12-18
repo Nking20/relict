@@ -4,6 +4,6 @@
   "package": "com.foam.relict.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["BeeNectarAccessor", "MiningLootMergeMixin", "MelonGolemSnowMixin", "SpawnStateAccessor", "NaturalSpawnerMixin", "MobCategoryMixin", "HumanNpcSaveMixin", "ProjectileWeaponItemMixin", "PotatoVillagerMigrationMixin", "PotatoVillagerOffersMixin", "OldWorldStartMixin", "ClassicSpongeFlowMixin", "ClassicSpongeBucketMixin", "ClassicSpongeLevelMixin", "GlovePassengerMixin", "GloveBeeMovementMixin", "BoatSubmersionAccessor", "WandWindChargeMixin", "NostalgiaPlayerMixin", "NostalgiaItemStackMixin", "NostalgiaDamageMixin"],
-  "client": ["BlueMoonMixin", "CreatorCapeMixin", "PotatoCloudColorMixin", "PotatoBodyTextureMixin", "PotatoSheepFurMixin", "PotatoVillagerLayersMixin", "GlovePigRendererMixin"],
+  "client": ["BlueMoonMixin", "CreatorCapeMixin", "PotatoCloudColorMixin", "PotatoBodyTextureMixin", "PotatoSheepFurMixin", "PotatoVillagerLayersMixin", "GlovePigRendererMixin", "AlbumPortalOverlayMixin"],
   "injectors": {"defaultRequire": 1}
 }
