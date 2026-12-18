@@ -534,3 +534,8 @@
 - 马铃薯相关模型统一使用随模组内置的 Relict 纹理。全量核对源码模型的 Relict 贴图路径（含 atlas 别名）及音效文件，未发现缺失引用。
 - 普通 jar 与 exportLocalJar 均直接使用内置资源，开发客户端无需额外的历史资源包。常规资源处理保留关键纹理缺失检查，preparePrimHistoricalPack 仍可单独运行供历史资源考据。
 - 两种 JAR 离线构建通过，逐个比对 321 个资源均正确。完整贴图现场显示待客户端试玩。模组版本保持 0.4.8。
+
+## 版本 79 · 2026-12-18 23:00（北京时间）
+
+- 将 v76 独立数据包的原创大型狮身人面像正式内置到模组，注册 relict:sphinx 结构、模板及结构集。旧世界沙漠新区块可自然生成，支持 /locate structure relict:sphinx 与 /place template relict:sphinx。
+- 普通 JAR 和 exportLocalJar 离线构建通过，三个正式资源与已通过试放 GameTest 的 v76 试玩包逐一比对一致。自然生成分布及客户端画面待试玩。模组版本保持 0.4.8。

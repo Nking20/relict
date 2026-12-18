@@ -1,0 +1,11 @@
+{
+  "type": "relict:tutorial_ruin",
+  "template": "relict:sphinx",
+  "site": "woods",
+  "biomes": [
+    "relict:old_desert"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}
