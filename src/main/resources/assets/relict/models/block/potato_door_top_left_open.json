@@ -1,8 +1,1 @@
-{
-  "parent": "minecraft:block/door_top_left_open",
-  "textures": {
-    "bottom": "relict:block/old_oak_door_bottom",
-    "top": "relict:block/old_oak_door_top"
-  },
-  "render_type": "minecraft:cutout"
-}
+{"parent": "minecraft:block/door_top_left_open", "textures": {"bottom": "relict:block/potato_island/potato_door_bottom", "top": "relict:block/potato_island/potato_door_top"}, "render_type": "minecraft:cutout"}

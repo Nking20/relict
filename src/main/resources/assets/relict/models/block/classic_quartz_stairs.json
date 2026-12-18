@@ -1,8 +1,1 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "minecraft:block/quartz_block_top",
-    "side": "minecraft:block/quartz_block_side",
-    "top": "minecraft:block/quartz_block_top"
-  }
-}
+{"parent": "minecraft:block/stairs", "textures": {"bottom": "relict:block/classic_quartz_block_top", "side": "relict:block/classic_quartz_block_side", "top": "relict:block/classic_quartz_block_top"}}

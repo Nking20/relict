@@ -1,7 +1,1 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "end": "minecraft:block/chiseled_quartz_block_top",
-    "side": "minecraft:block/chiseled_quartz_block"
-  }
-}
+{"parent": "minecraft:block/cube_column", "textures": {"end": "relict:block/classic_chiseled_quartz_block_top", "side": "relict:block/classic_chiseled_quartz_block"}}

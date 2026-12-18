@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "minecraft:item/honeycomb"
-  }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "relict:item/crystallized_honey"}}

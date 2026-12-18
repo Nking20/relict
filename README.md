@@ -27,4 +27,6 @@ E:\temurin-21\bin\java.exe -classpath gradle\wrapper\gradle-wrapper.jar org.grad
 
 ## 注意
 
-当前贴图是原创占位旧风格贴图，未使用 Mojang 旧版本原始贴图。
+项目使用 NeoForge 1.21.1 和 Java 21。当前完整贴图、模型、音效及其动画配置均保存在 `src/main/resources/assets/relict` 中，普通 `jar`、`build`、`runClient` 及 `exportLocalJar` 均使用这套资源。
+
+`preparePrimHistoricalPack` 用于历史资源考据和重新提取。克隆仓库后可直接使用 Gradle wrapper 构建或启动开发客户端。

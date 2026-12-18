@@ -167,66 +167,106 @@
     "subtitle": "subtitles.relict.entity.iceologer.celebrate"
   },
   "entity.megaspud.idle": {
-    "subtitle": "subtitles.relict.entity.megaspud.idle",
+    "replace": true,
     "sounds": [
       {
-        "name": "minecraft:entity.slime.squish",
-        "type": "event"
+        "name": "relict:potato_adventure/entity/megaspud/idle1"
+      },
+      {
+        "name": "relict:potato_adventure/entity/megaspud/idle2"
+      },
+      {
+        "name": "relict:potato_adventure/entity/megaspud/idle3"
+      },
+      {
+        "name": "relict:potato_adventure/entity/megaspud/idle4"
       }
-    ]
+    ],
+    "subtitle": "subtitles.relict.entity.megaspud.idle"
   },
   "entity.megaspud.hurt": {
-    "subtitle": "subtitles.relict.entity.megaspud.hurt",
+    "replace": true,
     "sounds": [
       {
-        "name": "minecraft:entity.slime.hurt",
-        "type": "event"
+        "name": "relict:potato_adventure/entity/megaspud/hurt1"
+      },
+      {
+        "name": "relict:potato_adventure/entity/megaspud/hurt2"
+      },
+      {
+        "name": "relict:potato_adventure/entity/megaspud/hurt3"
+      },
+      {
+        "name": "relict:potato_adventure/entity/megaspud/hurt4"
       }
-    ]
+    ],
+    "subtitle": "subtitles.relict.entity.megaspud.hurt"
   },
   "entity.megaspud.death": {
-    "subtitle": "subtitles.relict.entity.megaspud.death",
+    "replace": true,
     "sounds": [
       {
-        "name": "minecraft:entity.slime.death",
-        "type": "event"
+        "name": "relict:potato_adventure/entity/megaspud/death"
       }
-    ]
+    ],
+    "subtitle": "subtitles.relict.entity.megaspud.death"
   },
   "entity.megaspud.summon": {
-    "subtitle": "subtitles.relict.entity.megaspud.summon",
+    "replace": true,
     "sounds": [
       {
-        "name": "minecraft:entity.evoker.prepare_summon",
-        "type": "event"
+        "name": "relict:potato_adventure/entity/megaspud/summon"
       }
-    ]
+    ],
+    "subtitle": "subtitles.relict.entity.megaspud.summon"
   },
   "entity.megaspud.fireball": {
-    "subtitle": "subtitles.relict.entity.megaspud.fireball",
+    "replace": true,
     "sounds": [
       {
-        "name": "minecraft:entity.blaze.shoot",
-        "type": "event"
+        "name": "relict:potato_adventure/entity/megaspud/fireball"
       }
-    ]
+    ],
+    "subtitle": "subtitles.relict.entity.megaspud.fireball"
   },
   "entity.toxifin.ambient": {
-    "subtitle": "subtitles.relict.entity.toxifin.ambient",
+    "replace": true,
     "sounds": [
       {
-        "name": "minecraft:entity.guardian.ambient",
-        "type": "event"
+        "name": "relict:potato_adventure/entity/toxifin/ambient1",
+        "volume": 0.1
+      },
+      {
+        "name": "relict:potato_adventure/entity/toxifin/ambient2",
+        "volume": 0.1
+      },
+      {
+        "name": "relict:potato_adventure/entity/toxifin/ambient3",
+        "volume": 0.1
+      },
+      {
+        "name": "relict:potato_adventure/entity/toxifin/ambient4",
+        "volume": 0.1
       }
-    ]
+    ],
+    "subtitle": "subtitles.relict.entity.toxifin.ambient"
   },
   "entity.plaguewhale.ambient": {
-    "subtitle": "subtitles.relict.entity.plaguewhale.ambient",
+    "replace": true,
     "sounds": [
       {
-        "name": "minecraft:entity.elder_guardian.ambient",
-        "type": "event"
+        "name": "relict:potato_adventure/entity/plaguewhale/elder_idle1"
+      },
+      {
+        "name": "relict:potato_adventure/entity/plaguewhale/elder_idle2"
+      },
+      {
+        "name": "relict:potato_adventure/entity/plaguewhale/elder_idle3"
+      },
+      {
+        "name": "relict:potato_adventure/entity/plaguewhale/elder_idle4"
       }
-    ]
+    ],
+    "subtitle": "subtitles.relict.entity.plaguewhale.ambient"
   }
 }

@@ -1,7 +1,1 @@
-{
-  "parent": "minecraft:block/leaves",
-  "render_type": "minecraft:cutout_mipped",
-  "textures": {
-    "all": "minecraft:block/spruce_leaves"
-  }
-}
+{"parent": "minecraft:block/leaves", "render_type": "minecraft:cutout_mipped", "textures": {"all": "relict:block/classic_spruce_leaves"}}

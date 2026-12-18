@@ -1,7 +1,1 @@
-{
-  "parent": "minecraft:block/cross",
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "cross": "minecraft:block/poppy"
-  }
-}
+{"parent": "minecraft:block/cross", "render_type": "minecraft:cutout", "textures": {"cross": "relict:block/classic_poppy"}}

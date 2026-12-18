@@ -1,7 +1,1 @@
-{
-  "parent": "minecraft:block/cross",
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "cross": "minecraft:block/brown_mushroom"
-  }
-}
+{"parent": "minecraft:block/cross", "render_type": "minecraft:cutout", "textures": {"cross": "relict:block/classic_brown_mushroom"}}

@@ -20,7 +20,6 @@ base {
 }
 
 def jungleGameTest = providers.gradleProperty('primJungleGameTest').isPresent()
-def useHistoricalPack = !providers.gradleProperty('primNoHistoricalPack').isPresent()
 def tutorialRuinsGameTest = providers.gradleProperty('relictTutorialRuinsTest').isPresent()
 def tutorialRuinsSource = file('research/historical_structures/adapted')
 def tutorialRuinsPack = layout.buildDirectory.dir('relict-local/tutorial-ruins')
@@ -65,9 +64,6 @@ neoForge {
         client {
             client()
             systemProperty 'relict.devTutorialRuinsPack', tutorialRuinsPack.get().asFile.absolutePath
-            if (useHistoricalPack) {
-                systemProperty 'relict.devHistoricalPack', localHistoricalPack.get().asFile.absolutePath
-            }
             if (providers.gradleProperty('primQaDir').isPresent()) {
                 gameDirectory = file(providers.gradleProperty('primQaDir').get())
                 def qaWorld = providers.gradleProperty('primQaWorld')
@@ -124,10 +120,6 @@ if (jungleGameTest && tutorialRuinsGameTest) {
     tasks.named('runJungleTest').configure { dependsOn prepareTutorialRuins }
 }
 
-if (useHistoricalPack) {
-    tasks.named('runClient').configure { dependsOn prepareHistoricalPack }
-}
-
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 var replaceProperties = [
@@ -147,6 +139,22 @@ var replaceProperties = [
 processResources {
     filteringCharset = 'UTF-8'
     inputs.properties replaceProperties
+    doFirst {
+        def requiredArt = [
+            'item/potato_peeler.png',
+            'item/amber_gem.png',
+            'item/lashing_potato.png',
+            'block/potato_island/potone_copper_ore.png',
+            'block/classic_poppy.png',
+            'block/wax_block.png',
+            'item/crystallized_honey.png',
+            'item/springstep_boots.png'
+        ]
+        def missing = requiredArt.findAll { !file("src/main/resources/assets/relict/textures/${it}").isFile() }
+        if (!missing.isEmpty()) {
+            throw new GradleException("Embedded textures are incomplete: ${missing.join(', ')}")
+        }
+    }
     filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
         expand replaceProperties
     }
@@ -166,34 +174,10 @@ baseModJar.configure {
         doFirst { throw new GradleException('Build the mod JAR without -PprimJungleGameTest to exclude test fixtures.') }
     }
 }
-def soundDefinitionsPath = 'assets/relict/sounds.json'
-def combinedSounds = layout.buildDirectory.file('prim-local/embedded/sounds.json')
-def mergeHistoricalSounds = tasks.register('mergeLocalHistoricalSounds') {
-    dependsOn baseModJar, prepareHistoricalPack
-    inputs.file(baseModJar.flatMap { it.archiveFile })
-    inputs.file(localHistoricalPack)
-    outputs.file(combinedSounds)
-
-    doLast {
-        def parser = new groovy.json.JsonSlurper()
-        def events = new java.util.zip.ZipFile(baseModJar.get().archiveFile.get().asFile).withCloseable { jar ->
-            jar.getInputStream(jar.getEntry(soundDefinitionsPath)).withCloseable { parser.parse(it, 'UTF-8') }
-        }
-        new java.util.zip.ZipFile(localHistoricalPack.get().asFile).withCloseable { pack ->
-            def override = pack.getEntry(soundDefinitionsPath)
-            if (override != null) {
-                pack.getInputStream(override).withCloseable { events.putAll(parser.parse(it, 'UTF-8')) }
-            }
-        }
-        def output = combinedSounds.get().asFile
-        output.parentFile.mkdirs()
-        output.setText(groovy.json.JsonOutput.toJson(events), 'UTF-8')
-    }
-}
 tasks.register('exportLocalJar', Zip) {
     group = 'build'
-    description = 'Builds a self-contained mod JAR with all assets from the local historical resource pack.'
-    dependsOn mergeHistoricalSounds, prepareTutorialRuins
+    description = 'Builds a self-contained mod JAR with embedded assets and the tutorial ruins.'
+    dependsOn baseModJar, prepareTutorialRuins
     archiveBaseName = project.mod_id
     archiveVersion = project.version.toString()
     archiveClassifier = 'local'
@@ -201,47 +185,14 @@ tasks.register('exportLocalJar', Zip) {
     destinationDirectory = layout.buildDirectory.dir('local-export')
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 
-    def historicalPaths = new HashSet<String>([soundDefinitionsPath])
-    from({ zipTree(localHistoricalPack.get().asFile) }) {
-        include 'assets/**'
-        exclude soundDefinitionsPath
-    }
-    from(combinedSounds) {
-        into 'assets/relict'
-    }
     from(tutorialRuinsPack) {
         include 'data/**'
     }
-    from({ zipTree(baseModJar.get().archiveFile.get().asFile) }) {
-        eachFile { entry ->
-            if (historicalPaths.contains(entry.path)) entry.exclude()
-        }
-    }
+    from({ zipTree(baseModJar.get().archiveFile.get().asFile) })
 
     doFirst {
         if (jungleGameTest) {
             throw new GradleException('Run exportLocalJar without -PprimJungleGameTest to exclude test fixtures.')
-        }
-        new java.util.zip.ZipFile(localHistoricalPack.get().asFile).withCloseable { pack ->
-            def requiredArt = [
-                'assets/relict/textures/item/potato_peeler.png',
-                'assets/relict/textures/item/amber_gem.png',
-                'assets/relict/textures/item/lashing_potato.png',
-                'assets/relict/textures/block/potato_island/potone_copper_ore.png',
-                'assets/relict/textures/block/classic_poppy.png',
-                'assets/relict/textures/block/wax_block.png',
-                'assets/relict/textures/item/crystallized_honey.png',
-                'assets/relict/textures/item/springstep_boots.png'
-            ]
-            def missing = requiredArt.findAll { pack.getEntry(it) == null }
-            if (!missing.isEmpty()) {
-                throw new GradleException("Local historical assets are incomplete: ${missing.join(', ')}")
-            }
-            pack.entries().each { entry ->
-                if (!entry.directory && entry.name.startsWith('assets/')) {
-                    historicalPaths.add(entry.name)
-                }
-            }
         }
     }
 }

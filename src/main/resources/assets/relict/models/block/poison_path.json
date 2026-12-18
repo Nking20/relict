@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:block/dirt_path",
-  "textures": {
-    "bottom": "relict:block/potato_island/terredepomme"
-  }
-}
+{"parent": "minecraft:block/dirt_path", "textures": {"bottom": "relict:block/potato_island/terredepomme", "top": "relict:block/potato_island/poison_path_top", "side": "relict:block/potato_island/poison_path_side"}}

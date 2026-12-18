@@ -1,7 +1,1 @@
-{
-  "parent": "minecraft:block/template_trapdoor_top",
-  "textures": {
-    "texture": "minecraft:block/oak_trapdoor"
-  },
-  "render_type": "minecraft:cutout"
-}
+{"parent": "minecraft:block/template_trapdoor_top", "textures": {"texture": "relict:block/potato_island/potato_trapdoor"}, "render_type": "minecraft:cutout"}

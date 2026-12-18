@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "minecraft:item/gold_nugget"
-  }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "relict:item/amber_gem"}}

@@ -1,7 +1,1 @@
-{
-  "parent": "minecraft:block/template_farmland",
-  "textures": {
-    "dirt": "relict:block/potato_island/terredepomme",
-    "top": "minecraft:block/farmland_moist"
-  }
-}
+{"parent": "minecraft:block/template_farmland", "textures": {"dirt": "relict:block/potato_island/terredepomme", "top": "relict:block/potato_island/poison_farmland_moist"}}

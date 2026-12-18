@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "minecraft:block/iron_ore"
-  }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "relict:block/potato_island/poisonous_potato_ore"}}

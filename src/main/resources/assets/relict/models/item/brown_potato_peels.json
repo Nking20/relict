@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "minecraft:item/brown_dye"
-  }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "relict:item/brown_potato_peels"}}

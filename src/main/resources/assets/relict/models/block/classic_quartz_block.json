@@ -1,8 +1,1 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "side": "minecraft:block/quartz_block_side",
-    "top": "minecraft:block/quartz_block_top",
-    "bottom": "minecraft:block/quartz_block_bottom"
-  }
-}
+{"parent": "minecraft:block/cube_bottom_top", "textures": {"side": "relict:block/classic_quartz_block_side", "top": "relict:block/classic_quartz_block_top", "bottom": "relict:block/classic_quartz_block_bottom"}}

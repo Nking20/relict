@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "minecraft:block/white_terracotta"
-  }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "relict:block/potato_island/potato_peels_block"}}

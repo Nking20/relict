@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "minecraft:block/spruce_sapling"
-  }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "relict:block/classic_spruce_sapling"}}

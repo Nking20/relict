@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "minecraft:block/spruce_planks"
-  }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "relict:block/classic_spruce_planks"}}

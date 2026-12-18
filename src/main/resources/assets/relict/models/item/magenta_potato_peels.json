@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "minecraft:item/magenta_dye"
-  }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "relict:item/magenta_potato_peels"}}

@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "minecraft:item/spectral_arrow"
-  }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "relict:item/love_arrow"}}

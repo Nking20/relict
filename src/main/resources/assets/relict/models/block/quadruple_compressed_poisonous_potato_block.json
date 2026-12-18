@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "minecraft:block/green_concrete"
-  }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "relict:block/potato_island/quadruple_compressed_poisonous_potato_block"}}
