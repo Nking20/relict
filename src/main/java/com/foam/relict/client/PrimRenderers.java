@@ -83,7 +83,6 @@ public final class PrimRenderers {
         CreatorCape.display=p->collection=p.items().stream()
                 .map(id->net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id).getDefaultInstance()).toList();
         PhotoArchive.receive=PhotoViewer::receive;
-        com.foam.relict.world.OldWorldMap.receiver=OldWorldSurveyScreen::receive;
         CreatorCape.receive=p->{
             if(p.style()>=1 && p.style()<=CREATOR_CAPES.length) CAPES.put(p.owner(),CREATOR_CAPES[p.style()-1]);
             else CAPES.remove(p.owner());

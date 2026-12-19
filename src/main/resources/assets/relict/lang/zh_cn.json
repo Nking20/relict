@@ -25,6 +25,8 @@
   "survey.relict.brick_pyramid": "砖块金字塔",
   "survey.relict.notch_manor": "Notch 的庄园",
   "survey.relict.old_village": "旧村庄",
+  "message.relict.survey.size": "覆盖 4096 × 4096 格，每像素 32 格",
+  "message.relict.survey.marker_usage": "对已使用的相册右键：用地图的铁砧名称命名；潜行右键删除标记。",
   "message.relict.survey.bounds": "西北角：%s，%s · 4096 × 4096",
   "message.relict.survey.unbound": "在旧界打开空白地图以绑定。",
   "item.relict.old_world_map": "旧界地标地图",

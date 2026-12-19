@@ -112,10 +112,14 @@ public final class LegacyExtrasGameTest {
                             + zombie.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) + ", line of sight " + player.hasLineOfSight(zombie));
             test.assertTrue(stack.getDamageValue() == 1 && player.getCooldowns().isOnCooldown(horn),
                     "The horn uses durability and starts a cooldown");
-            for (int i = 0; i < 159; i++) player.getCooldowns().tick();
-            test.assertTrue(player.getCooldowns().isOnCooldown(horn), "Horn is still cooling down before eight seconds");
+            for (int i = 0; i < 79; i++) player.getCooldowns().tick();
+            test.assertTrue(player.getCooldowns().isOnCooldown(horn), "Horn is still cooling down at 79 ticks");
+            horn.use(level, player, InteractionHand.MAIN_HAND);
+            test.assertTrue(stack.getDamageValue() == 1, "Blocked use does not spend durability");
             player.getCooldowns().tick();
-            test.assertTrue(!player.getCooldowns().isOnCooldown(horn), "Horn can be reused after eight seconds");
+            test.assertTrue(!player.getCooldowns().isOnCooldown(horn), "Horn cooldown expires at 80 ticks");
+            horn.use(level, player, InteractionHand.MAIN_HAND);
+            test.assertTrue(stack.getDamageValue() == 2, "The horn can be used again at 80 ticks");
             zombie.discard();
             cow.discard();
             if (forced) level.setChunkForced(chunk.x, chunk.z, false);

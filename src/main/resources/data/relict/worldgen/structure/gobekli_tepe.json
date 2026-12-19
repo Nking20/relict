@@ -1,7 +1,7 @@
 {
   "type": "relict:tutorial_ruin",
   "template": "relict:gobekli_tepe",
-  "site": "woods",
+  "site": "upland_wonder",
   "foundation_layer": 2,
   "biomes": [
     "relict:old_plains",

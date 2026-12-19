@@ -272,7 +272,7 @@ public final class TutorialRuinStructure extends Structure {
     }
 
     private enum Site implements StringRepresentable {
-        WOODS("woods", 3), RIVERBANK("riverbank", 2), CELLAR("cellar", 1), SEABED("seabed", 4), HILLSIDE("hillside", 0);
+        WOODS("woods", 3), UPLAND_WONDER("upland_wonder", 3), RIVERBANK("riverbank", 2), CELLAR("cellar", 1), SEABED("seabed", 4), HILLSIDE("hillside", 0);
 
         private final String id;
         private final int maxRelief;
@@ -285,6 +285,7 @@ public final class TutorialRuinStructure extends Structure {
         boolean accepts(int ground, int sea, int height) {
             return switch (this) {
                 case WOODS -> ground >= sea + 1 && ground <= sea + 45;
+                case UPLAND_WONDER -> ground >= sea + 1 && ground <= sea + 55;
                 case RIVERBANK -> ground >= sea && ground <= sea + 12;
                 case CELLAR -> ground >= sea + 3 && ground <= sea + 32;
                 case SEABED -> ground >= 10 && ground + height + 1 <= sea;

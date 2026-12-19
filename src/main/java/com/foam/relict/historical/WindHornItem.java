@@ -44,7 +44,7 @@ final class WindHornItem extends Item {
             server.sendParticles(ParticleTypes.CLOUD, position.x, position.y + .7, position.z, 18, .8, .15, .8, .12);
             server.playSound(null, player.blockPosition(), SoundEvents.GOAT_HORN_SOUND_VARIANTS.getFirst().value(),
                     SoundSource.PLAYERS, .8F, .8F);
-            player.getCooldowns().addCooldown(this, 20 * 8);
+            player.getCooldowns().addCooldown(this, 80);
             stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);

@@ -112,6 +112,8 @@ public final class OldWorldBiomeSource extends BiomeSource {
     @Override public Holder<Biome> getNoiseBiome(int x,int y,int z,Climate.Sampler ignored){
         int bx=(x<<2)+2,bz=(z<<2)+2;
         var state=seeded;
+        // Continuous biome footprint; existing chunks retain their recorded biome palette.
+        if (eternalNight.isPresent() && EternalNight.region(state.seed,bx,bz)) return eternalNight.get();
         if(!potatoBiomes.isEmpty()){
             var kind=state.potato.sample(bx,bz).kind();
             if(kind!=null)return potatoBiomes.get(kind.ordinal());
@@ -121,7 +123,6 @@ public final class OldWorldBiomeSource extends BiomeSource {
         int id = state.biomeAt(bx, bz);
         // A coherent climate overlay on legacy forest. It does not touch the terrain density
         // mapping or the eight indices serialized by older versions of PRIM.
-        if ((id==1 || id==4) && eternalNight.isPresent() && EternalNight.region(state.seed,bx,bz)) return eternalNight.get();
         if(id==4){
             if(biomes.size()>=9 && state.rainforestAt(bx,bz))id=8;
             else if(biomes.size()==10 && state.jungleAt(bx,bz))id=9;

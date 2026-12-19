@@ -1,7 +1,7 @@
 {
   "type": "relict:tutorial_ruin",
   "template": "relict:tiwanaku_sun_gate",
-  "site": "woods",
+  "site": "upland_wonder",
   "foundation_layer": 0,
   "biomes": [
     "relict:old_mountains",

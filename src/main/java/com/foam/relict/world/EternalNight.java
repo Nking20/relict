@@ -3,7 +3,6 @@ package com.foam.relict.world;
 import com.foam.relict.RelictMod;
 import java.util.Map;
 import java.util.WeakHashMap;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -27,13 +26,17 @@ public final class EternalNight {
     private EternalNight(){}
 
     public static boolean region(long seed,int x,int z) {
-        if(Math.abs(x)<768&&Math.abs(z)<768)return false;
-        int cell=768;
-        long key=net.minecraft.util.Mth.getSeed(Math.floorDiv(x,cell),41,Math.floorDiv(z,cell))^Long.rotateLeft(seed,15);
+        int cell=1024;
+        int cellX=Math.floorDiv(x,cell),cellZ=Math.floorDiv(z,cell);
+        long key=net.minecraft.util.Mth.getSeed(cellX,41,cellZ)^Long.rotateLeft(seed,15);
         key=(key^(key>>>30))*0xbf58476d1ce4e5b9L;
         if(Math.floorMod(key,8)!=0)return false;
-        int dx=Math.floorMod(x,cell)-384,dz=Math.floorMod(z,cell)-384;
-        int radius=124+Math.floorMod(key>>>17,65);
+        int dx=Math.floorMod(x,cell)-512,dz=Math.floorMod(z,cell)-512;
+        int radius=256+Math.floorMod(key>>>17,65);
+        // Reject an entire candidate that intersects the protected spawn square.
+        long spawnX=Math.max(0,Math.abs((long)cellX*cell+512)-768);
+        long spawnZ=Math.max(0,Math.abs((long)cellZ*cell+512)-768);
+        if(spawnX*spawnX+spawnZ*spawnZ<(long)radius*radius)return false;
         return dx*dx+dz*dz<radius*radius;
     }
 
@@ -44,16 +47,19 @@ public final class EternalNight {
 
     public static boolean inside(net.minecraft.world.level.Level level,Vec3 pos) {
         if(!level.dimension().equals(OldWorldKeys.OLD_WORLD))return false;
-        if(!(level instanceof ServerLevel server))return level.getBiome(BlockPos.containing(pos.x,64,pos.z)).is(BIOME);
-        var source=server.getChunkSource();
-        int x=net.minecraft.util.Mth.floor(pos.x),z=net.minecraft.util.Mth.floor(pos.z);
-        int qx=QuartPos.fromBlock(x),qz=QuartPos.fromBlock(z);
-        var chunk=source.getChunkNow(x>>4,z>>4);
-        // Existing chunks keep their saved biome, so an upgrade cannot create invisible borders there.
-        return (chunk!=null?chunk.getNoiseBiome(qx,16,qz):
-                source.getGenerator().getBiomeSource().getNoiseBiome(qx,16,qz,source.randomState().sampler())).is(BIOME);
+        return Boolean.TRUE.equals(column(level,QuartPos.fromBlock(net.minecraft.util.Mth.floor(pos.x)),
+                QuartPos.fromBlock(net.minecraft.util.Mth.floor(pos.z))));
     }
 
+    /** Null on a client missing this chunk. Never invent a visible edge against unloaded data. */
+    public static Boolean column(net.minecraft.world.level.Level level,int qx,int qz) {
+        if(!level.dimension().equals(OldWorldKeys.OLD_WORLD))return false;
+        var chunk=level.getChunkSource().getChunkNow(qx>>2,qz>>2);
+        if(chunk!=null)return chunk.getNoiseBiome(qx,16,qz).is(BIOME);
+        if(!(level instanceof ServerLevel server))return null;
+        var source=server.getChunkSource();
+        return source.getGenerator().getBiomeSource().getNoiseBiome(qx,16,qz,source.randomState().sampler()).is(BIOME);
+    }
     public static boolean allowsPortalTravel(ServerLevel from,Vec3 source,ServerLevel to,Vec3 target) {
         if(from==to)return permitsMovement(from,source,target);
         return (open(from.getDayTime())||!inside(from,source))&&(open(to.getDayTime())||!inside(to,target));

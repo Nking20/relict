@@ -25,13 +25,16 @@ public final class HistoricWondersGameTest {
             var grid=(net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement)set.placement();
             var source=old.getChunkSource();
             var gen=source.getGenerator();
-            boolean found=false;
+            int samples=0;
             outer:for(int r=0;r<=40;r++)for(int x=-r;x<=r;x++)for(int z=-r;z<=r;z++){
                 if(Math.max(Math.abs(x),Math.abs(z))!=r)continue;
                 var cp=grid.getPotentialStructureChunk(old.getSeed(),x*grid.spacing(),z*grid.spacing());
                 var start=structure.generate(registries,gen,gen.getBiomeSource(),source.randomState(),
                         old.getStructureManager(),old.getSeed(),cp,0,old,structure.biomes()::contains);
                 if(!start.isValid())continue;
+                samples++;
+                if(samples == 3)break outer;
+                if(samples > 1)continue;
                 var target=old.getChunk(cp.x,cp.z);
                 target.setStartForStructure(structure,start);
                 old.onStructureStartsAvailable(target);
@@ -57,10 +60,8 @@ public final class HistoricWondersGameTest {
                             .filter(pos -> old.getBlockState(pos).is(souvenir)).count();
                     test.assertTrue(count == 1, "One corresponding miniature per " + name + ", got " + count);
                 }
-                found=true;
-                break outer;
             }
-            test.assertTrue(found,"No candidate for "+name);
+            test.assertTrue(samples == 3,"Expected three legal candidates for "+name+", got "+samples);
         }
         test.succeed();
     }

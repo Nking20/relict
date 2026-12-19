@@ -25,6 +25,8 @@
   "survey.relict.brick_pyramid": "Brick Pyramid",
   "survey.relict.notch_manor": "Notch Manor",
   "survey.relict.old_village": "Old Village",
+  "message.relict.survey.size": "4096 × 4096 blocks · 32 blocks per pixel",
+  "message.relict.survey.marker_usage": "Used album: right-click to label with the map’s anvil name; sneak-right-click to remove.",
   "message.relict.survey.bounds": "NW corner: %s, %s · 4096 × 4096",
   "message.relict.survey.unbound": "Open a blank survey in the Old World to bind it.",
   "item.relict.old_world_map": "Old World Survey",

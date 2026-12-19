@@ -36,6 +36,7 @@ public final class ModCreativeTabs {
             .displayItems((parameters, output) -> {
                 output.accept(ModItems.OLD_PHOTOGRAPH.get());
                 output.accept(ModItems.OLD_ALBUM.get());
+                output.accept(ModItems.OLD_WORLD_MAP.get());
                 output.accept(ModItems.MINE_SPRITE_SPAWN_EGG.get());
                 output.accept(ModItems.OLD_COW_SPAWN_EGG.get());
                 output.accept(ModItems.OLD_PIG_SPAWN_EGG.get());

@@ -42,7 +42,9 @@ public class RelictMod {
         com.foam.relict.history.TechnicalRelics.register(modBus);
         com.foam.relict.history.History020Mobs.register(modBus);
         ModItems.register(modBus);
-        modBus.addListener(com.foam.relict.world.OldWorldMap::register);
+        com.foam.relict.world.OldWorldMap.register(modBus);
+        NeoForge.EVENT_BUS.addListener(com.foam.relict.world.OldWorldMap::onFrameJoin);
+        NeoForge.EVENT_BUS.addListener(com.foam.relict.world.OldWorldMap::onFrameInteract);
         com.foam.relict.ecology.EcologyContent.register(modBus);
         ModEntities.register(modBus);
         modBus.addListener(ModEntities::registerAttributes);

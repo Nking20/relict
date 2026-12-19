@@ -1,5 +1,5 @@
 """Generate original Relict landmark layouts and souvenir geometry (no asset downloads)."""
-import gzip, json, math, struct
+import argparse, gzip, json, math, struct
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]/'src/main/resources'
 DATA=ROOT/'data/relict'
@@ -94,14 +94,19 @@ def obelisk():
     s.put(4,10,4,'relict:classic_chiseled_sandstone');s.put(4,11,4,'relict:classic_sandstone_slab')
     s.put(6,2,5,'relict:mini_obelisk')
     return s
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--placement-only", action="store_true", help="Keep the checked-in NBTs and model assets untouched")
+placement_only = parser.parse_args().placement_only
+
 for name,site,biomes,spacing,separation,salt,foundation in [
- ('gobekli_tepe',gobekli(),['old_plains','old_mountains'],26,11,81127831,2),
- ('tiwanaku_sun_gate',sunlight(),['old_mountains','old_plains'],24,10,81127853,0),
- ('stonehenge',henge(),['old_plains'],30,12,81127861,0),
- ('obelisk',obelisk(),['old_desert'],21,9,81127877,0)]:
-    site.save(name)
+ ('gobekli_tepe',gobekli(),['old_plains','old_mountains'],23,10,81127831,2),
+ ('tiwanaku_sun_gate',sunlight(),['old_mountains','old_plains'],21,9,81127853,0),
+ ('stonehenge',henge(),['old_plains'],26,11,81127861,0),
+ ('obelisk',obelisk(),['old_desert'],19,8,81127877,0)]:
+    if not placement_only:
+        site.save(name)
     js(DATA/'worldgen/structure'/f'{name}.json',dict(type='relict:tutorial_ruin',
-       template=f'relict:{name}',site='woods',foundation_layer=foundation,biomes=['relict:'+x for x in biomes],
+       template=f'relict:{name}',site='upland_wonder' if 'old_mountains' in biomes else 'woods',foundation_layer=foundation,biomes=['relict:'+x for x in biomes],
        step='surface_structures',spawn_overrides={},terrain_adaptation='none'))
     js(DATA/'worldgen/structure_set'/f'{name}.json',dict(structures=[dict(structure='relict:'+name,weight=1)],
        placement=dict(type='minecraft:random_spread',spacing=spacing,separation=separation,salt=salt)))
@@ -110,7 +115,7 @@ MODEL_BOXES={
  'mini_stonehenge':[(2,0,2,14,1,14),(3,1,3,5,6,5),(7,1,2,9,6,4),(11,1,3,13,6,5),
  (2,1,7,4,6,9),(12,1,7,14,6,9),(3,1,11,5,6,13),(11,1,11,13,6,13),
  (3,6,3,9,7,5),(11,6,3,13,7,9),(2,6,7,4,7,13),(6,1,6,7,7,8),(9,1,6,10,7,8),(6,7,6,10,8,8),(7,1,12,10,2,13)]}
-for name, boxes in MODEL_BOXES.items():
+for name, boxes in (() if placement_only else MODEL_BOXES.items()):
     textures={'stone':'relict:block/classic_sandstone' if name.endswith('obelisk') else 'relict:block/stone',
               'cap':'relict:block/classic_cut_sandstone' if name.endswith('obelisk') else 'relict:block/classic_stone_bricks',
               'particle':'#stone'}

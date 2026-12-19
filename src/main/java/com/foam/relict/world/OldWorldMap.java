@@ -3,15 +3,15 @@ package com.foam.relict.world;
 import com.foam.relict.RelictMod;
 import com.foam.relict.registry.ModItems;
 import java.util.*;
-import java.util.function.Consumer;
+
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.*;
 import net.minecraft.world.*;
@@ -22,10 +22,17 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
-public final class OldWorldMap extends Item {
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.bus.api.IEventBus;
+import net.minecraft.world.level.saveddata.maps.*;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.entity.decoration.ItemFrame;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+
+public final class OldWorldMap extends MapItem {
     public static final int SIZE=128, SCALE=32, WIDTH=SIZE*SCALE;
     private static final int MAX_MARKS=96;
     public static final int MAX_NAME=32;
@@ -33,7 +40,18 @@ public final class OldWorldMap extends Item {
             "classic_jungle_temple","old_stone_tower","lumber_mill","rail_depot","coast_light","moai","dolmen",
             "sphinx","shadow_lodge","human_manor","human_hamlet","human_mining_house","gobekli_tepe",
             "sun_gate","stonehenge","obelisk","tiwanaku_sun_gate");
-    public static Consumer<View> receiver=view->{};
+    private static final DeferredRegister<MapDecorationType> ICONS=DeferredRegister.create(Registries.MAP_DECORATION_TYPE,RelictMod.MODID);
+    private static final Map<String,Holder<MapDecorationType>> GLYPHS=new HashMap<>();
+    static {
+        for(String kind:List.of("moai","stonehenge","sphinx","manor","album","wonder","lodge","site"))
+            GLYPHS.put(kind,ICONS.register("survey_"+kind,()->new MapDecorationType(
+                    ResourceLocation.fromNamespaceAndPath(RelictMod.MODID,"survey_"+kind),true,-1,false,false)));
+    }
+    public static void register(IEventBus modBus){ICONS.register(modBus);}
+    private static final byte[] PALETTE={0,MapColor.WATER.getPackedId(MapColor.Brightness.NORMAL),
+            MapColor.SAND.getPackedId(MapColor.Brightness.HIGH),MapColor.SNOW.getPackedId(MapColor.Brightness.NORMAL),
+            MapColor.PLANT.getPackedId(MapColor.Brightness.LOW),MapColor.COLOR_PURPLE.getPackedId(MapColor.Brightness.LOWEST),
+            MapColor.STONE.getPackedId(MapColor.Brightness.NORMAL),MapColor.GRASS.getPackedId(MapColor.Brightness.NORMAL)};
     public OldWorldMap(Properties properties){super(properties);}
 
     public static int origin(int coordinate){return Math.floorDiv(coordinate,WIDTH)*WIDTH;}
@@ -43,7 +61,7 @@ public final class OldWorldMap extends Item {
         if(!stack.is(ModItems.OLD_WORLD_MAP.get()))return null;
         UUID id=surveyId(stack);
         var storage=player.server.overworld().getDataStorage();
-        if(id!=null)return storage.get(new SavedData.Factory<>(()->new Data(0,0),Data::load),"relict_survey_"+id);
+        if(id!=null)return sheet(player.serverLevel(),stack);
         if(!create||!player.serverLevel().dimension().equals(OldWorldKeys.OLD_WORLD))return null;
         id=UUID.randomUUID();
         var idForTag=id;
@@ -67,13 +85,15 @@ public final class OldWorldMap extends Item {
             var spare=player.getOffhandItem();
             if(hand==InteractionHand.MAIN_HAND&&player.isShiftKeyDown()&&spare.is(this)
                     &&!spare.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().hasUUID("Survey")){
+                display(server.serverLevel(),stack,data);
                 var copy=stack.copyWithCount(1);
                 spare.shrink(1);
                 if(spare.isEmpty())player.setItemInHand(InteractionHand.OFF_HAND,copy);
                 else if(!player.addItem(copy))player.drop(copy,false);
                 return InteractionResultHolder.consume(stack);
             }
-            sendView(server,stack,data,true);
+            if(server.serverLevel().dimension().equals(OldWorldKeys.OLD_WORLD))data.survey(server);
+            display(server.serverLevel(),stack,data);
         }
         return InteractionResultHolder.sidedSuccess(stack,level.isClientSide);
     }
@@ -84,21 +104,99 @@ public final class OldWorldMap extends Item {
         return tag.hasUUID("Survey")?tag.getUUID("Survey"):null;
     }
 
-    private static void sendView(ServerPlayer player,ItemStack stack,Data data,boolean opening){
-        boolean here=player.serverLevel().dimension().equals(OldWorldKeys.OLD_WORLD);
-        if(opening&&here)data.survey(player);
-        var custom=stack.get(DataComponents.CUSTOM_NAME);
-        PacketDistributor.sendToPlayer(player,new View(surveyId(stack),opening,custom==null?"":custom.getString(),data.x,data.z,
-                here?pixel(data.x,player.getBlockX()):Integer.MIN_VALUE,
-                here?pixel(data.z,player.getBlockZ()):Integer.MIN_VALUE,data.colors.clone(),List.copyOf(data.marks)));
+    private static Data sheet(ServerLevel level,ItemStack stack){
+        UUID id=surveyId(stack);
+        return id==null?null:level.getServer().overworld().getDataStorage()
+                .get(new SavedData.Factory<>(()->new Data(0,0),Data::load),"relict_survey_"+id);
+    }
+
+    private static MapItemSavedData display(ServerLevel level,ItemStack stack,Data data){
+        var overworld=level.getServer().overworld();
+        var id=data.displayId;
+        var display=id==null?null:overworld.getMapData(id);
+        if(display==null){
+            if(id==null){id=overworld.getFreeMapId(); data.displayId=id;data.setDirty();}
+            display=MapItemSavedData.createFresh(0,0,(byte)0,false,false,OldWorldKeys.OLD_WORLD).locked();
+            overworld.setMapData(id,display);
+        }
+        if(!id.equals(stack.get(DataComponents.MAP_ID)))stack.set(DataComponents.MAP_ID,id);
+        data.project(display,level);
+        return display;
+    }
+
+    @Override public void appendHoverText(ItemStack stack,Item.TooltipContext context,List<Component> tooltip,TooltipFlag flag){
+        tooltip.add(Component.translatable("message.relict.survey.size"));
+        if(surveyId(stack)!=null)tooltip.add(Component.translatable("message.relict.survey.marker_usage"));
+    }
+
+    @Override public void onCraftedPostProcess(ItemStack stack,Level level){
+        stack.remove(DataComponents.MAP_POST_PROCESSING);
+    }
+
+    @Override protected MapItemSavedData getCustomMapData(ItemStack stack,Level level){
+        if(level instanceof ServerLevel server){
+            var data=sheet(server,stack);
+            return data==null?null:display(server,stack,data);
+        }
+        return super.getCustomMapData(stack,level);
     }
 
     @Override public void inventoryTick(ItemStack stack,Level level,Entity entity,int slot,boolean selected){
-        if(entity instanceof ServerPlayer player&&level.dimension().equals(OldWorldKeys.OLD_WORLD)
-                &&(selected||player.getOffhandItem()==stack)&&player.tickCount%40==0){
-            var data=sheet(player,stack,false);
-            if(data!=null)data.survey(player);
+        if(!(entity instanceof ServerPlayer player))return;
+        var data=sheet(player,stack,false);
+        if(data==null)return;
+        boolean held=selected||player.getOffhandItem()==stack;
+        boolean here=level.dimension().equals(OldWorldKeys.OLD_WORLD);
+        var id=surveyId(stack);
+        boolean sheetHeld=here&&(id.equals(surveyId(player.getMainHandItem()))||id.equals(surveyId(player.getOffhandItem())));
+        if(held&&here&&player.tickCount%40==0)data.survey(player);
+        var view=display(player.serverLevel(),stack,data);
+        view.tickCarriedBy(player,stack);
+        if(held&&here){
+            var key=player.getName().getString();
+            view.addDecoration(MapDecorationTypes.PLAYER,level,key,(player.getX()-data.x)/SCALE-64,
+                    (player.getZ()-data.z)/SCALE-64,player.getYRot(),null);
+            data.displayedPlayers.add(player.getUUID());
+        }else if(!sheetHeld&&data.displayedPlayers.remove(player.getUUID()))view.removeDecoration(player.getName().getString());
+    }
+
+    public static void onFrameJoin(EntityJoinLevelEvent event){
+        if(event.getEntity() instanceof ItemFrame frame&&event.getLevel() instanceof ServerLevel server){
+            var stack=frame.getItem();
+            var data=sheet(server,stack);
+            if(data!=null){
+                var copy=stack.copy();
+                display(server,copy,data);
+                if(!Objects.equals(copy.get(DataComponents.MAP_ID),stack.get(DataComponents.MAP_ID)))frame.setItem(copy,false);
+            }
         }
+    }
+
+    public static void onFrameInteract(PlayerInteractEvent.EntityInteract event){
+        if(event.getTarget() instanceof ItemFrame&&event.getEntity() instanceof ServerPlayer player){
+            var stack=event.getItemStack();var data=sheet(player,stack,false);
+            if(data!=null)display(player.serverLevel(),stack,data);
+        }
+    }
+
+    @Override public InteractionResult useOn(UseOnContext context){
+        if(!context.getLevel().dimension().equals(OldWorldKeys.OLD_WORLD)
+                ||!context.getLevel().getBlockState(context.getClickedPos()).is(com.foam.relict.registry.ModBlocks.OLD_ALBUM.get())
+                ||surveyId(context.getItemInHand())==null)return InteractionResult.PASS;
+        if(context.getLevel().isClientSide)return InteractionResult.SUCCESS;
+        if(!(context.getLevel() instanceof ServerLevel level))return InteractionResult.PASS;
+        if(!(context.getPlayer() instanceof ServerPlayer player))return InteractionResult.PASS;
+        var data=sheet(player,context.getItemInHand(),false);
+        if(data==null)return InteractionResult.PASS;
+        var position=context.getClickedPos();
+        var gate=com.foam.relict.block.AlbumGate.openAt(level,position);
+        if(gate!=null)position=gate.base();
+        var custom=context.getItemInHand().get(DataComponents.CUSTOM_NAME);
+        if(data.editAlbum(position.getX()-data.x,position.getZ()-data.z,player.isShiftKeyDown(),custom==null?"":custom.getString())){
+            display(level,context.getItemInHand(),data);
+            return InteractionResult.CONSUME;
+        }
+        return InteractionResult.PASS;
     }
 
     public static void markGate(ServerPlayer player,ServerLevel level,BlockPos album){
@@ -106,7 +204,7 @@ public final class OldWorldMap extends Item {
         // Inventory and offhand only; don't mark maps the player did not actually carry.
         for(int i=0;i<player.getInventory().getContainerSize();i++){
             var data=sheet(player,player.getInventory().getItem(i),false);
-            if(data!=null)data.mark(album,"album");
+            if(data!=null){data.mark(album,"album");display(level,player.getInventory().getItem(i),data);}
         }
     }
 
@@ -124,6 +222,11 @@ public final class OldWorldMap extends Item {
     }
     static final class Data extends SavedData{
         final int x,z;
+        MapId displayId;
+        private MapItemSavedData projected;
+        private List<Mark> lastMarks=List.of();
+        private boolean needsColors=true;
+        private final Set<UUID> displayedPlayers=new HashSet<>();
         byte[] colors=new byte[SIZE*SIZE];
         final List<Mark> marks=new ArrayList<>();
         Data(int x,int z){this.x=x;this.z=z;}
@@ -147,6 +250,30 @@ public final class OldWorldMap extends Item {
             }
             return false;
         }
+        void project(MapItemSavedData map,ServerLevel level){
+            if(projected!=map){lastMarks=List.of();needsColors=true;projected=map;}
+            if(needsColors){
+                for(int i=0;i<colors.length;i++)map.updateColor(i%SIZE,i/SIZE,PALETTE[colors[i]&7]);
+                needsColors=false;
+            }
+            if(!lastMarks.equals(marks)){
+                for(var mark:lastMarks)map.removeDecoration(markerKey(mark));
+                for(var mark:marks){
+                    String icon=switch(mark.kind){
+                        case "moai","stonehenge","sphinx","album" -> mark.kind;
+                        case "notch_manor","human_manor" -> "manor";
+                        case "gobekli_tepe","sun_gate","tiwanaku_sun_gate","obelisk" -> "wonder";
+                        case "shadow_lodge" -> "lodge";
+                        default -> "site";
+                    };
+                    var name=mark.name.isEmpty()?Component.translatable("survey.relict."+mark.kind):Component.literal(mark.name);
+                    map.addDecoration(GLYPHS.get(icon),level,markerKey(mark),
+                            Math.clamp(mark.exactX/(double)SCALE-64,-63.0,63.0),Math.clamp(mark.exactZ/(double)SCALE-64,-63.0,63.0),0,name);
+                }
+                lastMarks=List.copyOf(marks);
+            }
+        }
+        private static String markerKey(Mark mark){return "relict_survey/"+mark.kind+"/"+mark.exactX+"/"+mark.exactZ;}
         void survey(ServerPlayer player){
             var level=player.serverLevel();var chunks=level.getChunkSource();
             int px=pixel(x,player.getBlockX()),pz=pixel(z,player.getBlockZ());
@@ -163,7 +290,7 @@ public final class OldWorldMap extends Item {
                         path.contains("snow")?3:path.contains("forest")||path.contains("jungle")||path.contains("woods")?4:
                         path.contains("eternal_night")||path.contains("endless_night")?5:path.contains("mountain")?6:7);
                 int index=cellX+cellZ*SIZE;
-                if(colors[index]!=color){colors[index]=color;setDirty();}
+                if(colors[index]!=color){colors[index]=color;needsColors=true;setDirty();}
             }
             var structures=level.registryAccess().registryOrThrow(Registries.STRUCTURE);
             int cx=player.getBlockX()>>4,cz=player.getBlockZ()>>4;
@@ -178,7 +305,7 @@ public final class OldWorldMap extends Item {
             }
         }
         @Override public CompoundTag save(CompoundTag tag,HolderLookup.Provider ignored){
-            tag.putInt("X",x);tag.putInt("Z",z);tag.putByteArray("Colors",colors);
+            tag.putInt("X",x);tag.putInt("Z",z);tag.putByteArray("Colors",colors);if(displayId!=null)tag.putInt("DisplayId",displayId.id());
             var list=new net.minecraft.nbt.ListTag();
             for(var mark:marks){
                 var n=new CompoundTag();n.putInt("X",mark.x);n.putInt("Z",mark.z);n.putInt("ExactX",mark.exactX);n.putInt("ExactZ",mark.exactZ);n.putString("Kind",mark.kind);if(!mark.name.isEmpty())n.putString("Name",mark.name);list.add(n);
@@ -187,6 +314,7 @@ public final class OldWorldMap extends Item {
         }
         static Data load(CompoundTag tag,HolderLookup.Provider ignored){
             var data=new Data(tag.getInt("X"),tag.getInt("Z"));
+            if(tag.contains("DisplayId",3))data.displayId=new MapId(tag.getInt("DisplayId"));
             var colors=tag.getByteArray("Colors");
             if(colors.length==SIZE*SIZE)data.colors=colors;
             var list=tag.getList("Marks",10);
@@ -199,43 +327,4 @@ public final class OldWorldMap extends Item {
         }
     }
 
-    public record View(UUID id,boolean opening,String title,int x,int z,int playerX,int playerZ,byte[] colors,List<Mark> marks) implements CustomPacketPayload{
-        private static final Type<View> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(RelictMod.MODID,"survey_view"));
-        public View{title=title.length()>256?title.substring(0,256):title;}
-        private static final StreamCodec<RegistryFriendlyByteBuf,View> CODEC=StreamCodec.of((b,v)->{
-            b.writeUUID(v.id);b.writeBoolean(v.opening);b.writeUtf(v.title,256);b.writeInt(v.x);b.writeInt(v.z);b.writeInt(v.playerX);b.writeInt(v.playerZ);
-            b.writeByteArray(v.colors);b.writeVarInt(v.marks.size());
-            for(var m:v.marks){b.writeShort(m.exactX);b.writeShort(m.exactZ);b.writeUtf(m.kind,48);b.writeUtf(m.name,MAX_NAME);}
-        },b->{
-            var id=b.readUUID();boolean opening=b.readBoolean();var title=b.readUtf(256);int x=b.readInt(),z=b.readInt(),px=b.readInt(),pz=b.readInt();var colors=b.readByteArray(SIZE*SIZE);
-            if(colors.length!=SIZE*SIZE)throw new IllegalArgumentException("Invalid map size");
-            int size=b.readVarInt();
-            if(size<0||size>MAX_MARKS)throw new IllegalArgumentException("Too many map landmarks");
-            var marks=new ArrayList<Mark>(size);
-            for(int i=0;i<size;i++){
-                int ex=b.readUnsignedShort(),ez=b.readUnsignedShort();var kind=b.readUtf(48);var name=b.readUtf(MAX_NAME);
-                if(ex<WIDTH&&ez<WIDTH&&(kind.equals("album")||PUBLIC.contains(kind)))marks.add(new Mark(ex/SCALE,ez/SCALE,kind,name,ex,ez));
-            }
-            return new View(id,opening,title,x,z,px,pz,colors,marks);
-        });
-        @Override public Type<View> type(){return TYPE;}
-    }
-    public record Edit(UUID id,int x,int z,boolean delete,String name) implements CustomPacketPayload{
-        private static final Type<Edit> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(RelictMod.MODID,"survey_edit"));
-        private static final StreamCodec<RegistryFriendlyByteBuf,Edit> CODEC=StreamCodec.of((b,e)->{
-            b.writeUUID(e.id);b.writeShort(e.x);b.writeShort(e.z);b.writeBoolean(e.delete);b.writeUtf(e.name,MAX_NAME);
-        },b->new Edit(b.readUUID(),b.readUnsignedShort(),b.readUnsignedShort(),b.readBoolean(),b.readUtf(MAX_NAME)));
-        @Override public Type<Edit> type(){return TYPE;}
-    }
-    public static void register(RegisterPayloadHandlersEvent event){
-        event.registrar("3").playToClient(View.TYPE,View.CODEC,(view,ctx)->ctx.enqueueWork(()->receiver.accept(view)))
-                .playToServer(Edit.TYPE,Edit.CODEC,(edit,ctx)->ctx.enqueueWork(()->{
-                    if(!(ctx.player() instanceof ServerPlayer player))return;
-                    var stack=player.getMainHandItem();
-                    if(!edit.id.equals(surveyId(stack)))stack=player.getOffhandItem();
-                    if(!edit.id.equals(surveyId(stack)))return;
-                    var data=sheet(player,stack,false);
-                    if(data!=null&&data.editAlbum(edit.x,edit.z,edit.delete,edit.name))sendView(player,stack,data,false);
-                }));
-    }
 }

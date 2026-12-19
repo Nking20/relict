@@ -12,6 +12,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
@@ -54,7 +57,7 @@ public final class HumanSites extends Structure {
             for(int v=0;;v=Math.min(v+4,DEPTH[kind]-1)){
                 int y=gen.getBaseHeight(x+u,z+v,Heightmap.Types.OCEAN_FLOOR_WG,c.heightAccessor(),c.randomState())-1;
                 lo=Math.min(lo,y);hi=Math.max(hi,y);
-                if(lo<=gen.getSeaLevel()||hi-lo>3)return Optional.empty();
+                if(lo<=gen.getSeaLevel()||hi-lo>5)return Optional.empty();
                 if(v==DEPTH[kind]-1)break;
             }
             if(u==WIDTH[kind]-1)break;
@@ -69,17 +72,21 @@ public final class HumanSites extends Structure {
         private final BlockPos origin;
         private final int kind;
         private final long seed;
+        private final int version;
         private int residents;
+        private int containers;
         SitePiece(BlockPos p,int kind,long seed){
             super(PIECE,0,new BoundingBox(p.getX(),p.getY()-5,p.getZ(),p.getX()+WIDTH[kind]-1,p.getY()+11,p.getZ()+DEPTH[kind]-1));
-            this.origin=p;this.kind=kind;this.seed=seed;
+            this.origin=p;this.kind=kind;this.seed=seed;this.version=1;
         }
         SitePiece(CompoundTag nbt){
             super(PIECE,nbt);origin=BlockPos.of(nbt.getLong("Origin"));
             kind=Math.clamp(nbt.getInt("Layout"),0,2);seed=nbt.getLong("Seed");residents=nbt.getInt("Residents");
+            version=nbt.getInt("SiteVersion");containers=nbt.getInt("Containers");
         }
         @Override protected void addAdditionalSaveData(StructurePieceSerializationContext c,CompoundTag nbt){
             nbt.putLong("Origin",origin.asLong());nbt.putInt("Layout",kind);nbt.putLong("Seed",seed);nbt.putInt("Residents",residents);
+            nbt.putInt("SiteVersion",version);nbt.putInt("Containers",containers);
         }
         private void put(WorldGenLevel level,BoundingBox clip,int x,int y,int z,BlockState state){
             var at=origin.offset(x,y,z);
@@ -94,9 +101,19 @@ public final class HumanSites extends Structure {
             }
             put(level,clip,x,0,z,state);
         }
-        @Override public void postProcess(WorldGenLevel level,StructureManager manager,net.minecraft.world.level.chunk.ChunkGenerator gen,
+        @Override public synchronized void postProcess(WorldGenLevel level,StructureManager manager,net.minecraft.world.level.chunk.ChunkGenerator gen,
                            RandomSource rng,BoundingBox clip,ChunkPos chunk,BlockPos pivot){
-            for(var h:PLANS.get(kind))build(level,clip,h);
+            for(int i=0;i<PLANS.get(kind).size();i++){
+                House h=PLANS.get(kind).get(i);
+                build(level,clip,h);
+                if(version>=1) {
+                    chest(level,clip,h.x+h.width-2,1,h.z+1,i);
+                    if(kind==0) {
+                        furnishManor(level,clip,h);
+                        chest(level,clip,h.x+13,5,h.z+2,3);
+                    }
+                }
+            }
             var gravel=ModBlocks.GRAVEL.get().defaultBlockState();
             int mid=WIDTH[kind]/2;
             for(int z=0;z<DEPTH[kind];z++)for(int x=0;x<WIDTH[kind];x++){
@@ -127,16 +144,23 @@ public final class HumanSites extends Structure {
                     if(edge){
                         state=corner?log:y==1||kind==2?stone:wood;
                         if(!corner&&y%4==2&&(x+z)%3==1)state=glass;
+                        if(version>=1&&kind==0&&!corner&&(y==4||y==8||((z==0||z==h.depth-1)?x%5==0:z%4==0)))
+                            state=(y==4||y==8)?log.setValue(RotatedPillarBlock.AXIS,
+                                    z==0||z==h.depth-1?Direction.Axis.X:Direction.Axis.Z):log;
                         if(z==h.depth-1&&x==door&&y<=2)
                             state=Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING,Direction.SOUTH)
                                     .setValue(DoorBlock.HALF,y==1?DoubleBlockHalf.LOWER:DoubleBlockHalf.UPPER);
                     }else if(y==4&&h.stories==2&&(x!=2||z<2||z>6))state=wood;
                     put(level,clip,h.x+x,y,h.z+z,state);
                 }
-                int roof=wall+1+Math.min(2,Math.min(x,h.width-1-x));
+                int edgeDistance=Math.min(x,h.width-1-x);
+                int roof=wall+1+Math.min(2,edgeDistance);
                 for(int y=wall+1;y<roof;y++)put(level,clip,h.x+x,y,h.z+z,
                         z==0||z==h.depth-1?wood:Blocks.AIR.defaultBlockState());
-                put(level,clip,h.x+x,roof,h.z+z,x==0||x==h.width-1?stone:wood);
+                BlockState roofState=x==0||x==h.width-1?stone:wood;
+                if(version>=1&&kind==0&&edgeDistance<2)roofState=Blocks.OAK_STAIRS.defaultBlockState()
+                        .setValue(StairBlock.FACING,x<h.width/2?Direction.EAST:Direction.WEST);
+                put(level,clip,h.x+x,roof,h.z+z,roofState);
             }
             if(h.stories==2){
                 for(int step=0;step<4;step++)put(level,clip,h.x+2,step+1,h.z+6-step,
@@ -146,9 +170,47 @@ public final class HumanSites extends Structure {
                 put(level,clip,h.x+6,5,h.z+3,Blocks.CRAFTING_TABLE.defaultBlockState());
             }
             put(level,clip,h.x+1,1,h.z+1,kind==2?Blocks.FURNACE.defaultBlockState():Blocks.CRAFTING_TABLE.defaultBlockState());
-            put(level,clip,h.x+h.width-2,1,h.z+1,Blocks.CHEST.defaultBlockState());
+            if(version==0)put(level,clip,h.x+h.width-2,1,h.z+1,Blocks.CHEST.defaultBlockState());
             put(level,clip,h.x+3,1,h.z+3,Blocks.TORCH.defaultBlockState());
             if(h.stories==2)put(level,clip,h.x+9,5,h.z+4,Blocks.TORCH.defaultBlockState());
+        }
+        private static final List<String> CHESTS=List.of("human_manor","human_hamlet","human_mining_house");
+        private void chest(WorldGenLevel level,BoundingBox clip,int x,int y,int z,int slot){
+            var at=origin.offset(x,y,z);
+            int bit=1<<slot;
+            if((containers&bit)!=0||!clip.isInside(at)||level.getBlockEntity(at)!=null)return;
+            put(level,clip,x,y,z,Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING,Direction.SOUTH));
+            if(level.getBlockEntity(at) instanceof RandomizableContainerBlockEntity chest){
+                chest.setLootTable(ResourceKey.create(Registries.LOOT_TABLE,
+                        FarmsteadStructure.id("chests/"+CHESTS.get(kind))),seed^at.asLong());
+                chest.setChanged();
+                containers|=bit;
+            }
+        }
+        private void furnishManor(WorldGenLevel level,BoundingBox clip,House h){
+            var beam=ModBlocks.OAK_LOG.get().defaultBlockState();
+            var plaster=ModBlocks.OAK_PLANKS.get().defaultBlockState();
+            // The three-wide central hall joins an open kitchen/dining area below and two bedrooms above.
+            for(int y:new int[]{1,5})for(int x:new int[]{6,10})for(int z=1;z<=11;z++){
+                int arch=x==6?7:6;
+                for(int dy=0;dy<3;dy++){
+                    if(Math.abs(z-arch)<=1&&dy<2)continue;
+                    if(z==5&&(y==1||x==6)&&dy<2)continue; // protect existing resident spawn slots
+                    put(level,clip,h.x+x,y+dy,h.z+z,z%4==1?beam:plaster);
+                }
+            }
+            put(level,clip,h.x+1,1,h.z+2,Blocks.FURNACE.defaultBlockState());
+            put(level,clip,h.x+2,1,h.z+2,Blocks.CAULDRON.defaultBlockState());
+            for(int x=12;x<=14;x++)put(level,clip,h.x+x,1,h.z+8,Blocks.OAK_SLAB.defaultBlockState());
+            for(int x:new int[]{12,14})for(int z:new int[]{7,9})put(level,clip,h.x+x,1,h.z+z,
+                    Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING,z==7?Direction.SOUTH:Direction.NORTH));
+            for(int x:new int[]{4,12})for(int z:new int[]{2,9}){
+                for(int part=0;part<2;part++)put(level,clip,h.x+x,5,h.z+z+part,Blocks.WHITE_BED.defaultBlockState()
+                        .setValue(BedBlock.FACING,Direction.SOUTH).setValue(BedBlock.PART,part==0?BedPart.FOOT:BedPart.HEAD));
+                put(level,clip,h.x+x+1,5,h.z+z,Blocks.TORCH.defaultBlockState());
+            }
+            for(int z=1;z<=3;z++)put(level,clip,h.x+14,5,h.z+z,Blocks.BOOKSHELF.defaultBlockState());
+            put(level,clip,h.x+8,3,h.z+9,Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING,true));
         }
         private synchronized void spawn(WorldGenLevel level,BoundingBox clip){
             int slot=0;
