@@ -1,6 +1,8 @@
 package com.foam.relict.qa;
 
 import com.foam.relict.block.AlbumPortalBlock;
+import com.foam.relict.block.AlbumGate;
+import com.foam.relict.historical.HistoricalContent;
 import com.foam.relict.registry.ModBlocks;
 import com.foam.relict.registry.ModItems;
 import com.foam.relict.world.OldWorldKeys;
@@ -65,13 +67,14 @@ public final class OldWorldStartGameTest {
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.OLD_PHOTOGRAPH.get()));
             old.getBlockState(album).useItemOn(player.getMainHandItem(), old, player, InteractionHand.MAIN_HAND,
                     new BlockHitResult(Vec3.atCenterOf(album), Direction.NORTH, album, false));
-            test.assertTrue(AlbumPortalBlock.isOpen(old, album) && AlbumPortalBlock.isOpen(overworld, album)
-                            && overworld.getBlockState(album.east()).is(Blocks.COBBLESTONE),
-                    "An unlinked old-world album builds its matching gate in the modern dimension");
+            test.assertTrue(AlbumPortalBlock.isOpen(old, album) && !AlbumPortalBlock.isOpen(overworld, album),
+                    "Activating an album lights only the original gate");
             var portal = album.above();
             player.teleportTo(old, portal.getX() + .5, portal.getY(), portal.getZ() + .5, 0, 0);
             enterPortal(old, portal, player);
-            test.assertTrue(player.serverLevel() == overworld, "The new link takes players to the modern overworld");
+            test.assertTrue(player.serverLevel() == overworld && AlbumPortalBlock.isOpen(overworld, album)
+                            && overworld.getBlockState(album.east()).is(HistoricalContent.GLOWING_OBSIDIAN.get()),
+                    "The new link takes players to a glowing-obsidian gate in the modern overworld");
 
             var bed = album.south(3);
             var bedState = Blocks.RED_BED.defaultBlockState().setValue(BedBlock.FACING, Direction.EAST);
@@ -85,6 +88,8 @@ public final class OldWorldStartGameTest {
                     "An existing bed overrides the preset fallback");
 
             player.getCooldowns().removeCooldown(ModItems.OLD_PHOTOGRAPH.get());
+            player.teleportTo(overworld, album.south().getX() + .5, album.getY(), album.south().getZ() + .5, 0, 0);
+            OldWorldTeleporter.tick(new net.neoforged.neoforge.event.tick.PlayerTickEvent.Post(player));
             player.teleportTo(overworld, portal.getX() + .5, portal.getY(), portal.getZ() + .5, 0, 0);
             enterPortal(overworld, portal, player);
             test.assertTrue(player.serverLevel() == old, "The paired album can travel back to the old world");
@@ -102,7 +107,7 @@ public final class OldWorldStartGameTest {
     }
 
     private static void prepareGateFixture(ServerLevel level, BlockPos center) {
-        int margin = OldWorldTeleporter.SEARCH_RADIUS + 4;
+        int margin = OldWorldTeleporter.SEARCH_RADIUS + AlbumGate.MAX_WIDTH + 2;
         for (int x = (center.getX() - margin) >> 4; x <= (center.getX() + margin) >> 4; x++) {
             for (int z = (center.getZ() - margin) >> 4; z <= (center.getZ() + margin) >> 4; z++) {
                 level.getChunk(x, z);

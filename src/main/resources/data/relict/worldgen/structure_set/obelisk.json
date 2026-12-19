@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "relict:obelisk",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 21,
+    "separation": 9,
+    "salt": 81127877
+  }
+}

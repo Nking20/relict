@@ -9,7 +9,11 @@ public final class AprilConfig {
     public static final ModConfigSpec.BooleanValue CHICKEN_EXPLOSION_BREAKS_BLOCKS =
             BUILDER.define("diamondChickenExplosionBreaksBlocks", false);
     public static final ModConfigSpec.BooleanValue CAMERA_PRINTS=BUILDER
-            .comment("Allow PE cameras to store 256x144 prints in the world and share them with viewers.")
+            .comment(
+                    "Allow PE cameras to archive shareable prints in the world. Camera modes: 256x144, 256x256, 512x288, 512x512.",
+                    "Right-click air to switch aspect ratio; sneak and right-click to switch between 256- and 512-pixel widths.",
+                    "Disabling world prints does not disable local screenshots.",
+                    "允许 PE 相机在世界中保存可共享的照片。右键空气切换画幅，潜行右键切换 256 / 512 像素宽度。关闭世界照片不影响本地截图。")
             .define("cameraPrints",true);
     public static final ModConfigSpec SPEC = BUILDER.build();
 

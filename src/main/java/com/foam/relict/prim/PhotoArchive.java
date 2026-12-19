@@ -1,5 +1,6 @@
 package com.foam.relict.prim;
 
+import com.foam.relict.RelictMod;
 import com.foam.relict.april.AprilConfig;
 import com.mojang.logging.LogUtils;
 import java.io.*;
@@ -8,7 +9,6 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.function.Consumer;
-import java.util.zip.*;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -16,6 +16,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.decoration.ItemFrame;
@@ -26,10 +27,15 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.LevelResource;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /** Only the sequence is SavedData. Individual prints are immutable and shared by copies. */
+@EventBusSubscriber(modid=RelictMod.MODID)
 public final class PhotoArchive extends SavedData {
     public static final int WIDTH=256,HEIGHT=144,SQUARE_WIDTH=256,SQUARE_HEIGHT=256;
     public static final int SIZE=WIDTH*HEIGHT*2,STANDARD_SIZE=SIZE*4;
@@ -39,6 +45,7 @@ public final class PhotoArchive extends SavedData {
     public static Consumer<ItemStack> open=s->{};
     public static Consumer<Image> receive=p->{};
     private static final Map<ServerPlayer,Session> sessions=new WeakHashMap<>();
+    private static final Map<MinecraftServer,PhotoStorage> storage=new WeakHashMap<>();
     private int next;
     private PhotoArchive(int next){this.next=next;}
     public static boolean validSize(int size){return size==SIZE||size==STANDARD_SIZE||size==SQUARE_SIZE||size==SQUARE_STANDARD_SIZE;}
@@ -76,13 +83,39 @@ public final class PhotoArchive extends SavedData {
         return tag.hasUUID("Print")&&tag.getUUID("Print").equals(id);
     }
     private static final class Session {
-        UUID ticket;
+        UUID ticket,camera;
         CompoundTag info;
-        long expires,available,readAt;
+        long expires,available,readAt,cameraUntil;
         int offset,size;
         byte[] buffer;
     }
-    private static boolean enabled(){return AprilConfig.SPEC.isLoaded()&&AprilConfig.CAMERA_PRINTS.get();}
+    static boolean enabled(){return AprilConfig.SPEC.isLoaded()&&AprilConfig.CAMERA_PRINTS.get();}
+    static boolean reserveCamera(ServerPlayer player,PeCameraEntity camera){
+        var s=sessions.computeIfAbsent(player,k->new Session());
+        long now=player.server.getTickCount();
+        if((s.camera!=null&&now<s.cameraUntil)
+                ||(s.ticket!=null&&player.level().getGameTime()<=s.expires))return false;
+        s.camera=camera.getUUID();
+        s.cameraUntil=now+100;
+        return true;
+    }
+    static boolean ownsCamera(ServerPlayer player,PeCameraEntity camera){
+        var s=sessions.get(player);
+        return s!=null&&camera.getUUID().equals(s.camera)&&player.server.getTickCount()<s.cameraUntil;
+    }
+    static void releaseCamera(ServerPlayer player,PeCameraEntity camera){
+        var s=sessions.get(player);
+        if(s!=null&&camera.getUUID().equals(s.camera))s.camera=null;
+    }
+    @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event){
+        if(event.getEntity() instanceof ServerPlayer player)sessions.remove(player);
+    }
+    @SubscribeEvent public static void stopping(ServerStoppingEvent event){
+        var server=event.getServer();
+        var current=storage.remove(server);
+        if(current!=null)current.close();
+        sessions.keySet().removeIf(player->player.server==server);
+    }
     public static UUID begin(ServerPlayer player,PeCameraEntity camera){
         if(!enabled()||!player.isAlive()||player.level()!=camera.level()||player.distanceToSqr(camera)>64*64)return LOCAL_ONLY;
         var session=sessions.computeIfAbsent(player,k->new Session());
@@ -117,20 +150,47 @@ public final class PhotoArchive extends SavedData {
         s.offset+=part.bytes.length;
         if(s.offset!=s.size)return;
         s.ticket=null;
-        var id=UUID.randomUUID();var file=path(player,id);
-        try{
-            Files.createDirectories(file.getParent());
-            try(var out=new GZIPOutputStream(Files.newOutputStream(file,StandardOpenOption.CREATE_NEW))){out.write(s.buffer);}
-        }catch(IOException e){
-            LogUtils.getLogger().warn("Cannot save camera print {}",id,e);
-            player.displayClientMessage(Component.translatable("message.relict.photo.failed"),true);return;
-        }finally{s.buffer=null;}
+        var pixels=s.buffer;
+        var info=s.info;
+        s.buffer=null;
+        s.info=null;
+        var server=player.server;
+        var id=UUID.randomUUID();
+        var file=path(player,id);
+        var worker=storage.computeIfAbsent(server,k->new PhotoStorage());
+        if(!worker.submit(()->{
+            try{
+                PhotoStorage.write(file,pixels);
+            }catch(IOException failure){
+                LogUtils.getLogger().warn("Cannot save camera print {}",id,failure);
+                server.execute(()->{
+                    if(sessions.get(player)==s&&!player.isRemoved())printFailed(player);
+                });
+                return;
+            }
+            server.execute(()->{
+                // No inventory access from the file thread. A logout cancels this delivery.
+                if(sessions.get(player)==s&&!player.isRemoved()&&player.isAlive()&&PeCameraEntity.consumePaper(player))givePrint(player,id,info);
+                else {
+                    if(sessions.get(player)==s&&!player.isRemoved())player.displayClientMessage(Component.translatable("message.relict.camera.needs_paper"),true);
+                    worker.submit(()->{
+                    try{Files.deleteIfExists(file);}
+                    catch(IOException failure){LogUtils.getLogger().warn("Cannot clean up camera print {}",id,failure);}
+                    });
+                }
+            });
+        }))printFailed(player);
+    }
+    private static void printFailed(ServerPlayer player){
+        player.displayClientMessage(Component.translatable("message.relict.photo.failed"),true);
+    }
+    private static void givePrint(ServerPlayer player,UUID id,CompoundTag info){
         var archive=player.server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(
                 ()->new PhotoArchive(player.getRandom().nextInt(1000000)*100+1),
                 (t,p)->new PhotoArchive(Math.clamp(t.getInt("Next"),1,99999999))),"relict_photo_index");
-        s.info.putUUID("Print",id);s.info.putString("Number",archive.issue());
+        info.putUUID("Print",id);info.putString("Number",archive.issue());
         var stack=new ItemStack(PrimContent.PHOTOGRAPH.get());
-        stack.set(DataComponents.CUSTOM_DATA,CustomData.of(s.info));
+        stack.set(DataComponents.CUSTOM_DATA,CustomData.of(info));
         if(!player.addItem(stack))player.drop(stack,false);
     }
     private static void fetch(ServerPlayer player,Fetch p){
@@ -141,12 +201,19 @@ public final class PhotoArchive extends SavedData {
         if(p.frame<0){
             if(!matches(player.getMainHandItem(),p.id)&&!matches(player.getOffhandItem(),p.id))return;
         }else if(!(player.level().getEntity(p.frame) instanceof ItemFrame f)||f.distanceToSqr(player)>64*64||!matches(f.getItem(),p.id))return;
-        byte[] data;
-        try(var in=new GZIPInputStream(Files.newInputStream(path(player,p.id)))){
-            data=in.readNBytes(MAX_SIZE+1);
-            if(!validSize(data.length))data=new byte[0];
-        }catch(IOException missing){data=new byte[0];}
-        PacketDistributor.sendToPlayer(player,new Image(p.id,data));
+        var server=player.server;
+        var file=path(player,p.id);
+        storage.computeIfAbsent(server,k->new PhotoStorage()).submit(()->{
+            byte[] data;
+            try{
+                data=PhotoStorage.read(file,MAX_SIZE+1);
+            }catch(IOException missing){data=new byte[0];}
+            var image=new Image(p.id,validSize(data.length)?data:new byte[0]);
+            server.execute(()->{
+                if(sessions.get(player)==s&&!player.isRemoved())PacketDistributor.sendToPlayer(player,image);
+            });
+        });
+        // If the queue is full, don't mark the print missing: the client already retries.
     }
     private static <P extends CustomPacketPayload> CustomPacketPayload.Type<P> type(String name){
         return new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("relict",name));

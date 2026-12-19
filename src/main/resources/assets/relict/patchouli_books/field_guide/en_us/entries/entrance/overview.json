@@ -1,0 +1,19 @@
+{
+  "name": "Albums and Photographs",
+  "icon": "relict:old_photograph",
+  "category": "relict:entrance",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Place 1–4 albums side by side, all facing the same way. Use Glowing Obsidian for the side posts and top. The complete outline is four blocks high including the albums, and two blocks wider than the row."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use a Photograph on an album to open the frame. A successful opening uses one Photograph. Wait inside the opening to cross; crossing itself needs no Photograph."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A valid linked gate is reused. Otherwise the portal looks for a free gate near the matching X/Z coordinates or tries to build a return gate where there is safe room. Keep both ends clear."
+    }
+  ]
+}

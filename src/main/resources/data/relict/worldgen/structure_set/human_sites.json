@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "relict:human_manor",
+      "weight": 1
+    },
+    {
+      "structure": "relict:human_hamlet",
+      "weight": 2
+    },
+    {
+      "structure": "relict:human_mining_house",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 52,
+    "separation": 22,
+    "salt": 81372651
+  }
+}

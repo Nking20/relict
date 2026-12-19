@@ -174,7 +174,7 @@ public final class RelictWanderer extends HistoricalMobs.Human implements Mercha
     public void notifyTrade(MerchantOffer offer) {
         offer.increaseUses();
         if (!level().isClientSide) {
-            backpack().addItem(offer.getCostA().copy());
+            // MerchantMenu has already consumed the payment. It is not lootable backpack stock.
             recordCompletedTrade();
             if (nextRestock == 0) nextRestock = level().getGameTime() + RESTOCK_TICKS;
             playSound(getNotifyTradeSound(), .55F, 1.0F);

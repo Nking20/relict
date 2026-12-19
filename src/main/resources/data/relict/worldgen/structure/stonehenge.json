@@ -1,0 +1,12 @@
+{
+  "type": "relict:tutorial_ruin",
+  "template": "relict:stonehenge",
+  "site": "woods",
+  "foundation_layer": 0,
+  "biomes": [
+    "relict:old_plains"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

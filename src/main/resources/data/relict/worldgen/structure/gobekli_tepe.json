@@ -1,0 +1,13 @@
+{
+  "type": "relict:tutorial_ruin",
+  "template": "relict:gobekli_tepe",
+  "site": "woods",
+  "foundation_layer": 2,
+  "biomes": [
+    "relict:old_plains",
+    "relict:old_mountains"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

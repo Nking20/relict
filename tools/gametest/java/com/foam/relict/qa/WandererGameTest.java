@@ -21,6 +21,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.item.ItemStack;
@@ -29,6 +30,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
@@ -106,8 +108,9 @@ public final class WandererGameTest {
         menu.getSlot(0).set(first.getCostA().copy());
         test.assertTrue(ItemStack.matches(menu.getSlot(2).getItem(), first.getResult()), "Vanilla resolves the output");
         menu.clicked(2, 0, ClickType.PICKUP, player);
-        test.assertTrue(first.getUses() == 1 && wanderer.backpack().countItem(HistoricalContent.RUBY.get()) == first.getCostA().getCount(),
-                "Taking the output advances uses and puts the payment in the traveler's inventory");
+        test.assertTrue(first.getUses() == 1 && menu.getSlot(0).getItem().isEmpty()
+                        && wanderer.backpack().countItem(HistoricalContent.RUBY.get()) == 0,
+                "Taking the output consumes payment and advances uses without storing the payment as loot");
         test.assertTrue(wanderer.getNotifyTradeSound() == HistoricalContent.HUMAN_TRADE.get(), "The traveler uses non-villager trade audio");
         player.closeContainer();
         var data = wanderer.saveWithoutId(new CompoundTag());
@@ -132,6 +135,19 @@ public final class WandererGameTest {
         test.assertTrue(clone.getOffers().getFirst().getUses() == 0
                         && ItemStack.matches(first.getResult(), clone.getOffers().getFirst().getResult()),
                 "Due restocks refill the same goods");
+        var ruby=HistoricalContent.RUBY.get();
+        var pickup=new ItemEntity(level,wanderer.getX(),wanderer.getY(),wanderer.getZ(),new ItemStack(ruby,3));
+        pickup.setNoPickUpDelay();level.addFreshEntity(pickup);
+        wanderer.backpack().pickup(pickup);
+        test.assertTrue(pickup.isRemoved()&&wanderer.backpack().countItem(ruby)==3,"Ordinary picked-up rubies still go into the backpack");
+        wanderer.setHealth(0);
+        wanderer.die(level.damageSources().generic());
+        var drops=level.getEntitiesOfClass(ItemEntity.class,new AABB(position).inflate(2),
+                item->item.isAlive()&&item.getItem().is(ruby));
+        test.assertTrue(drops.stream().mapToInt(item->item.getItem().getCount()).sum()==3,
+                "Only actual picked-up rubies drop on death, not the trade payment");
+        drops.forEach(ItemEntity::discard);
+        player.server.getPlayerList().remove(player);
         test.succeed();
     }
 

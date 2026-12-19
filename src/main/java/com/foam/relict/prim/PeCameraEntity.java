@@ -29,6 +29,18 @@ public final class PeCameraEntity extends Entity {
     @Override public boolean isPickable(){return isAlive();}
     @Override public boolean isPushable(){return false;}
     private static boolean isPaper(ItemStack stack){return stack.is(Items.PAPER)||stack.is(ModItems.PAPER.get());}
+    static boolean consumePaper(ServerPlayer player){
+        if(player.getAbilities().instabuild)return true;
+        for(var hand:InteractionHand.values()){
+            var stack=player.getItemInHand(hand);
+            if(isPaper(stack)){stack.consume(1,player);return true;}
+        }
+        for(int i=0;i<player.getInventory().getContainerSize();i++){
+            var stack=player.getInventory().getItem(i);
+            if(isPaper(stack)){stack.consume(1,player);return true;}
+        }
+        return false;
+    }
     @Override public InteractionResult interact(Player player,InteractionHand hand){
         boolean creative=player.getAbilities().instabuild;
         ItemStack paper=isPaper(player.getItemInHand(hand))?player.getItemInHand(hand)
@@ -42,11 +54,12 @@ public final class PeCameraEntity extends Entity {
             player.displayClientMessage(Component.translatable("message.relict.camera.needs_paper"),true);
             return InteractionResult.CONSUME;
         }
-        if(captureTicks==0){
-            if(!creative)paper.consume(1,player);
-            captureTicks=80;photographer=player.getUUID();shotSent=false;
-            player.displayClientMessage(Component.translatable("message.relict.camera.countdown"),true);
+        if(captureTicks!=0||!(player instanceof ServerPlayer serverPlayer)||!PhotoArchive.reserveCamera(serverPlayer,this)){
+            player.displayClientMessage(Component.translatable("message.relict.camera.busy"),true);
+            return InteractionResult.CONSUME;
         }
+        captureTicks=80;photographer=player.getUUID();shotSent=false;
+        player.displayClientMessage(Component.translatable("message.relict.camera.countdown"),true);
         return InteractionResult.CONSUME;
     }
     @Override public void tick(){
@@ -56,20 +69,33 @@ public final class PeCameraEntity extends Entity {
         if(onGround())setDeltaMovement(getDeltaMovement().multiply(.7,0,.7));
         if(captureTicks<=0)return;
         var server=(ServerLevel)level();ServerPlayer player=photographer==null?null:server.getServer().getPlayerList().getPlayer(photographer);
-        if(player==null||player.serverLevel()!=server){captureTicks=0;photographer=null;return;}
+        if(player==null||!player.isAlive()||player.serverLevel()!=server||!PhotoArchive.ownsCamera(player,this)){
+            clearCapture(player);
+            return;
+        }
         captureTicks--;
         if(captureTicks>8&&captureTicks%4==0)server.sendParticles(ParticleTypes.SMOKE,getX(),getY()+1.2,getZ(),1,.06,.06,.06,.01);
         if(captureTicks==8&&!shotSent){
             shotSent=true;
-            PacketDistributor.sendToPlayer(player,new CameraCapturePayload(getId(),getUUID(),PhotoArchive.begin(player,this),standardPhoto,squarePhoto));
+            var ticket=PhotoArchive.begin(player,this);
+            if(ticket.equals(PhotoArchive.LOCAL_ONLY)&&!PhotoArchive.enabled()&&!consumePaper(player)){
+                player.displayClientMessage(Component.translatable("message.relict.camera.needs_paper"),true);
+                clearCapture(player);return;
+            }
+            PacketDistributor.sendToPlayer(player,new CameraCapturePayload(getId(),getUUID(),ticket,standardPhoto,squarePhoto));
             server.sendParticles(ParticleTypes.POOF,getX(),getY()+1,getZ(),3,.08,.2,.08,.01);
             server.playSound(null,blockPosition(),SoundEvents.DISPENSER_DISPENSE,SoundSource.BLOCKS,.5F,1.3F);
         }
-        if(captureTicks==0){photographer=null;shotSent=false;}
+        if(captureTicks==0)clearCapture(player);
+    }
+    private void clearCapture(ServerPlayer player){
+        if(player!=null)PhotoArchive.releaseCamera(player,this);
+        captureTicks=0;photographer=null;shotSent=false;
     }
     @Override public boolean hurt(DamageSource source,float amount){
         if(isRemoved()||isInvulnerableTo(source)||!(source.getEntity() instanceof Player player))return false;
-        if(!level().isClientSide){
+        if(level() instanceof ServerLevel server){
+            clearCapture(photographer==null?null:server.getServer().getPlayerList().getPlayer(photographer));
             if(!player.getAbilities().instabuild){
                 var stack=PrimContent.CAMERA_ITEM.get().getDefaultInstance();
                 if(standardPhoto)PeCameraItem.setStandard(stack,true);

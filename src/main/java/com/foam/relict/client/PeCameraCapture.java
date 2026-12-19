@@ -14,19 +14,26 @@ import net.neoforged.neoforge.client.event.RenderFrameEvent;
 public final class PeCameraCapture {
     private PeCameraCapture(){}
     private static CameraCapturePayload pending;
-    private static java.util.UUID armed;
-    private static long expires;
-    static void arm(java.util.UUID id){armed=id;expires=net.minecraft.Util.getMillis()+20000;}
+    // Give every recent, explicit camera click its own authorization; a click rejected by the
+    // server must not replace the authorization for the camera that is already counting down.
+    private static final java.util.LinkedHashMap<java.util.UUID,Long> armed=new java.util.LinkedHashMap<>();
+    static void arm(java.util.UUID id){
+        long now=net.minecraft.Util.getMillis();
+        armed.values().removeIf(expires->expires<=now);
+        armed.remove(id);armed.put(id,now+20000);
+        if(armed.size()>16)armed.pollFirstEntry();
+    }
     private static Entity previousCamera,photoCamera;
     private static CameraType previousPerspective;
     private static boolean previousHideGui,switched;
     private static int frames;
     public static void request(CameraCapturePayload packet){
-        if(pending==null&&packet.entityUuid().equals(armed)&&net.minecraft.Util.getMillis()<expires){
-            pending=packet;armed=null;frames=0;
+        Long expires=armed.remove(packet.entityUuid());
+        if(pending==null&&expires!=null&&net.minecraft.Util.getMillis()<expires){
+            pending=packet;frames=0;
         }
     }
-    static void disconnect(){armed=null;if(pending!=null)restore(Minecraft.getInstance());}
+    static void disconnect(){armed.clear();if(pending!=null)restore(Minecraft.getInstance());}
     @SubscribeEvent public static void afterFrame(RenderFrameEvent.Post event){
         if(pending==null)return;Minecraft mc=Minecraft.getInstance();
         if(mc.level==null||mc.player==null){restore(mc);return;}

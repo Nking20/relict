@@ -1,0 +1,15 @@
+{
+  "name": "Reading the Landscape",
+  "icon": "minecraft:compass",
+  "category": "relict:geography",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Classic and Infdev chunks recall early terrain. Error Chunks and the Far Lands are terrain anomalies. Bring food and blocks when traveling far from a safe route."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Ancient oaks tower above ordinary trees. The Land of Eternal Night darkens only its own sky. Its boundary opens from dusk into the night, using the time outside it. If it closes behind you, wait for dusk."
+    }
+  ]
+}

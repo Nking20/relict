@@ -7,6 +7,7 @@ import com.foam.relict.history.utility.SurvivalScatterArrow;
 import com.foam.relict.historical.HistoricalContent;
 import com.foam.relict.registry.ModBlocks;
 import com.foam.relict.registry.ModEntities;
+import com.foam.relict.restoration.BetaContent;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelOutboundHandlerAdapter;
 import io.netty.channel.ChannelPromise;
@@ -54,14 +55,22 @@ public final class HistoricalUtilitiesGameTest {
         var heat = HistoricalUtilities.HEAT_BLOCK.get();
         BlockPos ice = CENTER.east(2);
         BlockPos snow = CENTER.offset(1, 0, 1);
-        BlockPos outside = CENTER.offset(-2, 0, -1);
+        BlockPos outside = CENTER.offset(-2, 0, -2);
+        BlockPos boundaryIce = CENTER.offset(-2, 0, -1);
+        BlockPos classicIce = CENTER.north(2);
+        BlockPos classicSnow = CENTER.offset(1, 0, -1);
         BlockPos packed = CENTER.north();
         BlockPos solidSnow = CENTER.west();
         test.setBlock(ice.below(), Blocks.STONE);
         test.setBlock(snow.below(), Blocks.STONE);
+        test.setBlock(classicIce.below(), Blocks.STONE);
+        test.setBlock(classicSnow.below(), Blocks.STONE);
         test.setBlock(ice, Blocks.ICE);
         test.setBlock(snow, Blocks.SNOW);
         test.setBlock(outside, Blocks.ICE);
+        test.setBlock(boundaryIce, Blocks.ICE);
+        test.setBlock(classicIce, BetaContent.ICE.get());
+        test.setBlock(classicSnow, BetaContent.SNOW.get());
         test.setBlock(packed, Blocks.PACKED_ICE);
         test.setBlock(solidSnow, Blocks.SNOW_BLOCK);
         test.setBlock(CENTER, heat);
@@ -69,11 +78,14 @@ public final class HistoricalUtilitiesGameTest {
             test.assertBlockPresent(Blocks.WATER, ice);
             test.assertBlockPresent(Blocks.AIR, snow);
             test.assertBlockPresent(Blocks.ICE, outside);
+            test.assertBlockPresent(Blocks.WATER, boundaryIce);
+            test.assertBlockPresent(Blocks.WATER, classicIce);
+            test.assertBlockPresent(Blocks.AIR, classicSnow);
             test.assertBlockPresent(Blocks.PACKED_ICE, packed);
             test.assertBlockPresent(Blocks.SNOW_BLOCK, solidSnow);
             test.assertTrue(test.getBlockState(CENTER).getLightEmission() == 0, "Heat Block emits light");
             BlockPos laterIce = CENTER.above(2);
-            test.setBlock(laterIce, Blocks.ICE);
+            test.setBlock(laterIce, BetaContent.ICE.get());
             test.runAfterDelay(45, () -> {
                 test.assertBlockPresent(Blocks.WATER, laterIce);
                 test.succeed();
@@ -107,8 +119,11 @@ public final class HistoricalUtilitiesGameTest {
         player.moveTo(edge.getX() + 0.5, edge.getY(), edge.getZ() + 1.5);
         var hit = new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(edge), Direction.NORTH, edge, false);
         var result = box.useWithoutItem(level, player, hit);
-        test.assertTrue(result.consumesAction() && ItemStack.isSameItemSameComponents(player.getInventory().getItem(0),
-                InfiniteBooksBox.createBook(edge, Direction.NORTH)), "Book did not enter inventory from an edge box with a blocked face");
+        var firstDrops=level.getEntitiesOfClass(ItemEntity.class,new net.minecraft.world.phys.AABB(edge).inflate(2),
+                item -> item.getItem().is(HistoricalUtilities.INFINITE_BOOK.get()));
+        test.assertTrue(result.consumesAction()&&firstDrops.size()==1&&ItemStack.isSameItemSameComponents(firstDrops.getFirst().getItem(),
+                InfiniteBooksBox.createBook(edge, Direction.NORTH)),"The edge box ejects its deterministic book");
+        firstDrops.getFirst().discard();
         for (int slot = 0; slot < 36; slot++) player.getInventory().setItem(slot, new ItemStack(Items.COBBLESTONE, 64));
         box.useWithoutItem(level, player, hit);
         var drops = level.getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(2),

@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    { "item": "minecraft:paper" },
+    { "tag": "relict:paper" },
     { "item": "minecraft:ink_sac" },
     { "item": "minecraft:ender_pearl" }
   ],

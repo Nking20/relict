@@ -1,17 +1,24 @@
 package com.foam.relict.addition;
 
+import com.foam.relict.RelictMod;
 import com.foam.relict.mixin.BeeNectarAccessor;
 import com.foam.relict.registry.ModBlocks;
 import com.foam.relict.restoration.BetaContent;
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.animal.*;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.*;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
@@ -19,14 +26,16 @@ import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 /** Flower cow inspired by the 2020 concept; this pollination is PRIM's adaptation. */
 public final class Moobloom extends Cow {
     private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> BLOOMING=net.minecraft.network.syncher.SynchedEntityData.defineId(Moobloom.class,net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+    private static final TagKey<Item> FOOD=ItemTags.create(ResourceLocation.fromNamespaceAndPath(RelictMod.MODID,"moobloom_food"));
     private long nextPlantTime,regrowTime;
     public Moobloom(EntityType<? extends Cow> type,Level level){super(type,level);}
     public static AttributeSupplier.Builder attributes(){return Cow.createAttributes().add(Attributes.MAX_HEALTH,10).add(Attributes.MOVEMENT_SPEED,.2);}
     @Override protected void registerGoals(){
         goalSelector.addGoal(0,new FloatGoal(this));goalSelector.addGoal(2,new PanicGoal(this,1.2));
-        goalSelector.addGoal(3,new BreedGoal(this,1));goalSelector.addGoal(4,new TemptGoal(this,1,net.minecraft.world.item.crafting.Ingredient.of(net.minecraft.world.item.Items.WHEAT),false));
+        goalSelector.addGoal(3,new BreedGoal(this,1));goalSelector.addGoal(4,new TemptGoal(this,1,Ingredient.of(FOOD),false));
         goalSelector.addGoal(6,new WaterAvoidingRandomStrollGoal(this,.7,1F));goalSelector.addGoal(8,new RandomLookAroundGoal(this));
     }
+    @Override public boolean isFood(ItemStack stack){return stack.is(FOOD);}
     @Override public Cow getBreedOffspring(ServerLevel level,net.minecraft.world.entity.AgeableMob partner){return AdditionContent.MOOBLOOM.get().create(level);}
     @Override protected SoundEvent getAmbientSound(){return BetaContent.COW_AMBIENT.get();}
     @Override protected SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source){return BetaContent.COW_HURT.get();}

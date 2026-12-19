@@ -27,7 +27,7 @@ public final class ModCreativeTabs {
             "dandelion", "poppy", "classic_poppy", "cyan_rose", "buttercup", "paeonia",
             "classic_brown_mushroom", "classic_red_mushroom", "old_shrub", "classic_sugar_cane", "short_grass");
     private static final List<String> SOUVENIRS = List.of(
-            "moai", "mossy_moai", "red_hat_moai", "mini_minecart", "mini_pyramid",
+            "moai", "mossy_moai", "red_hat_moai", "mini_minecart", "mini_pyramid", "mini_obelisk", "mini_stonehenge",
             "potato_moai", "corrupted_potato_moai", "baked_potato_moai", "golden_potato_moai");
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN = TABS.register("main", () -> CreativeModeTab.builder()

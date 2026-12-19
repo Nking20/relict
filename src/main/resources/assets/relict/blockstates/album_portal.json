@@ -1,30 +1,58 @@
 {
   "variants": {
-    "facing=north,half=lower": {
+    "facing=north,half=lower,framed=false": {
       "model": "relict:block/album_portal"
     },
-    "facing=north,half=upper": {
+    "facing=north,half=lower,framed=true": {
       "model": "relict:block/album_portal"
     },
-    "facing=east,half=lower": {
+    "facing=north,half=upper,framed=false": {
+      "model": "relict:block/album_portal"
+    },
+    "facing=north,half=upper,framed=true": {
+      "model": "relict:block/album_portal"
+    },
+    "facing=east,half=lower,framed=false": {
       "model": "relict:block/album_portal",
       "y": 90
     },
-    "facing=east,half=upper": {
+    "facing=east,half=lower,framed=true": {
       "model": "relict:block/album_portal",
       "y": 90
     },
-    "facing=south,half=lower": {
-      "model": "relict:block/album_portal"
-    },
-    "facing=south,half=upper": {
-      "model": "relict:block/album_portal"
-    },
-    "facing=west,half=lower": {
+    "facing=east,half=upper,framed=false": {
       "model": "relict:block/album_portal",
       "y": 90
     },
-    "facing=west,half=upper": {
+    "facing=east,half=upper,framed=true": {
+      "model": "relict:block/album_portal",
+      "y": 90
+    },
+    "facing=south,half=lower,framed=false": {
+      "model": "relict:block/album_portal"
+    },
+    "facing=south,half=lower,framed=true": {
+      "model": "relict:block/album_portal"
+    },
+    "facing=south,half=upper,framed=false": {
+      "model": "relict:block/album_portal"
+    },
+    "facing=south,half=upper,framed=true": {
+      "model": "relict:block/album_portal"
+    },
+    "facing=west,half=lower,framed=false": {
+      "model": "relict:block/album_portal",
+      "y": 90
+    },
+    "facing=west,half=lower,framed=true": {
+      "model": "relict:block/album_portal",
+      "y": 90
+    },
+    "facing=west,half=upper,framed=false": {
+      "model": "relict:block/album_portal",
+      "y": 90
+    },
+    "facing=west,half=upper,framed=true": {
       "model": "relict:block/album_portal",
       "y": 90
     }

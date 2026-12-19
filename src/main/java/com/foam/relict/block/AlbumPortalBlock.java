@@ -2,7 +2,7 @@ package com.foam.relict.block;
 
 import com.foam.relict.registry.ModBlocks;
 import com.foam.relict.registry.ModParticles;
-import com.foam.relict.world.OldWorldKeys;
+import com.foam.relict.historical.HistoricalContent;
 import com.foam.relict.world.OldWorldTeleporter;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -26,23 +26,25 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** The two-block aperture attached to an album. */
+/** Each doorway block retains the old half/facing values; framed gates additionally validate the full row. */
 public final class AlbumPortalBlock extends HorizontalDirectionalBlock implements Portal {
     public static final MapCodec<AlbumPortalBlock> CODEC = simpleCodec(AlbumPortalBlock::new);
     public static final int FRAME_HEIGHT = 4;
+    public static final BooleanProperty FRAMED = BooleanProperty.create("framed");
     private static final VoxelShape PLANE_X = box(0, 0, 6, 16, 16, 10);
     private static final VoxelShape PLANE_Z = box(6, 0, 0, 10, 16, 16);
 
     public AlbumPortalBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH)
-                .setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.LOWER));
+                .setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.LOWER).setValue(FRAMED,false));
     }
 
     @Override
@@ -50,7 +52,7 @@ public final class AlbumPortalBlock extends HorizontalDirectionalBlock implement
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, BlockStateProperties.DOUBLE_BLOCK_HALF);
+        builder.add(FACING, BlockStateProperties.DOUBLE_BLOCK_HALF, FRAMED);
     }
 
     @Override
@@ -68,80 +70,38 @@ public final class AlbumPortalBlock extends HorizontalDirectionalBlock implement
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
-    private static BlockState part(Direction facing, DoubleBlockHalf half) {
-        return ModBlocks.ALBUM_PORTAL.get().defaultBlockState().setValue(FACING, facing)
-                .setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, half);
+    static BlockState part(Direction facing,DoubleBlockHalf half,boolean framed) {
+        return ModBlocks.ALBUM_PORTAL.get().defaultBlockState().setValue(FACING,facing)
+                .setValue(BlockStateProperties.DOUBLE_BLOCK_HALF,half).setValue(FRAMED,framed);
     }
 
-    private static boolean open(Level level, BlockPos album, Direction facing) {
-        if (isOpen(level, album)) return true;
-        var lower = album.above();
-        var upper = album.above(2);
-        if (level.isOutsideBuildHeight(upper) || !level.getWorldBorder().isWithinBounds(upper)
-                || !level.isEmptyBlock(lower) || !level.isEmptyBlock(upper)) return false;
-        // Put both parts in place before notifying neighbors so a half can't see an incomplete gate.
-        if (!level.setBlock(lower, part(facing, DoubleBlockHalf.LOWER), UPDATE_CLIENTS | UPDATE_KNOWN_SHAPE)) return false;
-        if (!level.setBlock(upper, part(facing, DoubleBlockHalf.UPPER), UPDATE_CLIENTS | UPDATE_KNOWN_SHAPE)) {
-            level.removeBlock(lower, false);
-            return false;
-        }
-        level.updateNeighborsAt(lower, ModBlocks.ALBUM_PORTAL.get());
-        level.updateNeighborsAt(upper, ModBlocks.ALBUM_PORTAL.get());
-        return true;
-    }
-
-    public static boolean canBuildFrame(Level level, BlockPos album, Direction facing) {
-        var frame = frameBlock(level);
-        for (var pos : framePositions(album, facing)) {
-            if (!canUsePosition(level, pos) || !(level.isEmptyBlock(pos) || level.getBlockState(pos).is(frame))) return false;
-        }
-        if (!canUsePosition(level, album) || !canUsePosition(level, album.above())
-                || !canUsePosition(level, album.above(2))) return false;
-        return isOpen(level, album) || (level.isEmptyBlock(album.above()) && level.isEmptyBlock(album.above(2)));
-    }
-
-    public static boolean buildFrame(Level level, BlockPos album, Direction facing) {
-        if (!canBuildFrame(level, album, facing) || !open(level, album, facing)) return false;
-        for (var pos : framePositions(album, facing)) {
-            if (level.isEmptyBlock(pos)) level.setBlockAndUpdate(pos, frameBlock(level).defaultBlockState());
-        }
-        return true;
+    public static boolean buildFrame(Level level,BlockPos album,Direction facing) {
+        var gate=AlbumGate.row(level,album);
+        return gate!=null&&gate.facing()==facing&&gate.build(level,false,java.util.Map.of());
     }
 
     public static Block frameBlock(Level level) {
-        return level.dimension().equals(OldWorldKeys.OLD_WORLD) ? ModBlocks.COBBLESTONE.get() : Blocks.COBBLESTONE;
+        return HistoricalContent.GLOWING_OBSIDIAN.get();
     }
 
-    public static boolean canUsePosition(Level level, BlockPos pos) {
-        return !level.isOutsideBuildHeight(pos) && level.getWorldBorder().isWithinBounds(pos) && level.hasChunkAt(pos);
+    public static boolean canUsePosition(Level level,BlockPos pos) {
+        return !level.isOutsideBuildHeight(pos)&&level.getWorldBorder().isWithinBounds(pos)&&level.hasChunkAt(pos);
     }
 
-    private static java.util.List<BlockPos> framePositions(BlockPos album, Direction facing) {
-        var side = facing.getClockWise();
-        var positions = new java.util.ArrayList<BlockPos>(2 * FRAME_HEIGHT + 1);
-        for (int height = 0; height < FRAME_HEIGHT; height++) {
-            var center = album.above(height);
-            positions.add(center.relative(side));
-            positions.add(center.relative(side.getOpposite()));
-            if (height == FRAME_HEIGHT - 1) positions.add(center);
+    public static boolean isOpen(LevelReader level,BlockPos album) {
+        return AlbumGate.openAt(level,album)!=null;
+    }
+
+    public static boolean touches(Level level,BlockPos album,AABB bounds) {
+        var gate=AlbumGate.openAt(level,album);
+        return gate!=null&&gate.touches(bounds);
+    }
+
+    public static void validateColumn(Level level,BlockPos base) {
+        if(level instanceof ServerLevel) for(int i=1;i<=2;i++) {
+            var at=base.above(i);
+            if(level.getBlockState(at).is(ModBlocks.ALBUM_PORTAL.get()))level.scheduleTick(at,ModBlocks.ALBUM_PORTAL.get(),1);
         }
-        return positions;
-    }
-
-    public static boolean isOpen(LevelReader level, BlockPos album) {
-        var base = level.getBlockState(album);
-        if (!base.is(ModBlocks.OLD_ALBUM.get())) return false;
-        var facing = base.getValue(FACING);
-        return level.getBlockState(album.above()).equals(part(facing, DoubleBlockHalf.LOWER))
-                && level.getBlockState(album.above(2)).equals(part(facing, DoubleBlockHalf.UPPER));
-    }
-
-    public static boolean touches(Level level, BlockPos album, AABB bounds) {
-        if (!isOpen(level, album)) return false;
-        var facing = level.getBlockState(album).getValue(FACING);
-        var shape = facing.getAxis() == Direction.Axis.Z ? PLANE_X : PLANE_Z;
-        return bounds.intersects(shape.bounds().move(album.above()))
-                || bounds.intersects(shape.bounds().move(album.above(2)));
     }
 
     private static BlockPos album(BlockState state, BlockPos pos) {
@@ -151,8 +111,24 @@ public final class AlbumPortalBlock extends HorizontalDirectionalBlock implement
     @Override
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState,
                                      LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        return direction.getAxis() == Direction.Axis.Y && !isOpen(level, album(state, pos))
-                ? Blocks.AIR.defaultBlockState() : state;
+        // On normal block updates validate on the next server tick, after a whole row has changed.
+        if(level instanceof ServerLevel server)server.scheduleTick(pos,this,1);
+        return state;
+    }
+
+    @Override
+    protected void tick(BlockState state,ServerLevel level,BlockPos pos,RandomSource random) {
+        var base=album(state,pos);
+        var gate=AlbumGate.openAt(level,base);
+        if(gate!=null)return;
+        if(state.getValue(FRAMED)) {
+            // A gate touching an unloaded neighbour is not known to be broken. Do not destroy part of it.
+            var right=state.getValue(FACING).getClockWise();
+            for(int offset=-AlbumGate.MAX_WIDTH;offset<=AlbumGate.MAX_WIDTH;offset++)
+                if(!level.hasChunkAt(base.relative(right,offset)))return;
+        }
+        level.removeBlock(pos,false);
+        validateColumn(level,base);
     }
 
     @Override

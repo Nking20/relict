@@ -85,6 +85,14 @@ final class InfdevMonoliths {
     private Field candidate(int cellX, int cellZ) {
         var random = RandomSource.create(seed ^ SALT ^ ((long) cellX * 341873128712L) ^ ((long) cellZ * 132897987541L));
         if (random.nextInt(CHANCE) != 0) return null;
+        for(int attempt=0;attempt<6;attempt++){
+            var field=tryField(cellX,cellZ,random);
+            if(field!=null)return field;
+        }
+        return null;
+    }
+
+    private Field tryField(int cellX,int cellZ,RandomSource random) {
         int startX = cellX * CELL_SIZE;
         int startZ = cellZ * CELL_SIZE;
         int x = startX + CELL_MARGIN + random.nextInt(CELL_SIZE - CELL_MARGIN * 2);
@@ -163,7 +171,7 @@ final class InfdevMonoliths {
             int dz = shape.radiusZ + site.clearance;
             for (int x = (shape.x - dx) >> 4; x <= (shape.x + dx) >> 4; x++) {
                 for (int z = (shape.z - dz) >> 4; z <= (shape.z + dz) >> 4; z++) {
-                    if (site.placement.isStructureChunk(structureState, x, z)) return true;
+                    if (site.placement.isStructureChunk(structureState, x, z)&&site.eligible.test(x,z)) return true;
                 }
             }
         }
@@ -218,5 +226,5 @@ final class InfdevMonoliths {
         }
     }
 
-    record ReservedSite(StructurePlacement placement, int clearance) {}
+    record ReservedSite(StructurePlacement placement, int clearance, java.util.function.BiPredicate<Integer,Integer> eligible) {}
 }

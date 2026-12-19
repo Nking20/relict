@@ -32,6 +32,7 @@ public final class LowHeadSteve extends PathfinderMob implements com.foam.relict
     @Override public com.foam.relict.historical.ResidentInventory backpack(){return backpack;}
     @Override public boolean wantsToPickUp(net.minecraft.world.item.ItemStack stack){return backpack.canAddItem(stack);}
     @Override protected void pickUpItem(net.minecraft.world.entity.item.ItemEntity item){backpack.pickup(item);}
+    private static final int SEARCH_TICKS=40;
     private long lastMeleeAttack=Long.MIN_VALUE/2;
 
     public LowHeadSteve(EntityType<? extends LowHeadSteve> type, Level level) {
@@ -136,6 +137,36 @@ public final class LowHeadSteve extends PathfinderMob implements com.foam.relict
         goalSelector.addGoal(1,new RetreatAndEat());
         goalSelector.addGoal(1,new net.minecraft.world.entity.ai.goal.OpenDoorGoal(this,true));
         goalSelector.addGoal(2,new net.minecraft.world.entity.ai.goal.MeleeAttackGoal(this,1.1,true){
+            private BlockPos lastSeen;
+            private int hiddenTicks;
+            @Override public void start(){
+                super.start();
+                lastSeen=null;
+                hiddenTicks=0;
+            }
+            @Override public void stop(){
+                super.stop();
+                lastSeen=null;
+                hiddenTicks=0;
+            }
+            @Override public void tick(){
+                var target=getTarget();
+                if(target==null)return;
+                if(hasLineOfSight(target)){
+                    lastSeen=target.blockPosition();
+                    hiddenTicks=0;
+                    super.tick();
+                    return;
+                }
+                if(++hiddenTicks>=SEARCH_TICKS||lastSeen==null){
+                    setTarget(null);
+                    getNavigation().stop();
+                    return;
+                }
+                // Search only the last witnessed location, not a player moving behind solid blocks.
+                if(hiddenTicks==1||hiddenTicks%10==0)
+                    getNavigation().moveTo(lastSeen.getX()+.5,lastSeen.getY(),lastSeen.getZ()+.5,.90);
+            }
             @Override public boolean canContinueToUse(){
                 var target=getTarget();
                 return target!=null&&target.isAlive()&&canAttack(target)&&combatArea(target)
@@ -258,7 +289,8 @@ public final class LowHeadSteve extends PathfinderMob implements com.foam.relict
         @Override public void start() { remaining = adjustedTickDelay(80); }
         @Override public boolean canContinueToUse() {
             return getTarget()==null&&remaining > 0 && watched != null && watched.isAlive() && !watched.isSpectator()
-                    && isWithinRestriction(watched.blockPosition()) && distanceToSqr(watched) <= 81;
+                    && isWithinRestriction(watched.blockPosition()) && distanceToSqr(watched) <= 81
+                    && hasLineOfSight(watched);
         }
 
         @Override public void tick() {

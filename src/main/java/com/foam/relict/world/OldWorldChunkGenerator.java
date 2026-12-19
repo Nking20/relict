@@ -95,16 +95,19 @@ public final class OldWorldChunkGenerator extends NoiseBasedChunkGenerator {
         var state=super.createState(structures,random,seed);
         var sites=new ArrayList<InfdevMonoliths.ReservedSite>();
         if(monolithsEnabled){
-            reserve(structures,sites,"old_strongholds",128);
-            reserve(structures,sites,"old_mineshafts",32);
-            reserve(structures,sites,"old_villages",80);
+            reserve(structures,sites,"old_strongholds",128,random);
+            reserve(structures,sites,"old_mineshafts",32,random);
+            reserve(structures,sites,"old_villages",80,random);
         }
         bindSeed(seed,state,sites);
         return state;
     }
-    private static void reserve(HolderLookup<StructureSet> structures,List<InfdevMonoliths.ReservedSite> sites,String name,int clearance){
+    private void reserve(HolderLookup<StructureSet> structures,List<InfdevMonoliths.ReservedSite> sites,String name,int clearance,RandomState random){
         var key=ResourceKey.create(Registries.STRUCTURE_SET,ResourceLocation.fromNamespaceAndPath(RelictMod.MODID,name));
-        structures.get(key).ifPresent(holder->sites.add(new InfdevMonoliths.ReservedSite(holder.value().placement(),clearance)));
+        structures.get(key).ifPresent(holder->sites.add(new InfdevMonoliths.ReservedSite(holder.value().placement(),clearance,(x,z)->{
+            var biome=getBiomeSource().getNoiseBiome((x<<2)+2,getSeaLevel()>>2,(z<<2)+2,random.sampler());
+            return holder.value().structures().stream().anyMatch(entry->entry.structure().value().biomes().contains(biome));
+        })));
     }
     InfdevMonoliths.Field monolithField(int x,int z){return terrain.monolithField(x,z);}
     InfdevMonoliths monolithPlanner(){return terrain.monoliths();}

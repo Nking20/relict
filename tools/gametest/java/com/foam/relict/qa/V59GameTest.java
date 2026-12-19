@@ -3,7 +3,9 @@ package com.foam.relict.qa;
 import com.foam.relict.april.*;
 import com.foam.relict.history.TechnicalRelics;
 import com.foam.relict.prim.*;
+import com.foam.relict.registry.ModItems;
 import com.foam.relict.world.*;
+import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
 import java.util.zip.GZIPInputStream;
@@ -13,6 +15,9 @@ import net.minecraft.gametest.framework.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.storage.LevelResource;
@@ -145,20 +150,47 @@ public final class V59GameTest {
         test.succeed();
     }
     @GameTest(template="survival_update")
-    public static void printRoundTrip(GameTestHelper test)throws Exception{
+    public static void oldPhotographAcceptsBothPapers(GameTestHelper test){
+        var recipe=(ShapelessRecipe)test.getLevel().getRecipeManager().byKey(id("old_photograph")).orElseThrow().value();
+        for(var paper:List.of(Items.PAPER,ModItems.PAPER.get())){
+            var input=CraftingInput.of(3,1,List.of(new ItemStack(paper),new ItemStack(Items.INK_SAC),new ItemStack(Items.ENDER_PEARL)));
+            test.assertTrue(recipe.matches(input,test.getLevel()),"Old Photograph must accept "+paper);
+        }
+        test.succeed();
+    }
+    @GameTest(template="survival_update")
+    public static void samePlayerCannotPayForConcurrentCameras(GameTestHelper test){
         var player=test.makeMockServerPlayerInLevel();
         try{
-            var camera=PrimContent.CAMERA.get().create(player.level());camera.moveTo(player.position());
-            var ticket=PhotoArchive.begin(player,camera);
-            test.assertTrue(!ticket.equals(PhotoArchive.LOCAL_ONLY),"Authorized camera");
-            var part=new byte[PhotoArchive.PART];Arrays.fill(part,(byte)97);
-            PhotoArchive.upload(player,new PhotoArchive.Part(UUID.randomUUID(),0,part));
-            PhotoArchive.upload(player,new PhotoArchive.Part(ticket,1,part));
-            PhotoArchive.upload(player,new PhotoArchive.Part(ticket,0,new byte[3]));
-            var print=PrimContent.PHOTOGRAPH.get();
-            test.assertTrue(player.getInventory().countItem(print)==0,"Rejected malformed prints");
-            for(int repeat=0;repeat<2;repeat++)for(int i=0;i<3;i++)PhotoArchive.upload(player,new PhotoArchive.Part(ticket,i,part));
-            test.assertTrue(player.getInventory().countItem(print)==1,"Single-use ticket");
+            player.setGameMode(GameType.SURVIVAL);
+            player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.PAPER,2));
+            var first=PrimContent.CAMERA.get().create(test.getLevel());
+            var second=PrimContent.CAMERA.get().create(test.getLevel());
+            first.interact(player,InteractionHand.MAIN_HAND);
+            test.assertTrue(player.getMainHandItem().getCount()==2,"Countdown reserves the camera without consuming paper");
+            second.interact(player,InteractionHand.MAIN_HAND);
+            test.assertTrue(player.getMainHandItem().getCount()==2,"Rejected second camera does not consume paper");
+        }finally{player.server.getPlayerList().remove(player);}
+        test.succeed();
+    }
+    @GameTest(template="survival_update",timeoutTicks=180)
+    public static void printRoundTrip(GameTestHelper test){
+        var player=test.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.PAPER,2));
+        var camera=PrimContent.CAMERA.get().create(player.level());camera.moveTo(player.position());
+        var ticket=PhotoArchive.begin(player,camera);
+        test.assertTrue(!ticket.equals(PhotoArchive.LOCAL_ONLY),"Authorized camera");
+        var part=new byte[PhotoArchive.PART];Arrays.fill(part,(byte)97);
+        PhotoArchive.upload(player,new PhotoArchive.Part(UUID.randomUUID(),0,part));
+        PhotoArchive.upload(player,new PhotoArchive.Part(ticket,1,part));
+        PhotoArchive.upload(player,new PhotoArchive.Part(ticket,0,new byte[3]));
+        var print=PrimContent.PHOTOGRAPH.get();
+        test.assertTrue(player.getInventory().countItem(print)==0,"Rejected malformed prints");
+        for(int repeat=0;repeat<2;repeat++)for(int i=0;i<3;i++)PhotoArchive.upload(player,new PhotoArchive.Part(ticket,i,part));
+        test.succeedWhen(()->{
+            test.assertTrue(player.getInventory().countItem(print)==1,"Single-use ticket yields one print after the file write");
+            test.assertTrue(player.getInventory().countItem(Items.PAPER)==1,"Only successful print delivery consumes one sheet");
             var stack=player.getInventory().items.stream().filter(s->s.is(print)).findFirst().orElseThrow();
             var tag=PhotoArchive.metadata(stack.copy());
             test.assertTrue(tag.getString("Number").matches("[0-9]{8}")&&PhotoArchive.successor(99999999)==1&&PhotoArchive.successor(12391299)==12391300,"Serial");
@@ -166,9 +198,9 @@ public final class V59GameTest {
             try(var stream=new GZIPInputStream(Files.newInputStream(path))){
                 var bytes=stream.readAllBytes();
                 test.assertTrue(bytes.length==PhotoArchive.SIZE&&bytes[bytes.length-1]==97,"Persisted pixels");
-            }
-        }finally{player.server.getPlayerList().remove(player);}
-        test.succeed();
+            }catch(IOException failure){throw new java.io.UncheckedIOException(failure);}
+            player.server.getPlayerList().remove(player);
+        });
     }
     @GameTest(template="survival_update",timeoutTicks=300)
     public static void fiveSites(GameTestHelper test){

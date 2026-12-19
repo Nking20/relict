@@ -41,9 +41,10 @@ public final class OldWorldBiomeSource extends BiomeSource {
         var anomalies=List.of("classic_chunk","infdev_chunk","error_chunk").stream()
                 .map(name->(Holder<Biome>)lookup.getOrThrow(ResourceKey.create(Registries.BIOME,
                         ResourceLocation.fromNamespaceAndPath("relict",name)))).toList();
-        return new OldWorldBiomeSource(biomes, chance, potato, woods, grove, anomalies);
+        return new OldWorldBiomeSource(biomes, chance, potato, woods, grove, anomalies, lookup.get(EternalNight.BIOME).map(holder -> holder));
     }));
     private final List<Holder<Biome>> anomalies;
+    private final Optional<Holder<Biome>> eternalNight;
     private final List<Holder<Biome>> biomes;
     private final List<Holder<Biome>> potatoBiomes;
     private final Optional<Holder<Biome>> indevWoods;
@@ -58,10 +59,11 @@ public final class OldWorldBiomeSource extends BiomeSource {
     }
     public OldWorldBiomeSource(List<Holder<Biome>> biomes,int chance,List<Holder<Biome>> potatoBiomes,
                                Optional<Holder<Biome>> indevWoods){
-        this(biomes, chance, potatoBiomes, indevWoods, Optional.empty(),List.of());
+        this(biomes, chance, potatoBiomes, indevWoods, Optional.empty(),List.of(),Optional.empty());
     }
     private OldWorldBiomeSource(List<Holder<Biome>> biomes, int chance, List<Holder<Biome>> potatoBiomes,
-                                Optional<Holder<Biome>> indevWoods, Optional<Holder<Biome>> leaflessBirch,List<Holder<Biome>> anomalies) {
+                                Optional<Holder<Biome>> indevWoods, Optional<Holder<Biome>> leaflessBirch,List<Holder<Biome>> anomalies, Optional<Holder<Biome>> eternalNight) {
+        this.eternalNight=eternalNight;
         this.anomalies=anomalies;
         this.indevWoods=indevWoods;
         this.leaflessBirch = leaflessBirch;
@@ -83,7 +85,7 @@ public final class OldWorldBiomeSource extends BiomeSource {
     @Override protected MapCodec<? extends BiomeSource> codec(){return CODEC;}
     @Override protected Stream<Holder<Biome>> collectPossibleBiomes(){
         return Stream.concat(Stream.concat(Stream.concat(biomes.stream(),anomalies.stream()), potatoBiomes.stream()),
-                Stream.concat(indevWoods.stream(), leaflessBirch.stream()));
+                Stream.concat(Stream.concat(indevWoods.stream(), leaflessBirch.stream()),eternalNight.stream()));
     }
     PotatoRegion potatoRegion(){return potatoBiomes.isEmpty() ? null : seeded.potato;}
     AnomalyTerrain.Region anomalyAt(int blockX, int blockZ) {
@@ -119,6 +121,7 @@ public final class OldWorldBiomeSource extends BiomeSource {
         int id = state.biomeAt(bx, bz);
         // A coherent climate overlay on legacy forest. It does not touch the terrain density
         // mapping or the eight indices serialized by older versions of PRIM.
+        if ((id==1 || id==4) && eternalNight.isPresent() && EternalNight.region(state.seed,bx,bz)) return eternalNight.get();
         if(id==4){
             if(biomes.size()>=9 && state.rainforestAt(bx,bz))id=8;
             else if(biomes.size()==10 && state.jungleAt(bx,bz))id=9;

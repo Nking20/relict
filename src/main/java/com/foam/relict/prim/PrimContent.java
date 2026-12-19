@@ -61,6 +61,8 @@ public final class PrimContent {
     public static final DeferredBlock<SouvenirBlock> RED_HAT_MOAI=souvenir("red_hat_moai");
     public static final DeferredBlock<SouvenirBlock> MINI_MINECART=souvenir("mini_minecart");
     public static final DeferredBlock<SouvenirBlock> MINI_PYRAMID=souvenir("mini_pyramid");
+    public static final DeferredBlock<SouvenirBlock> MINI_OBELISK=souvenir("mini_obelisk");
+    public static final DeferredBlock<SouvenirBlock> MINI_STONEHENGE=souvenir("mini_stonehenge");
     private static DeferredBlock<SouvenirBlock> souvenir(String name){
         var block=BLOCKS.registerBlock(name,SouvenirBlock::new,BlockBehaviour.Properties.of()
                 .mapColor(MapColor.STONE).strength(1.3F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops());
@@ -89,6 +91,8 @@ public final class PrimContent {
                 e.accept(RED_HAT_MOAI.get());
                 e.accept(MINI_MINECART.get());
                 e.accept(MINI_PYRAMID.get());
+                e.accept(MINI_OBELISK.get());
+                e.accept(MINI_STONEHENGE.get());
 
                 e.accept(QUIVER_ITEM.get());
             }

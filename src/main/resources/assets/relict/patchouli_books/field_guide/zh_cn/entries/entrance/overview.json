@@ -1,0 +1,19 @@
+{
+  "name": "相册与照片",
+  "icon": "relict:old_photograph",
+  "category": "relict:entrance",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "并排摆放 1～4 个朝向相同的相册，以发光黑曜石作两侧立柱和横梁。连同相册，门框高四格，宽度比相册数量多两格。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "手持「照片」对相册使用。只有成功激活新门才消耗一张旧照片；站在门内片刻即可通行，穿越本身不消耗照片。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "已有且有效的双向联结优先。否则会在对应 X/Z 坐标附近寻找空闲的门，或尝试在安全处建返程门。请让两侧都保持畅通。"
+    }
+  ]
+}

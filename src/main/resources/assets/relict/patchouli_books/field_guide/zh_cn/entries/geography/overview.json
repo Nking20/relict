@@ -1,0 +1,15 @@
+{
+  "name": "读懂旧界地貌",
+  "icon": "minecraft:compass",
+  "category": "relict:geography",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "经典区块与无限开发版区块让人想起早期地貌。异常区块和远境是特殊地形；探索远处前带上食物和方块，留一条好走的回程路线。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "古老橡树高过普通树冠。永夜之地只改变当地的天空。边界按外界时间在黄昏至夜间开放；白天被留在里面时，等到黄昏再走。"
+    }
+  ]
+}

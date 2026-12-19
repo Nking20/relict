@@ -34,7 +34,7 @@ public final class OldSky {
     public static int showerTime(long time) {
         long day = Math.floorDiv(time,24000);
         int age = Math.floorMod(time,24000) - 14000 - draw(day,154,2500);
-        return draw(day,991,8)==0 && age>=0 && age<2400+draw(day,723,3601) ? age : -1;
+        return draw(day,991,5)==0 && age>=0 && age<2400+draw(day,723,3601) ? age : -1;
     }
     public static boolean strange(long day) { return draw(day,379,20)==0; }
     public static float fogLimit(long time) {

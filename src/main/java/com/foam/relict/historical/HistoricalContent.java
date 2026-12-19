@@ -41,7 +41,7 @@ public final class HistoricalContent {
             p->new FlowerPotBlock(()->(FlowerPotBlock)Blocks.FLOWER_POT,CYAN_ROSE,p),BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_POPPY));
     public static final DeferredBlock<NetherReactorBlock> REACTOR=BLOCKS.registerBlock("nether_reactor_core",NetherReactorBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3,6));
-    public static final DeferredBlock<Block> GLOWING_OBSIDIAN=BLOCKS.registerSimpleBlock("glowing_obsidian",
+    public static final DeferredBlock<Block> GLOWING_OBSIDIAN=BLOCKS.registerBlock("glowing_obsidian",com.foam.relict.block.GlowingObsidianBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.OBSIDIAN).strength(50,1200).lightLevel(s->12));
     public static final DeferredBlock<Block> OLD_NETHERRACK=BLOCKS.registerSimpleBlock("old_netherrack",BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERRACK));
     public static final DeferredBlock<SoulSandBlock> OLD_SOUL_SAND = BLOCKS.registerBlock("old_soul_sand",

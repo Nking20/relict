@@ -42,6 +42,23 @@ public final class SouvenirBlock extends HorizontalDirectionalBlock {
         return shapes;
     }
 
+    private static final VoxelShape MINI_OBELISK_SHAPE=Shapes.or(box(3,0,3,13,2,13),box(5,2,5,11,4,11),box(6,4,6,10,12,10),box(7,12,7,9,15,9),box(7.5,15,7.5,8.5,16,8.5));
+    private static final VoxelShape[] MINI_STONEHENGE_SHAPES=turn(Shapes.or(box(2,0,2,14,1,14),box(3,1,3,5,6,5),box(7,1,2,9,6,4),box(11,1,3,13,6,5),box(2,1,7,4,6,9),box(12,1,7,14,6,9),box(3,1,11,5,6,13),box(11,1,11,13,6,13),box(3,6,3,9,7,5),box(11,6,3,13,7,9),box(2,6,7,4,7,13),box(6,1,6,7,7,8),box(9,1,6,10,7,8),box(6,7,6,10,8,8),box(7,1,12,10,2,13)));
+    private static VoxelShape[] turn(VoxelShape shape){
+        var results=new VoxelShape[4];
+        for(var direction:Direction.Plane.HORIZONTAL){
+            double sin=direction.getStepX(),cos=-direction.getStepZ();
+            var result=new VoxelShape[]{Shapes.empty()};
+            shape.forAllBoxes((a,b,c,d,e,f)->{
+                double x=0.5+(a-0.5)*cos-(c-0.5)*sin, xx=0.5+(d-0.5)*cos-(f-0.5)*sin;
+                double z=0.5+(a-0.5)*sin+(c-0.5)*cos, zz=0.5+(d-0.5)*sin+(f-0.5)*cos;
+                result[0]=Shapes.or(result[0],Shapes.box(Math.min(x,xx),b,Math.min(z,zz),Math.max(x,xx),e,Math.max(z,zz)));
+            });
+            results[direction.get2DDataValue()]=result[0];
+        }
+        return results;
+    }
+
     public SouvenirBlock(Properties props){
         super(props);
         registerDefaultState(stateDefinition.any().setValue(FACING,Direction.NORTH));
@@ -53,6 +70,8 @@ public final class SouvenirBlock extends HorizontalDirectionalBlock {
     }
     @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext ctx){
         if(this==PrimContent.MINI_PYRAMID.get())return PYRAMID;
+        if(this==PrimContent.MINI_OBELISK.get())return MINI_OBELISK_SHAPE;
+        if(this==PrimContent.MINI_STONEHENGE.get())return MINI_STONEHENGE_SHAPES[state.getValue(FACING).get2DDataValue()];
         if(this==PrimContent.MINI_MINECART.get())return state.getValue(FACING).getAxis()==Direction.Axis.Z
                 ?box(.5,0,3,15.5,9,13):box(3,0,.5,13,9,15.5);
         if (this==PotatoIslandBlocks.POTATO_MOAI.get() || this==PotatoIslandBlocks.CORRUPTED_POTATO_MOAI.get()

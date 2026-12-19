@@ -1,0 +1,11 @@
+{
+  "type": "relict:human_site",
+  "kind": 0,
+  "biomes": [
+    "relict:old_plains",
+    "relict:old_birch_forest"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

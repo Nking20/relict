@@ -2,6 +2,7 @@ package com.foam.relict.qa;
 
 import com.foam.relict.RelictMod;
 import com.foam.relict.block.AlbumPortalBlock;
+import com.foam.relict.block.AlbumGate;
 import com.foam.relict.block.OldAlbumBlock;
 import com.foam.relict.historical.*;
 import com.foam.relict.registry.*;
@@ -47,7 +48,7 @@ public final class IcePhotoGameTest {
         p.teleportTo(t.getLevel(),at.getX()+.5,at.getY(),at.getZ()+.5,Set.of(),0,0);return p;
     }
     private static void preload(ServerLevel level,BlockPos p){
-        int margin = OldWorldTeleporter.SEARCH_RADIUS + 4;
+        int margin = OldWorldTeleporter.SEARCH_RADIUS + AlbumGate.MAX_WIDTH + 2;
         for(int x=(p.getX()-margin)>>4;x<=((p.getX()+margin)>>4);x++)
             for(int z=(p.getZ()-margin)>>4;z<=((p.getZ()+margin)>>4);z++)level.getChunk(x,z);
     }
@@ -122,75 +123,99 @@ public final class IcePhotoGameTest {
         tickPortal(player, OldWorldTeleporter.PORTAL_WAIT_TICKS);
     }
 
-    @GameTest(batch="ice_photo_travel",template="survival_update",timeoutTicks=200)
+    private static void albums(ServerLevel level,BlockPos base,Direction facing,int width) {
+        for(int i=0;i<width;i++)level.setBlockAndUpdate(base.relative(facing.getClockWise(),i),
+                ModBlocks.OLD_ALBUM.get().defaultBlockState().setValue(OldAlbumBlock.FACING,facing));
+    }
+    private static void move(ServerPlayer player,ServerLevel level,Vec3 at) {
+        player.teleportTo(level,at.x,at.y,at.z,Set.of(),0,0);
+    }
+
+    @GameTest(batch="ice_photo_travel",templateNamespace="relict_phase1_test",template="survival_update",timeoutTicks=200)
     public static void albumGatePairsAndReturns(GameTestHelper t) {
         var source=t.getLevel();
         var target=source.getServer().getLevel(OldWorldKeys.OLD_WORLD);
-        var album=t.absolutePos(new BlockPos(3,170,3));
-        preload(source,album);preload(target,album);platform(source,album);platform(target,album);
-        var at=album.north(2);
-        var lower=album.above();
-        var upper=album.above(2);
-        var state=ModBlocks.OLD_ALBUM.get().defaultBlockState();
-        source.setBlock(album,state,3);
-        var player=player(t,at);
-        player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ModItems.OLD_PHOTOGRAPH.get()));
+        var player=player(t,t.absolutePos(new BlockPos(3,170,3)));
         try {
-            source.setBlock(upper,Blocks.OAK_PLANKS.defaultBlockState(),3);
-            usePhoto(source,album,player);
-            t.assertTrue(source.isEmptyBlock(lower) && source.getBlockState(upper).is(Blocks.OAK_PLANKS),
-                    "Blocked slot is not replaced and the portal stays closed");
-            source.removeBlock(upper,false);
-            for(var facing:Direction.Plane.HORIZONTAL) {
-                source.setBlock(album,state.setValue(OldAlbumBlock.FACING,facing),3);
-                t.assertTrue(AlbumPortalBlock.buildFrame(source,album,facing) && AlbumPortalBlock.isOpen(source,album),
-                        "Frame and both portal halves form when facing "+facing);
-                var shape=source.getBlockState(lower).getShape(source,lower).bounds();
-                t.assertTrue((shape.getXsize()>shape.getZsize())==(facing.getAxis()==Direction.Axis.Z),
-                        "Portal outline follows album facing");
-                source.removeBlock(album,false);
-                t.assertTrue(source.isEmptyBlock(lower)&&source.isEmptyBlock(upper),"Breaking the album clears both halves");
-                for (int height = 0; height < 4; height++) {
-                    var row = album.above(height);
-                    source.removeBlock(row.relative(facing.getClockWise()), false);
-                    source.removeBlock(row.relative(facing.getCounterClockWise()), false);
-                    if (height == 3) source.removeBlock(row, false);
+            int caseNumber=0;
+            for(int from=1;from<=2;from++)for(int to=1;to<=2;to++){
+                var entrance=t.absolutePos(new BlockPos(3+128*caseNumber++,170,3));
+                var exit=entrance.offset(4,0,3);
+                preload(source,entrance);preload(target,exit);platform(source,entrance);platform(target,exit);
+                albums(source,entrance,Direction.NORTH,from);albums(target,exit,Direction.WEST,to);
+                var stack=new ItemStack(ModItems.OLD_PHOTOGRAPH.get(),3);
+                player.setItemInHand(InteractionHand.MAIN_HAND,stack);
+                move(player,source,Vec3.atBottomCenterOf(entrance.north(2)));
+                var blocked=entrance.above(2);
+                for(var obstruction:List.of(Blocks.OAK_PLANKS,Blocks.WATER,Blocks.CHEST)){
+                    source.setBlockAndUpdate(blocked,obstruction.defaultBlockState());
+                    usePhoto(source,entrance,player);
+                    t.assertTrue(source.isEmptyBlock(entrance.above())&&source.getBlockState(blocked).is(obstruction)
+                            &&stack.getCount()==3,"Solid, water or container aborts entire transaction");
                 }
+                source.removeBlock(blocked,false);
+                var plant=Blocks.TALL_GRASS.defaultBlockState();
+                var half=net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF;
+                source.setBlock(entrance.above(),plant,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+                source.setBlock(entrance.above(2),plant.setValue(half,net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+                var glow=HistoricalContent.GLOWING_OBSIDIAN.get();
+                source.setBlockAndUpdate(entrance.west().above(2),glow.defaultBlockState());
+                usePhoto(source,entrance.east(from-1),player);
+                var gate=AlbumGate.openAt(source,entrance);
+                t.assertTrue(gate!=null&&gate.width()==from&&gate.base().equals(entrance)&&stack.getCount()==2,"Tall grass replaced atomically; any album consumes exactly one photograph per gate");
+                t.assertTrue(source.getBlockState(entrance.west().above(2)).is(glow)&&source.getBlockState(entrance.east(from).above(3)).is(glow),"Frame can reuse the player's glowing obsidian; outside width is N+2");
+                usePhoto(source,entrance,player);
+                t.assertTrue(stack.getCount()==2,"An active gate does not consume a second photograph");
+                t.assertTrue(AlbumPortalBlock.buildFrame(target,exit,Direction.WEST),"Existing nearby gate has its own width and orientation");
+                var destinationGate=AlbumGate.openAt(target,exit);
+                move(player,target,Vec3.atBottomCenterOf(exit.west(2)));
+                OldWorldTeleporter.prepare(player,exit);
+                double fraction=.69;
+                move(player,source,gate.interior(fraction));tickPortal(player,1);
+                player.getCooldowns().removeCooldown(ModItems.OLD_PHOTOGRAPH.get());
+                var in=player.blockPosition();
+                source.getBlockState(in).entityInside(source,in,player);
+                tickPortal(player,OldWorldTeleporter.PORTAL_WAIT_TICKS-1);
+                t.assertTrue(player.serverLevel()==source,"The portal waits while confusion builds");
+                tickPortal(player,1);
+                t.assertTrue(player.serverLevel()==target&&player.position().distanceTo(destinationGate.interior(fraction))<.01
+                        &&Math.abs(net.minecraft.util.Mth.wrapDegrees(player.getYRot()+90))<.01,"Arrival is inside the existing, rotated gate, at the same width fraction: "+from+" to "+to);
+                player.getCooldowns().removeCooldown(ModItems.OLD_PHOTOGRAPH.get());
+                in=player.blockPosition();enterPortal(target,in,player);
+                t.assertTrue(player.serverLevel()==target,"Staying inside cannot retrigger even after cooldown");
+                move(player,target,Vec3.atBottomCenterOf(exit.west(2)));tickPortal(player,1);
+                move(player,target,destinationGate.interior(fraction));
+                enterPortal(target,player.blockPosition(),player);
+                t.assertTrue(player.serverLevel()==source&&player.position().distanceTo(gate.interior(fraction))<.01&&stack.getCount()==2,
+                        "After leaving, the reciprocal link returns into the same gate without spending another photograph");
             }
-            source.setBlock(album,state,3);
-            usePhoto(source,album,player);
-            source.removeBlock(upper,false);
-            t.assertTrue(source.isEmptyBlock(lower),"Breaking a half removes its partner");
-            usePhoto(source,album,player);
-            t.assertTrue(player.serverLevel()==source && AlbumPortalBlock.isOpen(target,album),
-                    "Activating the entrance creates an active matching gate without moving the player");
-            player.teleportTo(source,lower.getX()+.5,lower.getY(),lower.getZ()+.5,Set.of(),0,0);
-            source.getBlockState(lower).entityInside(source,lower,player);
-            tickPortal(player, OldWorldTeleporter.PORTAL_WAIT_TICKS - 2);
-            t.assertTrue(player.serverLevel()==source, "The portal waits while the confusion overlay builds");
-            tickPortal(player, 2);
-            t.assertTrue(player.serverLevel()==target && player.blockPosition().equals(at),
-                    "Entering the portal uses the safe arrival area beside the matched album");
-            t.assertTrue(player.getMainHandItem().getCount()==1,"Opening and travelling do not consume the photograph");
-            t.assertTrue(source.getBlockState(album.west()).is(Blocks.COBBLESTONE)
-                    && source.getBlockState(album.above(3)).is(Blocks.COBBLESTONE)
-                    && target.getBlockState(album.east()).is(ModBlocks.COBBLESTONE.get())
-                    && target.getBlockState(album.above(3)).is(ModBlocks.COBBLESTONE.get()),"Frame uses each world's cobblestone");
-            var aboveLintel = album.above(4);
-            for (var world : List.of(source, target)) {
-                t.assertTrue(world.isEmptyBlock(aboveLintel.west()) && world.isEmptyBlock(aboveLintel)
-                        && world.isEmptyBlock(aboveLintel.east()), "Both gates finish at one row above the aperture");
-            }
-            player.getCooldowns().removeCooldown(ModItems.OLD_PHOTOGRAPH.get());
-            player.teleportTo(target,lower.getX()+.5,lower.getY(),lower.getZ()+.5,Set.of(),0,0);
-            enterPortal(target,lower,player);
-            t.assertTrue(player.serverLevel()==source && player.blockPosition().equals(at),
-                    "The other side leads back to the same source gate");
         } finally { source.getServer().getPlayerList().remove(player); }
         t.succeed();
     }
 
-    @GameTest(batch="ice_photo_travel",template="survival_update",timeoutTicks=100)
+    @GameTest(batch="ice_photo_travel",templateNamespace="relict_phase1_test",template="survival_update",timeoutTicks=100)
+    public static void albumGateBreakAndLegacy(GameTestHelper t) {
+        var level=t.getLevel();var base=t.absolutePos(new BlockPos(3,170,3));
+        preload(level,base);platform(level,base);
+        albums(level,base,Direction.NORTH,4);
+        t.assertTrue(AlbumPortalBlock.buildFrame(level,base,Direction.NORTH)&&AlbumGate.openAt(level,base.east(3)).width()==4,"Accept a true wide gate");
+        level.removeBlock(base.east(4).above(3),false);
+        t.assertTrue(!AlbumPortalBlock.isOpen(level,base),"Incomplete roof stops travel immediately");
+        t.runAfterDelay(5,()->{
+            for(int i=0;i<4;i++)t.assertTrue(level.isEmptyBlock(base.east(i).above())&&level.isEmptyBlock(base.east(i).above(2)),"A broken frame clears every portal column");
+            t.assertTrue(level.getBlockState(base.west()).is(HistoricalContent.GLOWING_OBSIDIAN.get()),"Remaining obsidian stays");
+            var legacy=base.south(5);
+            albums(level,legacy,Direction.NORTH,1);
+            var half=net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF;
+            var state=ModBlocks.ALBUM_PORTAL.get().defaultBlockState();
+            level.setBlock(legacy.above(),state,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+            level.setBlock(legacy.above(2),state.setValue(half,net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+            t.assertTrue(AlbumGate.openAt(level,legacy)!=null&&!AlbumGate.openAt(level,legacy).framed(),"Legacy palette without framed property remains valid");
+            t.succeed();
+        });
+    }
+
+    @GameTest(batch="ice_photo_travel",templateNamespace="relict_phase1_test",template="survival_update",timeoutTicks=100)
     public static void albumGateBuildsFallbackPlatform(GameTestHelper t) {
         var source = t.getLevel();
         var target = source.getServer().getLevel(OldWorldKeys.OLD_WORLD);
@@ -210,20 +235,54 @@ public final class IcePhotoGameTest {
         }
         var player = player(t, album.north(2));
         try {
-            source.setBlockAndUpdate(album, ModBlocks.OLD_ALBUM.get().defaultBlockState());
+            albums(source,album,Direction.NORTH,2);
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.OLD_PHOTOGRAPH.get()));
             usePhoto(source, album, player);
-            t.assertTrue(AlbumPortalBlock.isOpen(target, album), "Fallback keeps the corresponding album coordinates");
+            move(player,source,AlbumGate.openAt(source,album).interior(.5));
+            enterPortal(source,player.blockPosition(),player);
+            var gate=AlbumGate.openAt(target,album);
+            t.assertTrue(gate!=null&&gate.width()==2&&player.serverLevel()==target,"Fallback keeps corresponding coordinates, preserves width and moves player");
             t.assertTrue(target.getBlockState(album.north(2).below()).is(ModBlocks.COBBLESTONE.get()),
                     "Fallback provides a solid old-cobblestone landing platform");
-            t.assertTrue(OldWorldTeleporter.isSafeLanding(target, album.north(2), player), "Fallback arrival is safe");
+            t.assertTrue(player.position().distanceTo(gate.interior(.5))<.01,"Fallback arrives inside a safe portal aperture");
         } finally {
             source.getServer().getPlayerList().remove(player);
         }
         t.succeed();
     }
 
-    @GameTest(batch="ice_photo_travel",template="survival_update",timeoutTicks=100)
+    @GameTest(batch="ice_photo_travel",templateNamespace="relict_phase1_test",template="survival_update",timeoutTicks=200)
+    public static void simultaneousDoNotStealPortal(GameTestHelper t){
+        var source=t.getLevel();var target=source.getServer().getLevel(OldWorldKeys.OLD_WORLD);
+        var base=t.absolutePos(new BlockPos(280,170,450));
+        var second=base.east(8);var exit=base.east(4);var alternate=base.east(25);
+        for(var point:List.of(base,second)){preload(source,point);platform(source,point);}
+        for(var point:List.of(exit,alternate)){preload(target,point);platform(target,point);}
+        var first=player(t,base.north(2));var next=player(t,base.north(3));
+        try{
+            for(var point:List.of(base,second)){albums(source,point,Direction.NORTH,1);t.assertTrue(AlbumPortalBlock.buildFrame(source,point,Direction.NORTH),"Source frame");}
+            for(var point:List.of(exit,alternate)){albums(target,point,Direction.NORTH,1);t.assertTrue(AlbumPortalBlock.buildFrame(target,point,Direction.NORTH),"Target frame");}
+            move(first,target,Vec3.atBottomCenterOf(exit.north(2)));
+            OldWorldTeleporter.prepare(first,exit);OldWorldTeleporter.prepare(first,alternate);
+            var gate=AlbumGate.openAt(source,base);var exitGate=AlbumGate.openAt(target,exit);
+            move(first,source,gate.interior(.5));move(next,source,gate.interior(.5));
+            source.getBlockState(base.above()).entityInside(source,base.above(),first);
+            source.getBlockState(base.above()).entityInside(source,base.above(),next);
+            for(int i=0;i<=OldWorldTeleporter.PORTAL_WAIT_TICKS;i++){tickPortal(first,1);tickPortal(next,1);}
+            t.assertTrue(first.serverLevel()==target&&next.serverLevel()==target
+                    &&first.position().distanceTo(exitGate.interior(.5))<.01&&next.position().distanceTo(exitGate.interior(.5))<.01,
+                    "Two players entering the same single-width gate in the same ticks share its deterministic exit");
+            var secondGate=AlbumGate.openAt(source,second);
+            move(next,source,secondGate.interior(.5));tickPortal(next,1);
+            next.getCooldowns().removeCooldown(ModItems.OLD_PHOTOGRAPH.get());
+            enterPortal(source,second.above(),next);
+            t.assertTrue(next.serverLevel()==target&&next.position().distanceTo(AlbumGate.openAt(target,alternate).interior(.5))<.01,
+                    "A different source gate cannot steal a closer exit already paired with another valid source");
+        }finally{source.getServer().getPlayerList().remove(first);source.getServer().getPlayerList().remove(next);}
+        t.succeed();
+    }
+
+    @GameTest(batch="ice_photo_travel",templateNamespace="relict_phase1_test",template="survival_update",timeoutTicks=100)
     public static void pendingCancellation(GameTestHelper t)throws Exception{
         var source=t.getLevel();var at=t.absolutePos(new BlockPos(2051,170,3));preload(source,at);
         var album=at.below();platform(source,album);

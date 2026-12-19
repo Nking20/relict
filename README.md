@@ -11,33 +11,18 @@ NeoForge 1.21.1 / Java 21 初版工程。
 - 基础旧版地层：旧草方块、旧泥土、旧石头
 - 基础旧版矿石：煤、铁、金、红石、青金石、钻石
 
-## 运行命令
+## 运行与构建
 
-在项目根目录使用 Java 21。在 Windows 上执行以下命令。
+先安装 JDK 21，令 `JAVA_HOME` 指向它。在仓库根目录执行：
 
-```powershell
-.\gradlew.bat runClient
-```
+| 用途 | Windows (PowerShell) | Linux / macOS |
+| --- | --- | --- |
+| 编译 | `.\gradlew.bat compileJava` | `./gradlew compileJava` |
+| 构建 JAR | `.\gradlew.bat build` | `./gradlew build` |
+| 启动开发客户端 | `.\gradlew.bat runClient` | `./gradlew runClient` |
 
-在 Linux 或 macOS 上执行以下命令。
-
-```bash
-./gradlew runClient
-```
-
-## 构建命令
-
-Windows 构建命令如下。
-
-```powershell
-.\gradlew.bat build
-```
-
-Linux 或 macOS 构建命令如下。
-
-```bash
-./gradlew build
-```
+如果需要指定本机特有的 JDK 路径，请配置 `JAVA_HOME` 或用户目录下的
+`~/.gradle/gradle.properties`，不要把机器路径写进仓库。
 
 ## 注意
 

@@ -1,0 +1,15 @@
+{
+  "name": "Tools and Technical Relics",
+  "icon": "relict:pe_camera",
+  "category": "relict:technology",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The PE Camera makes Camera Prints. These keep your own pictures; use a Photograph instead if you need to open an Album Portal."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A Heat Block warms nearby snow and ice, including classic variants. The Nether Reactor Core recalls an early Pocket Edition device; it is not the same as an Album Portal."
+    }
+  ]
+}
