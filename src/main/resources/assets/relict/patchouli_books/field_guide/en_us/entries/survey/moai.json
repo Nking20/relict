@@ -1,0 +1,32 @@
+{
+  "name": "Moai",
+  "icon": "relict:moai",
+  "category": "relict:survey",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Historical Inspiration",
+      "text": "The moai of Rapa Nui are monumental figures carved by the island’s Polynesian people. Many stand on ceremonial platforms called ahu."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "In the Old World",
+      "text": "Look for a line of elongated faces and heavy brows. The Old World arranges its own statues in standing, fallen and water-worn groups.$(br2)$(l:relict:survey/overview)Survey Map$(/l)"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "relict:textures/gui/field_guide/survey/moai.png"
+      ],
+      "title": "Map Symbol",
+      "text": "The same symbol used on the in-game survey map."
+    },
+    {
+      "type": "patchouli:link",
+      "url": "https://whc.unesco.org/en/list/715/",
+      "link_text": "Visit source",
+      "text": "UNESCO · Rapa Nui"
+    }
+  ]
+}

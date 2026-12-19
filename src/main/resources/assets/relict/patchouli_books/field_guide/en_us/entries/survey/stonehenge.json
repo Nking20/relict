@@ -1,0 +1,40 @@
+{
+  "name": "Stonehenge",
+  "icon": "relict:mini_stonehenge",
+  "category": "relict:survey",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Historical Inspiration",
+      "text": "At Stonehenge in England, outer uprights once carried a continuous ring of lintels. Another arrangement of great stones stood within."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "In the Old World",
+      "text": "Compare the Old World ruin’s broken outer circle with its inner horseshoe. The miniature recreates the profile as a decoration.$(br2)$(l:relict:survey/overview)Survey Map$(/l)"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "relict:textures/gui/field_guide/survey/stonehenge_template.png"
+      ],
+      "title": "Structure Template",
+      "text": "Diagram from Relict’s structure template, not a game screenshot. Colors are illustrative."
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "relict:textures/gui/field_guide/survey/stonehenge.png"
+      ],
+      "title": "Map Symbol",
+      "text": "The same symbol used on the in-game survey map."
+    },
+    {
+      "type": "patchouli:link",
+      "url": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/description/",
+      "link_text": "Visit source",
+      "text": "English Heritage · Description of Stonehenge"
+    }
+  ]
+}

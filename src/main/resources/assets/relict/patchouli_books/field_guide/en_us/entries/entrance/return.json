@@ -1,0 +1,16 @@
+{
+  "name": "Finding Your Way Back",
+  "icon": "minecraft:compass",
+  "category": "relict:entrance",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Stand in the opening to cross. Travel does not consume photographs. An existing valid link is reused; otherwise the gate looks near matching X/Z coordinates for an available gate, or tries to build a safe return gate."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Keep both openings and their landings clear. If you carry an Old World Survey covering the area, using a gate can mark it. See $(l:relict:survey/overview)Survey maps$(/l)."
+    }
+  ]
+}

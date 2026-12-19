@@ -1,6 +1,6 @@
 {
-  "name": "Surveying Ruins",
-  "description": "Use a survey map and recognize surface landmarks.",
-  "icon": "minecraft:filled_map",
+  "name": "Ruins & Settlements",
+  "description": "Recognize ruins by their outlines. Leave the unopened rooms a mystery.",
+  "icon": "relict:textures/gui/field_guide/stamp_survey.png",
   "sortnum": 2
 }

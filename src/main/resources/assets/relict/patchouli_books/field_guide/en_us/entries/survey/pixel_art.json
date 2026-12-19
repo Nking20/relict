@@ -1,0 +1,13 @@
+{
+  "name": "Ground Mosaics",
+  "icon": "minecraft:white_wool",
+  "category": "relict:survey",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "In the Old World",
+      "text": "A Relict creation: patches of contrasting blocks form pictures across the ground. Get a little elevation to read the outline; missing pixels are part of the weathered design.$(br2)$(l:relict:survey/overview)Survey Map$(/l)"
+    }
+  ]
+}

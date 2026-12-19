@@ -1,0 +1,32 @@
+{
+  "name": "Obelisk",
+  "icon": "relict:mini_obelisk",
+  "category": "relict:survey",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Historical Inspiration",
+      "text": "Ancient Egyptian obelisks have a tall tapering shaft and a pyramidal tip. The unfinished example at Aswan still lies in its quarry."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "In the Old World",
+      "text": "The Old World’s version uses a stepped plinth and sandstone silhouette. A scaled-down model exists as a decoration.$(br2)$(l:relict:survey/overview)Survey Map$(/l)"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "relict:textures/gui/field_guide/survey/obelisk_template.png"
+      ],
+      "title": "Structure Template",
+      "text": "Diagram from Relict’s structure template, not a game screenshot. Colors are illustrative."
+    },
+    {
+      "type": "patchouli:link",
+      "url": "https://egymonuments.gov.eg/monuments/the-unfinished-obelisk/",
+      "link_text": "Visit source",
+      "text": "Egyptian Ministry of Tourism and Antiquities"
+    }
+  ]
+}

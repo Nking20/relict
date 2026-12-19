@@ -1,0 +1,20 @@
+{
+  "name": "远境",
+  "icon": "minecraft:spyglass",
+  "category": "relict:geography",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "默认情况下，X 或 Z 到达正负 8192 格，就会进入远境地形范围。旧地形噪声在这里形成高耸地貌。带足方块，记下回程方向。"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "relict:textures/gui/field_guide/terrain/far_lands.png"
+      ],
+      "title": "远境地形",
+      "text": "地形示意：高崖与裂隙。非游戏截图。"
+    }
+  ]
+}

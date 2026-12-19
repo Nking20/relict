@@ -1,6 +1,6 @@
 {
   "name": "旧界地理",
-  "description": "旧地貌、古老巨木和永夜之地。",
-  "icon": "minecraft:compass",
+  "description": "走过旧区块、远境与永夜边界。",
+  "icon": "relict:textures/gui/field_guide/stamp_geography.png",
   "sortnum": 1
 }

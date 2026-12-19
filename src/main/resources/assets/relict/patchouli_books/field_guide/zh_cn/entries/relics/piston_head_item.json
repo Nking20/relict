@@ -1,0 +1,13 @@
+{
+  "name": "活塞头",
+  "icon": "relict:piston_head_item",
+  "category": "relict:relics",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:piston_head_item",
+      "text": "保存独立活塞头的外形，不会带动周围方块。"
+    }
+  ]
+}

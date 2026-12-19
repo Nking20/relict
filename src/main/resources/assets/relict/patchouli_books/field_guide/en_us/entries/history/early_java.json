@@ -1,0 +1,16 @@
+{
+  "name": "Early PC and Java",
+  "icon": "minecraft:grass_block",
+  "category": "relict:history",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Mojang dates the first PC release to 2009 and the full release to 2011. $(l:https://www.minecraft.net/en-us/about-minecraft)Mojang: About Minecraft$(/l)."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The official Classic tribute showcases a small block palette. Relict adapts that feeling; it does not load the old client. $(l:https://www.minecraft.net/en-us/15th-anniversary)Mojang: Anniversary$(/l)."
+    }
+  ]
+}

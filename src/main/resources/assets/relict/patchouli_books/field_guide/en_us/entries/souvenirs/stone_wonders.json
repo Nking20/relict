@@ -1,0 +1,18 @@
+{
+  "name": "Stone Circle and Obelisk",
+  "icon": "relict:mini_stonehenge",
+  "category": "relict:souvenirs",
+  "sortnum": 30,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "text": "Look at the lintels across the standing stones, then the center of the ring. Leave space around the display for a clear view.",
+      "item": "relict:mini_stonehenge"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "text": "The obelisk tapers from a broad base. Try displaying it at the end of a shelf.",
+      "item": "relict:mini_obelisk"
+    }
+  ]
+}

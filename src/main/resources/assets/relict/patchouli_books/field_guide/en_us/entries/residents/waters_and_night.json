@@ -1,0 +1,29 @@
+{
+  "name": "Water and Night",
+  "icon": "minecraft:bone",
+  "category": "relict:residents",
+  "sortnum": 80,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "relict:old_squid",
+      "name": "Old Squid",
+      "text": "Found in old rivers and seas. Watch for a dark silhouette below the surface.",
+      "scale": 0.65
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "relict:old_zombie",
+      "name": "Old Zombie",
+      "text": "Give it room after dark. The familiar old skin does not make it a friendly visitor.",
+      "scale": 0.65
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "relict:old_skeleton",
+      "name": "Old Skeleton",
+      "text": "Use cover against its arrows. When defeated, it scatters its bones in a way its modern cousin does not.",
+      "scale": 0.65
+    }
+  ]
+}

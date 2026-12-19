@@ -1,6 +1,6 @@
 {
-  "name": "历史资料",
-  "description": "区分可查证的历史与模组创作。",
-  "icon": "minecraft:book",
-  "sortnum": 5
+  "name": "历史档案",
+  "description": "把原版的旧记录与旧界的再演分开放。",
+  "icon": "relict:textures/gui/field_guide/stamp_history.png",
+  "sortnum": 8
 }

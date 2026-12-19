@@ -1,0 +1,13 @@
+{
+  "name": "半张床",
+  "icon": "relict:half_bed",
+  "category": "relict:relics",
+  "sortnum": 19,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:half_bed",
+      "text": "Relict 保留床尾作为摆件，不能睡觉。"
+    }
+  ]
+}

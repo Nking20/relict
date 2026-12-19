@@ -1,0 +1,24 @@
+{
+  "name": "Three Unusual Chunks",
+  "icon": "relict:stone",
+  "category": "relict:geography",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Classic Chunks flatten toward a low, even surface. Infdev Chunks have rolling ground and may carry a raised floating island above it."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Error Chunks have a sharp step and a narrow fault. Look for exposed coal or iron near the fault. Bring blocks before crossing the drop."
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "relict:textures/gui/field_guide/terrain/chunks.png"
+      ],
+      "title": "Terrain cross-sections",
+      "text": "Illustration, not a screenshot. Left to right: Classic, Infdev, Error."
+    }
+  ]
+}

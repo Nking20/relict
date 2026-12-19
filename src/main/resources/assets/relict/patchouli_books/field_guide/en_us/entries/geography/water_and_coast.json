@@ -1,0 +1,16 @@
+{
+  "name": "Riverbeds & Coasts",
+  "icon": "minecraft:clay_ball",
+  "category": "relict:geography",
+  "sortnum": 50,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Shallow Old World riverbeds can hold clay. Look for old reeds at the water’s edge. Old squid appear in both rivers and seas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Coasts make useful bearings. Some hold stone figures or an old lighthouse. A mark on the map lasts longer than a shape on the horizon."
+    }
+  ]
+}

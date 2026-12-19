@@ -1,0 +1,32 @@
+{
+  "name": "摩艾石像",
+  "icon": "relict:moai",
+  "category": "relict:survey",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "现实原型",
+      "text": "拉帕努伊的波利尼西亚先民雕造了摩艾巨像，不少石像立于称为 ahu 的礼仪石台上。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "旧界所见",
+      "text": "辨认成排的长脸和突出的眉骨。旧界有直立、倒伏和受水侵蚀的不同布置。$(br2)$(l:relict:survey/overview)地标地图$(/l)"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "relict:textures/gui/field_guide/survey/moai.png"
+      ],
+      "title": "地图图例",
+      "text": "沿用游戏里的考察地图图标。"
+    },
+    {
+      "type": "patchouli:link",
+      "url": "https://whc.unesco.org/en/list/715/",
+      "link_text": "查阅史料",
+      "text": "UNESCO · Rapa Nui"
+    }
+  ]
+}

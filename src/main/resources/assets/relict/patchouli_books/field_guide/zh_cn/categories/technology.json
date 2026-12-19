@@ -1,6 +1,6 @@
 {
-  "name": "失落的技术",
-  "description": "了解找回的装置与实际用途。",
-  "icon": "relict:pe_camera",
-  "sortnum": 4
+  "name": "设备与装备",
+  "description": "带上地图、相机和真正用得着的旧物。",
+  "icon": "relict:textures/gui/field_guide/stamp_technology.png",
+  "sortnum": 5
 }

@@ -1,6 +1,6 @@
 {
-  "name": "旧界居民",
-  "description": "认识旧界的人类、旅人和特殊生物。",
-  "icon": "minecraft:emerald",
+  "name": "居民与生物",
+  "description": "相遇时该留意的习性与动作。",
+  "icon": "relict:textures/gui/field_guide/stamp_residents.png",
   "sortnum": 3
 }

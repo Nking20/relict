@@ -1,0 +1,16 @@
+{
+  "name": "河床、海岸与海面",
+  "icon": "minecraft:clay_ball",
+  "category": "relict:geography",
+  "sortnum": 50,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "旧河的浅床会生成黏土，水边也能找旧甘蔗。旧海与河里都可能见到旧鱿鱼。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "海岸是认方向的好地方；部分岸边还留着石像或旧灯塔。照地图记地标，比只记海平线可靠。"
+    }
+  ]
+}

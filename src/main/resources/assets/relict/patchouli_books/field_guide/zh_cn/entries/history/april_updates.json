@@ -1,0 +1,16 @@
+{
+  "name": "愚人节更新",
+  "icon": "minecraft:poisonous_potato",
+  "category": "relict:history",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Mojang 在 2024 年 4 月 1 日发布毒马铃薯更新。它是愚人节内容，不代表普通生存版的设定。$(l:https://www.minecraft.net/en-us/article/poisonous-potato-update)Mojang：毒马铃薯更新$(/l)。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "区分官方愚人节内容与社区传说；昵称或传闻不能当作原版官方角色的证据。"
+    }
+  ]
+}

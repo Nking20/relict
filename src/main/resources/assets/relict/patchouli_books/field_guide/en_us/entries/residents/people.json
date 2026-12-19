@@ -1,0 +1,18 @@
+{
+  "name": "Human Residents",
+  "icon": "relict:human_npc_spawn_egg",
+  "category": "relict:residents",
+  "sortnum": 40,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "text": "Farmhouses, hamlets, mining houses, and manors can have residents. A Human Manor is a home, separate from Notch’s Manor.",
+      "entity": "relict:human_npc"
+    },
+    {
+      "type": "patchouli:entity",
+      "text": "Black Steve is distinct from ordinary residents. Give him a little room if you see him.",
+      "entity": "relict:low_head_steve"
+    }
+  ]
+}

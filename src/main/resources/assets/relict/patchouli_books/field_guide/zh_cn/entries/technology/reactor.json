@@ -1,0 +1,21 @@
+{
+  "name": "下界反应核",
+  "icon": "relict:nether_reactor_core",
+  "category": "relict:technology",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "text": "反应核承袭早期 PE 的装置，不是通往下界的门。把它用于专门的场地，先为撤退留路。",
+      "recipe": "relict:nether_reactor_core"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "三层各占 3×3。底层四角金块，其余圆石；中层正中放核心，四角圆石、其余留空；顶层放圆石十字，四角留空。搭好空手右键核心。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "启动后持续 180 秒，每 6 秒尝试生成一波生物，约第 60 秒尝试出现野火。先清怪，再检查掉落和奖励。"
+    }
+  ]
+}

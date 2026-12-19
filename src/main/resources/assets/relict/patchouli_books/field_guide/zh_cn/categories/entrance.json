@@ -1,6 +1,6 @@
 {
-  "name": "进入旧界",
-  "description": "搭建和使用相册传送门。",
-  "icon": "relict:old_photograph",
+  "name": "初入旧界",
+  "description": "从照片碎片到相册门。",
+  "icon": "relict:textures/gui/field_guide/stamp_entrance.png",
   "sortnum": 0
 }

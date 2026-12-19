@@ -2,14 +2,23 @@
   "name": "Reading the Landscape",
   "icon": "minecraft:compass",
   "category": "relict:geography",
+  "sortnum": 0,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Classic and Infdev chunks recall early terrain. Error Chunks and the Far Lands are terrain anomalies. Bring food and blocks when traveling far from a safe route."
+      "text": "Most of the Old World is familiar: plains, forests, desert, mountains, rivers and seas. Look out for classic jungles, Indev woods and leafless birches when heading away from ordinary terrain."
     },
     {
       "type": "patchouli:text",
-      "text": "Ancient oaks tower above ordinary trees. The Land of Eternal Night darkens only its own sky. Its boundary opens from dusk into the night, using the time outside it. In daylight, stripes mark the closed boundary. Wait for dusk if you cannot cross."
+      "text": "Classic, Infdev and Error Chunks are generated patches, not the same thing as the Far Lands. For the unusual potato country, see $(l:relict:potato/overview)Potato regions$(/l)."
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "relict:textures/gui/field_guide/terrain/old_world_landscape.png"
+      ],
+      "title": "Common Old World terrain",
+      "text": "Terrain sketch: river, grassland and forest. Not a screenshot."
     }
   ]
 }

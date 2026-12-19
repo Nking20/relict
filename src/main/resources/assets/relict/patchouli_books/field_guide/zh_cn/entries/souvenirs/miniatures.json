@@ -1,0 +1,18 @@
+{
+  "name": "掌上的旧界",
+  "icon": "relict:mini_minecart",
+  "category": "relict:souvenirs",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "text": "把矿车缩到桌面大小。旅人也许会卖这件纪念品，但它不能载人。",
+      "item": "relict:mini_minecart"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "text": "小金字塔适合和旅途中捡来的石块摆在一起。有些旅人会出售它。",
+      "item": "relict:mini_pyramid"
+    }
+  ]
+}

@@ -14,6 +14,17 @@
     {
       "type": "patchouli:text",
       "text": "地图不会传送，也不会主动标出隐藏遗迹。住所图标记录的是建筑位置，不会追踪居民。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "石雕与水利",
+      "text": "$(l:relict:survey/moai)摩艾石像$(/l)$(br)$(l:relict:survey/sphinx)狮身人面像$(/l)$(br)$(l:relict:survey/qanat)波斯地下水渠$(/l)$(br)$(l:relict:survey/dolmen)史前石棚$(/l)$(br)$(l:relict:survey/pixel_art)地表像素画$(/l)"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "奇观与聚落",
+      "text": "$(l:relict:survey/stonehenge)巨石阵$(/l)$(br)$(l:relict:survey/gobekli_tepe)哥贝克力石阵$(/l)$(br)$(l:relict:survey/tiwanaku_sun_gate)蒂瓦纳库太阳门$(/l)$(br)$(l:relict:survey/obelisk)方尖碑$(/l)$(br)$(l:relict:survey/old_village)旧村庄$(/l)$(br)$(l:relict:survey/human_manor)旧界庄园$(/l)$(br2)$(l:relict:geography/overview)旧界地理$(/l)"
     }
-  ]
+  ],
+  "sortnum": 0
 }

@@ -1,0 +1,28 @@
+{
+  "name": "旧界的寻常动物",
+  "icon": "relict:old_cow_spawn_egg",
+  "category": "relict:residents",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "text": "路过草地时，不妨留意熟悉的牛。它会掉落皮革和旧界生牛肉。",
+      "entity": "relict:old_cow"
+    },
+    {
+      "type": "patchouli:entity",
+      "text": "旧界的猪会掉落旧界猪排。",
+      "entity": "relict:old_pig"
+    },
+    {
+      "type": "patchouli:entity",
+      "text": "鸡会掉落羽毛和旧界生鸡肉。",
+      "entity": "relict:old_chicken"
+    },
+    {
+      "type": "patchouli:entity",
+      "text": "羊也是旧界的老住客。远远认出羊群，比从背后把它们吓跑容易。",
+      "entity": "relict:old_sheep"
+    }
+  ]
+}

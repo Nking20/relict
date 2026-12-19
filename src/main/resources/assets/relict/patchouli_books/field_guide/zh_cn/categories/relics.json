@@ -1,0 +1,6 @@
+{
+  "name": "技术遗物",
+  "description": "一些方块是标本，残缺的部分同样重要。",
+  "icon": "relict:textures/gui/field_guide/stamp_relics.png",
+  "sortnum": 4
+}

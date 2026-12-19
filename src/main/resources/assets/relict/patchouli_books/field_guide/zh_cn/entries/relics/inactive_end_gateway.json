@@ -1,0 +1,13 @@
+{
+  "name": "失效的末地折跃门",
+  "icon": "relict:inactive_end_gateway",
+  "category": "relict:relics",
+  "sortnum": 16,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:inactive_end_gateway",
+      "text": "保留末地折跃门的外观；这是失效的展示件，不会传送玩家。"
+    }
+  ]
+}

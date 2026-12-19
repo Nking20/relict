@@ -3,6 +3,7 @@ package com.foam.relict.registry;
 import com.foam.relict.RelictMod;
 import com.foam.relict.item.ClassicSwordItem;
 import com.foam.relict.item.ClassicGoldenAppleItem;
+import com.foam.relict.item.ChamberedShieldItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -54,11 +55,13 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> OLD_ALBUM = ITEMS.registerSimpleBlockItem(ModBlocks.OLD_ALBUM, new Item.Properties());
     public static final DeferredItem<BlockItem> STONE = ITEMS.registerSimpleBlockItem(ModBlocks.STONE, new Item.Properties());
     public static final DeferredItem<BlockItem> COBBLESTONE = ITEMS.registerSimpleBlockItem(ModBlocks.COBBLESTONE, new Item.Properties());
+    public static final DeferredItem<BlockItem> ANCIENT_COBBLESTONE = ITEMS.registerSimpleBlockItem(ModBlocks.ANCIENT_COBBLESTONE);
     public static final DeferredItem<BlockItem> MOSSY_COBBLESTONE = ITEMS.registerSimpleBlockItem(ModBlocks.MOSSY_COBBLESTONE, new Item.Properties());
     public static final DeferredItem<BlockItem> DIRT = ITEMS.registerSimpleBlockItem(ModBlocks.DIRT, new Item.Properties());
     public static final DeferredItem<BlockItem> DIRT_SLAB = ITEMS.registerSimpleBlockItem(ModBlocks.DIRT_SLAB);
     public static final DeferredItem<BlockItem> GRASS_SLAB = ITEMS.registerSimpleBlockItem(ModBlocks.GRASS_SLAB);
     public static final DeferredItem<BlockItem> GRASS_BLOCK = ITEMS.registerSimpleBlockItem(ModBlocks.GRASS_BLOCK, new Item.Properties());
+    public static final DeferredItem<BlockItem> ANCIENT_GRASS_BLOCK = ITEMS.registerSimpleBlockItem(ModBlocks.ANCIENT_GRASS_BLOCK);
     public static final DeferredItem<BlockItem> SAND = ITEMS.registerSimpleBlockItem(ModBlocks.SAND, new Item.Properties());
     public static final DeferredItem<BlockItem> GRAVEL = ITEMS.registerSimpleBlockItem(ModBlocks.GRAVEL, new Item.Properties());
     public static final DeferredItem<BlockItem> POPPY = ITEMS.registerSimpleBlockItem(ModBlocks.POPPY, new Item.Properties());
@@ -81,6 +84,12 @@ public final class ModItems {
     public static final DeferredItem<ItemNameBlockItem> POTATO = ITEMS.registerItem("potato", props -> new ItemNameBlockItem(ModBlocks.POTATOES.get(), props), new Item.Properties().food(Foods.POTATO));
     public static final DeferredItem<Item> BREAD = ITEMS.registerSimpleItem("bread", new Item.Properties().food(Foods.BREAD));
     public static final DeferredItem<Item> APPLE = ITEMS.registerSimpleItem("apple", new Item.Properties().food(Foods.APPLE));
+    public static final DeferredItem<Item> SMALL_APPLE = ITEMS.registerSimpleItem("small_apple",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).build()));
+    public static final DeferredItem<Item> GOLD_AMULET = ITEMS.registerSimpleItem("gold_amulet", new Item.Properties().stacksTo(1));
+    public static final DeferredItem<Item> GOLD_RING = ITEMS.registerSimpleItem("gold_ring", new Item.Properties().stacksTo(1));
+    public static final DeferredItem<ChamberedShieldItem> IRON_SHIELD = ITEMS.registerItem("iron_shield", ChamberedShieldItem::new,
+            new Item.Properties().stacksTo(1));
     public static final DeferredItem<Item> GOLDEN_APPLE = ITEMS.registerItem("golden_apple", ClassicGoldenAppleItem::new,
             new Item.Properties().rarity(Rarity.RARE)
                     .food(new FoodProperties.Builder().nutrition(4).saturationModifier(1.2F).alwaysEdible()

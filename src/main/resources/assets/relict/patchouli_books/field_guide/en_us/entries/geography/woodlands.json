@@ -1,0 +1,16 @@
+{
+  "name": "Woodland Edges",
+  "icon": "minecraft:oak_sapling",
+  "category": "relict:geography",
+  "sortnum": 40,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "In Indev woods, look for ancient oaks, giant oaks, and mushrooms. Some of the oldest crowns are less quiet than they look."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Leafless birch woods still have flowers underfoot. Look at the branches. Melons grow in classic jungles; the rainforest is a separate, densely wooded region."
+    }
+  ]
+}

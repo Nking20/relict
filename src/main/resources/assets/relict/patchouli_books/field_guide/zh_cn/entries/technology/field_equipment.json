@@ -1,0 +1,23 @@
+{
+  "name": "野外装备",
+  "icon": "relict:wind_horn",
+  "category": "relict:technology",
+  "sortnum": 30,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "text": "手持风角右键吹响。冷却是 80 游戏刻，正常速度约 4 秒；不要指望冷却期间连续吹响。",
+      "item": "relict:wind_horn"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "text": "穿上蓄跃靴，按住跳跃键完成一次普通跳跃。落地后保持按住并移动以蓄力，松键跳出。至少积累 5 刻，最多 30 刻。",
+      "item": "relict:springstep_boots"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "text": "加热块会融化附近的冰雪，原版和旧界的对应方块都兼容。留作观赏的冰雪别摆在它旁边。",
+      "item": "relict:heat_block"
+    }
+  ]
+}

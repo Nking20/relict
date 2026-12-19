@@ -48,6 +48,8 @@ public final class ModBlocks {
 
     public static final DeferredBlock<Block> STONE = BLOCKS.registerSimpleBlock("stone", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).strength(1.5F, 6.0F));
     public static final DeferredBlock<Block> COBBLESTONE = BLOCKS.registerSimpleBlock("cobblestone", BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLESTONE).strength(2.0F, 6.0F));
+    public static final DeferredBlock<Block> ANCIENT_COBBLESTONE = BLOCKS.registerSimpleBlock("ancient_cobblestone",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLESTONE));
     public static final DeferredBlock<Block> MOSSY_COBBLESTONE = BLOCKS.registerSimpleBlock("mossy_cobblestone", BlockBehaviour.Properties.ofFullCopy(Blocks.MOSSY_COBBLESTONE).strength(2.0F, 6.0F));
     public static final DeferredBlock<Block> DIRT = BLOCKS.registerSimpleBlock("dirt", BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT));
     public static final DeferredBlock<SlabBlock> DIRT_SLAB = BLOCKS.registerBlock("dirt_slab",
@@ -59,6 +61,8 @@ public final class ModBlocks {
             com.foam.relict.block.OldGrassBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK)
     );
+    public static final DeferredBlock<Block> ANCIENT_GRASS_BLOCK = BLOCKS.registerSimpleBlock("ancient_grass_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK));
     public static final DeferredBlock<ColoredFallingBlock> SAND = BLOCKS.registerBlock(
             "sand",
             props -> new ColoredFallingBlock(new ColorRGBA(14406560), props),

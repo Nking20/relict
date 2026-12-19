@@ -1,0 +1,21 @@
+{
+  "name": "Old World Manor",
+  "icon": "minecraft:bookshelf",
+  "category": "relict:survey",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "In the Old World",
+      "text": "This two-storey Old World house is a Relict creation. Look at the room layout and furnishing to read it as a place where inhabitants might live and work. The map marks the building, not a person.$(br2)$(l:relict:survey/overview)Survey Map$(/l)"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "relict:textures/gui/field_guide/survey/human_manor.png"
+      ],
+      "title": "Map Symbol",
+      "text": "The same symbol used on the in-game survey map."
+    }
+  ]
+}

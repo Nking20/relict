@@ -1,0 +1,16 @@
+{
+  "name": "April Fools’ Updates",
+  "icon": "minecraft:poisonous_potato",
+  "category": "relict:history",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Mojang published the Poisonous Potato Update on April 1, 2024. It was a joke release, not a promise about ordinary survival. $(l:https://www.minecraft.net/en-us/article/poisonous-potato-update)Mojang: Potato Update$(/l)."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Distinguish official joke releases from community stories. A nickname or rumor is not sufficient evidence for an official character."
+    }
+  ]
+}

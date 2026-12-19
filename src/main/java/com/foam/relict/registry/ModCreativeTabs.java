@@ -47,12 +47,14 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.OLD_SKELETON_SPAWN_EGG.get());
                 output.accept(ModItems.STONE.get());
                 output.accept(ModItems.COBBLESTONE.get());
+                output.accept(ModItems.ANCIENT_COBBLESTONE.get());
                 output.accept(ModItems.MOSSY_COBBLESTONE.get());
                 output.accept(ModItems.DIRT.get());
                 output.accept(ModItems.DIRT_SLAB.get());
                 output.accept(ModItems.GRASS_SLAB.get());
                 output.accept(History020Blocks.STONECUTTER_ITEM.get());
                 output.accept(ModItems.GRASS_BLOCK.get());
+                output.accept(ModItems.ANCIENT_GRASS_BLOCK.get());
                 output.accept(ModItems.SAND.get());
                 output.accept(ModItems.GRAVEL.get());
                 output.accept(ModItems.POPPY.get());
@@ -72,6 +74,10 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.POISONOUS_POTATO.get());
                 output.accept(ModItems.BREAD.get());
                 output.accept(ModItems.APPLE.get());
+                output.accept(ModItems.SMALL_APPLE.get());
+                output.accept(ModItems.GOLD_AMULET.get());
+                output.accept(ModItems.GOLD_RING.get());
+                output.accept(ModItems.IRON_SHIELD.get());
                 output.accept(ModItems.GOLDEN_APPLE.get());
                 output.accept(ModItems.ENCHANTED_GOLDEN_APPLE.get());
                 output.accept(ModItems.BAKED_POTATO.get());

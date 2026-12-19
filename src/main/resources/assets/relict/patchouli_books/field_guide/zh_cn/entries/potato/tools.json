@@ -1,0 +1,18 @@
+{
+  "name": "田地与工具",
+  "icon": "relict:potato_peeler",
+  "category": "relict:potato",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "text": "用削皮器处理薯皮草、腐化薯皮草和薯皮块。锄头则可开垦毒马铃薯农田；田野或村庄可收集作物。",
+      "recipe": "relict:potato_peeler"
+    },
+    {
+      "type": "patchouli:crafting",
+      "text": "马铃薯钩索是此地区的装备之一；配方在这里可直接查。地下还可找到马铃薯矿石与晶洞。",
+      "recipe": "relict:lashing_potato"
+    }
+  ]
+}

@@ -2,14 +2,15 @@
   "name": "出处与创作灵感",
   "icon": "minecraft:book",
   "category": "relict:history",
+  "sortnum": 0,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Mojang 介绍过下界反应器：早期携带版在正式加入下界维度前，它让玩家能接触部分下界内容。详见$(l:https://www.minecraft.net/nb-no/article/block-week-netherrack)Mojang 的下界岩文章$(/l)。"
+      "text": "Relict 参考不同版本的《我的世界》和真实遗迹。本章是导读，不为每种图块标注年代。"
     },
     {
       "type": "patchouli:text",
-      "text": "Relict 的奇观是改编，不是考古级复原。可查联合国教科文组织的$(l:https://whc.unesco.org/en/list/1572/)哥贝克力石阵$(/l)、$(l:https://whc.unesco.org/en/list/567/)蒂瓦纳库$(/l)和$(l:https://whc.unesco.org/en/list/373/)巨石阵$(/l)档案。"
+      "text": "模组奇观为再创作。联合国教科文组织：$(l:https://whc.unesco.org/en/list/1572/)哥贝克力石阵$(/l)、$(l:https://whc.unesco.org/en/list/567/)蒂瓦纳库$(/l)、$(l:https://whc.unesco.org/en/list/373/)巨石阵$(/l)。"
     }
   ]
 }

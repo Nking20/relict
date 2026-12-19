@@ -1,0 +1,23 @@
+{
+  "name": "摩艾",
+  "icon": "relict:moai",
+  "category": "relict:souvenirs",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "text": "远看是简单的石像，走近了才看出长脸与眉骨。",
+      "item": "relict:moai"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "text": "苔藓覆盖的版本，放在花园里也很自然。",
+      "item": "relict:mossy_moai"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "text": "红帽版本格外醒目。碰到旅人时，不妨看看有没有它。",
+      "item": "relict:red_hat_moai"
+    }
+  ]
+}

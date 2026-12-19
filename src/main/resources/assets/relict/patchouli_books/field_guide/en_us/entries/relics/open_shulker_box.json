@@ -1,0 +1,13 @@
+{
+  "name": "Open Shulker Box",
+  "icon": "relict:open_shulker_box",
+  "category": "relict:relics",
+  "sortnum": 17,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:open_shulker_box",
+      "text": "Only the open pose is kept. The display cannot be opened for storage."
+    }
+  ]
+}

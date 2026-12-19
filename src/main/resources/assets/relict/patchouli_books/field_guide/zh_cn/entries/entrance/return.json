@@ -1,0 +1,16 @@
+{
+  "name": "往返旧界",
+  "icon": "minecraft:compass",
+  "category": "relict:entrance",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "站进门洞即可传送，往返不再消耗照片。门会优先复用有效连接；否则在对应的 X/Z 坐标附近找可用门，或尝试在安全地点建回程门。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "保持两端门洞和落脚点畅通。手持或携带覆盖该处的旧界地标地图，使用门后可留下标记。见$(l:relict:survey/overview)旧界测绘$(/l)。"
+    }
+  ]
+}

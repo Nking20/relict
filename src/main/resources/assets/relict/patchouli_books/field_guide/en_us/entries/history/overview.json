@@ -2,14 +2,15 @@
   "name": "Sources and Inspiration",
   "icon": "minecraft:book",
   "category": "relict:history",
+  "sortnum": 0,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Mojang describes how the Nether Reactor gave early Pocket Edition players a taste of the Nether before the dimension was available. $(l:https://www.minecraft.net/nb-no/article/block-week-netherrack)Mojang: Netherrack$(/l)."
+      "text": "Relict draws on several Minecraft editions and real monuments. Treat this chapter as a reading list, not a timeline for every block."
     },
     {
       "type": "patchouli:text",
-      "text": "The wonders in Relict are interpretations, not archaeological reconstructions. See the UNESCO records for $(l:https://whc.unesco.org/en/list/1572/)Göbekli Tepe$(/l), $(l:https://whc.unesco.org/en/list/567/)Tiwanaku$(/l) and $(l:https://whc.unesco.org/en/list/373/)Stonehenge$(/l)."
+      "text": "Relict’s wonders are interpretations. UNESCO: $(l:https://whc.unesco.org/en/list/1572/)Göbekli Tepe$(/l), $(l:https://whc.unesco.org/en/list/567/)Tiwanaku$(/l), $(l:https://whc.unesco.org/en/list/373/)Stonehenge$(/l)."
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "name": "PE Camera",
+  "icon": "relict:pe_camera",
+  "category": "relict:technology",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "text": "Place a camera on a sturdy block top. Use vanilla or classic paper on the camera to start the countdown; Creative mode does not consume paper.",
+      "item": "relict:pe_camera"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "With the camera in hand, use it in the air to switch shape. Sneak-use to switch resolution: 256×144, 256×256, 512×288 or 512×512."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "With photo archiving enabled, one paper is charged on successful delivery, not when a shot is queued. Rejection, cancellation or disconnect does not charge paper in advance. Camera prints do not open Album Portals."
+    }
+  ]
+}

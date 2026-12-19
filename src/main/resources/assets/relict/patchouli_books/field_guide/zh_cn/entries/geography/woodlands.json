@@ -1,0 +1,16 @@
+{
+  "name": "树林的边缘",
+  "icon": "minecraft:oak_sapling",
+  "category": "relict:geography",
+  "sortnum": 40,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Indev 林地有古橡树、巨橡树和林间菌菇。仰头也值得：一些很老的树冠并不安静。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "无叶白桦林仍有花草，辨认它看树枝，不看脚下。经典丛林可见藤蔓与西瓜；雨林较湿密，但不等同于经典丛林。"
+    }
+  ]
+}

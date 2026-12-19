@@ -92,6 +92,11 @@
   "item.relict.classic_music_disc_13": "音乐唱片",
   "item.relict.classic_music_disc_cat": "音乐唱片",
   "item.relict.apple": "苹果",
+  "item.relict.small_apple": "小苹果",
+  "item.relict.gold_amulet": "金徽章",
+  "item.relict.gold_ring": "金戒指",
+  "item.relict.iron_shield": "铁盾",
+  "item.relict.iron_shield.tooltip": "放在副手时减少 20% 受到的伤害。",
   "item.relict.golden_apple": "金苹果",
   "item.relict.enchanted_golden_apple": "附魔金苹果",
   "effect.relict.classic_regeneration": "生命恢复",
@@ -129,10 +134,12 @@
   "block.relict.old_album": "相册",
   "block.relict.stone": "石头",
   "block.relict.cobblestone": "圆石",
+  "block.relict.ancient_cobblestone": "远古圆石",
   "block.relict.mossy_cobblestone": "苔石",
   "block.relict.dirt": "泥土",
   "block.relict.dirt_slab": "泥土台阶",
   "block.relict.grass_block": "草方块",
+  "block.relict.ancient_grass_block": "远古草方块",
   "block.relict.oak_log": "橡木原木",
   "block.relict.oak_leaves": "橡树树叶",
   "block.relict.oak_sapling": "橡树树苗",
@@ -750,5 +757,6 @@
   "tooltip.relict.handling_glove.throw": "潜行并右键抛出，左键使用主动能力。",
   "message.relict.handling_glove.no_space": "头顶空间不足，无法举起这个生物。",
   "patchouli.relict.field_guide.name": "旧界考察手册",
-  "patchouli.relict.field_guide.landing": "一本探索旧界的随身手册。可以从相册入门，也可以直接打开感兴趣的章节。"
+  "patchouli.relict.field_guide.landing": "先把相册安放妥当。等回来的路有了，再慢慢读地图上那些陌生的形状。$(br2)卷首有九章索引。第一次出发，从「初入旧界」读起。",
+  "patchouli.relict.field_guide.subtitle": "野外记录 · 遗址与旧物"
 }

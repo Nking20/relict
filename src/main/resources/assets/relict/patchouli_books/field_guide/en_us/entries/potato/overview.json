@@ -1,0 +1,16 @@
+{
+  "name": "Potato Regions",
+  "icon": "relict:potato_eye",
+  "category": "relict:potato",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "This is a set of regions in the Old World, not a separate dimension. Look for Potato Fields, Potato Arboretum, Potato Corruption, Potato Hash and Potato Wasteland."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "These ideas come from the 2024 April Fools potato snapshot, adapted for Relict’s Old World. See $(l:relict:history/overview)History$(/l) for context."
+    }
+  ]
+}

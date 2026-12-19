@@ -1,0 +1,13 @@
+{
+  "name": "四肢乱晃史蒂夫",
+  "icon": "relict:human_spawn_egg",
+  "category": "relict:residents",
+  "sortnum": 50,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "text": "四肢乱晃的步子一眼就能认出。他与住在屋里的人类居民不同，不要把他当作交易对象。",
+      "entity": "relict:human"
+    }
+  ]
+}

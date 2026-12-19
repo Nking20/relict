@@ -92,6 +92,11 @@
   "item.relict.classic_music_disc_13": "Music Disc",
   "item.relict.classic_music_disc_cat": "Music Disc",
   "item.relict.apple": "Apple",
+  "item.relict.small_apple": "Small Apple",
+  "item.relict.gold_amulet": "Gold Amulet",
+  "item.relict.gold_ring": "Gold Ring",
+  "item.relict.iron_shield": "Iron Shield",
+  "item.relict.iron_shield.tooltip": "Reduces damage taken by 20% while held in the offhand.",
   "item.relict.golden_apple": "Golden Apple",
   "item.relict.enchanted_golden_apple": "Enchanted Golden Apple",
   "effect.relict.classic_regeneration": "Regeneration",
@@ -129,10 +134,12 @@
   "block.relict.old_album": "Album",
   "block.relict.stone": "Stone",
   "block.relict.cobblestone": "Cobblestone",
+  "block.relict.ancient_cobblestone": "Ancient Cobblestone",
   "block.relict.mossy_cobblestone": "Mossy Cobblestone",
   "block.relict.dirt": "Dirt",
   "block.relict.dirt_slab": "Dirt Slab",
   "block.relict.grass_block": "Grass Block",
+  "block.relict.ancient_grass_block": "Ancient Grass Block",
   "block.relict.oak_log": "Oak Log",
   "block.relict.oak_leaves": "Oak Leaves",
   "block.relict.oak_sapling": "Oak Sapling",
@@ -750,5 +757,6 @@
   "tooltip.relict.handling_glove.throw": "Sneak and use to throw. Attack to use an active ability.",
   "message.relict.handling_glove.no_space": "There isn't enough room overhead to lift this mob.",
   "patchouli.relict.field_guide.name": "Relict Field Guide",
-  "patchouli.relict.field_guide.landing": "A field notebook for exploring the Old World. Start with albums or open any chapter that interests you."
+  "patchouli.relict.field_guide.landing": "Set down an album first. Once you know the way back, there is time to make sense of the shapes on the map.$(br2)The opening index lists all nine chapters. Start with Entering the Old World.",
+  "patchouli.relict.field_guide.subtitle": "Field Notes & Recovered Objects"
 }

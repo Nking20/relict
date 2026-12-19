@@ -1,0 +1,13 @@
+{
+  "name": "火",
+  "icon": "relict:fire_item",
+  "category": "relict:relics",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:fire_item",
+      "text": "火原本是放置在世界中的状态。这件遗物可以放置原版火，使用时避开易燃方块。"
+    }
+  ]
+}

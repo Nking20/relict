@@ -1,0 +1,13 @@
+{
+  "name": "失效的下界传送门",
+  "icon": "relict:nether_portal_item",
+  "category": "relict:relics",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:nether_portal_item",
+      "text": "保存单块下界传送门的形态。摆件不能前往下界，也不是相册传送门。"
+    }
+  ]
+}

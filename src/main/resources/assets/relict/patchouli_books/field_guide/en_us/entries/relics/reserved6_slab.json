@@ -1,0 +1,13 @@
+{
+  "name": "Missing Tile Slab",
+  "icon": "relict:reserved6_slab",
+  "category": "relict:relics",
+  "sortnum": 15,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:reserved6_slab",
+      "text": "Relict builds a slab variant from the missing tile. This collectible is not an officially released historical slab."
+    }
+  ]
+}

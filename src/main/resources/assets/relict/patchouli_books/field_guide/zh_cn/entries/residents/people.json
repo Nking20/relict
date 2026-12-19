@@ -1,0 +1,18 @@
+{
+  "name": "人类居民",
+  "icon": "relict:human_npc_spawn_egg",
+  "category": "relict:residents",
+  "sortnum": 40,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "text": "农舍、聚落、矿工居所和庄园都可能住着人。庄园是人类住家，不要和 Notch 的庄园混为一谈。",
+      "entity": "relict:human_npc"
+    },
+    {
+      "type": "patchouli:entity",
+      "text": "黑史蒂夫和普通居民是两种生物。看见他时，最好给彼此留点距离。",
+      "entity": "relict:low_head_steve"
+    }
+  ]
+}

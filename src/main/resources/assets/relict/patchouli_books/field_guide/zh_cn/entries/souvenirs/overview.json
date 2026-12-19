@@ -1,0 +1,12 @@
+{
+  "name": "收藏架",
+  "icon": "relict:textures/gui/field_guide/stamp_souvenirs.png",
+  "category": "relict:souvenirs",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "给带回来的东西留个位置。小模型保存大型地标的轮廓；生物藏品则记着一次途中相遇。$(br2)$(l:relict:souvenirs/miniatures)微型摆件$(/l)$(br)$(l:relict:souvenirs/moai)摩艾摆件$(/l)$(br)$(l:relict:souvenirs/stone_wonders)石造奇观$(/l)$(br)$(l:relict:souvenirs/specimens)生物藏品$(/l)"
+    }
+  ]
+}

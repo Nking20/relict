@@ -1,0 +1,32 @@
+{
+  "name": "蒂瓦纳库太阳门",
+  "icon": "minecraft:polished_tuff",
+  "category": "relict:survey",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "现实原型",
+      "text": "太阳门是玻利维亚蒂瓦纳库遗址的一座石雕纪念建筑，门顶正面刻有一列图像。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "旧界所见",
+      "text": "模组的太阳门立在低矮台地上，用方块表现门楣图案。门洞不会传送。$(br2)$(l:relict:survey/overview)地标地图$(/l)"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "relict:textures/gui/field_guide/survey/tiwanaku_sun_gate_template.png"
+      ],
+      "title": "结构模板示意",
+      "text": "由模组的结构模板绘制，非实机截图。色块仅作区分。"
+    },
+    {
+      "type": "patchouli:link",
+      "url": "https://tiwanaku.gob.bo/sitio-arqueologico/",
+      "link_text": "查阅史料",
+      "text": "Tiwanaku Site Authority"
+    }
+  ]
+}

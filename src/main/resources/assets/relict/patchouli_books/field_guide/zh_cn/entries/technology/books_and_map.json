@@ -1,0 +1,22 @@
+{
+  "name": "地图、书盒与怀旧",
+  "icon": "relict:old_world_map",
+  "category": "relict:technology",
+  "sortnum": 40,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "text": "旧界地图覆盖 4096×4096 格，每个像素对应 32 格。主副手与展示框按原版地图显示，复制件共享探索和标记。",
+      "recipe": "relict:old_world_map"
+    },
+    {
+      "type": "patchouli:crafting",
+      "text": "右键无限书盒会从盒子抛出一本书，拾取后再检查内容；书盒正面被挡时，可从点击的一侧抛出。",
+      "recipe": "relict:infinite_books_box"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "怀旧有 I、II 两级，旧界之外不生效。它为对应装备恢复部分旧版行为；普通连击的调整不等于移除目标受击无敌。"
+    }
+  ]
+}

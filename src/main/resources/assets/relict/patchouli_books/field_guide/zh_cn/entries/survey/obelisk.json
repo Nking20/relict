@@ -1,0 +1,32 @@
+{
+  "name": "方尖碑",
+  "icon": "relict:mini_obelisk",
+  "category": "relict:survey",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "现实原型",
+      "text": "古埃及方尖碑的碑身向上收窄，顶端呈金字塔状。阿斯旺的未完成方尖碑至今仍在采石场。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "旧界所见",
+      "text": "旧界版本用阶梯状基座和砂岩重现这一轮廓，也做成了可摆放的微缩装饰。$(br2)$(l:relict:survey/overview)地标地图$(/l)"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "relict:textures/gui/field_guide/survey/obelisk_template.png"
+      ],
+      "title": "结构模板示意",
+      "text": "由模组的结构模板绘制，非实机截图。色块仅作区分。"
+    },
+    {
+      "type": "patchouli:link",
+      "url": "https://egymonuments.gov.eg/monuments/the-unfinished-obelisk/",
+      "link_text": "查阅史料",
+      "text": "Egyptian Ministry of Tourism and Antiquities"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "旧界旅人",
+  "icon": "relict:ruby",
+  "category": "relict:residents",
+  "sortnum": 30,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "text": "碰到旧界旅人，可以看看他的货物。交易使用红宝石，货单里有时能见到旧界纪念品。",
+      "entity": "relict:wanderer"
+    }
+  ]
+}

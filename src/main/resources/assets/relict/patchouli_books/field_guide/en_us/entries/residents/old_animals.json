@@ -1,0 +1,28 @@
+{
+  "name": "Familiar Old World Animals",
+  "icon": "relict:old_cow_spawn_egg",
+  "category": "relict:residents",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "text": "Look for familiar cows on grassy ground. They drop leather and classic raw beef.",
+      "entity": "relict:old_cow"
+    },
+    {
+      "type": "patchouli:entity",
+      "text": "Old World pigs drop classic raw porkchops.",
+      "entity": "relict:old_pig"
+    },
+    {
+      "type": "patchouli:entity",
+      "text": "Chickens drop feathers and classic raw chicken.",
+      "entity": "relict:old_chicken"
+    },
+    {
+      "type": "patchouli:entity",
+      "text": "Sheep are longtime residents too. Their wool makes the flock easy to pick out from afar.",
+      "entity": "relict:old_sheep"
+    }
+  ]
+}

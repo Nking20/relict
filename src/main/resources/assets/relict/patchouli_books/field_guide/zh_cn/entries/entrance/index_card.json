@@ -1,0 +1,27 @@
+{
+  "name": "考察笔记・卷首",
+  "category": "relict:entrance",
+  "icon": "relict:textures/gui/field_guide/stamp_entrance.png",
+  "sortnum": -100,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "这本笔记不记录每一只宝箱。它帮你认出门、辨清脚下的地形，还能让一些看似破损的旧方块有出处。$(br2)$(l:relict:entrance/overview)相册与旧照片$(/l) · $(l:relict:geography/overview)地理$(/l) · $(l:relict:survey/overview)遗迹$(/l)$(br2)$(l:relict:residents/overview)生物$(/l) · $(l:relict:relics/overview)技术遗物$(/l) · $(l:relict:technology/overview)装备$(/l)$(br2)$(l:relict:souvenirs/overview)纪念品$(/l) · $(l:relict:potato/overview)马铃薯世界$(/l) · $(l:relict:history/overview)历史档案$(/l)"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "relict:textures/gui/field_guide/frontispiece.png"
+      ],
+      "border": false,
+      "title": "考察笔记・卷首",
+      "text": "旧相册门。卷首插画，非游戏截图。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "relict:field_guide",
+      "title": "合成手册",
+      "text": "用书和指南针合成。在创造模式可从 Relict 主创造栏取得。"
+    }
+  ]
+}

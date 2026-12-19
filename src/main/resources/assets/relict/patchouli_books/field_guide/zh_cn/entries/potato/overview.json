@@ -1,0 +1,16 @@
+{
+  "name": "马铃薯地区",
+  "icon": "relict:potato_eye",
+  "category": "relict:potato",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "这里是旧界里的地区，不是独立维度。寻找毒马铃薯田野、马铃薯植物园、马铃薯腐败区、薯饼荒地和马铃薯废土。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "素材来自 2024 愚人节马铃薯快照，但 Relict 将其重新编入旧界。$(l:relict:history/overview)历史篇$(/l)可与实际游玩内容对照。"
+    }
+  ]
+}

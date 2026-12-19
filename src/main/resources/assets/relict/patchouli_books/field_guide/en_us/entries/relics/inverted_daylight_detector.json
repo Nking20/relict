@@ -1,0 +1,13 @@
+{
+  "name": "Inverted Daylight Detector",
+  "icon": "relict:inverted_daylight_detector",
+  "category": "relict:relics",
+  "sortnum": 18,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:inverted_daylight_detector",
+      "text": "This is a display of the inverted detector, not a working source of changing redstone power."
+    }
+  ]
+}

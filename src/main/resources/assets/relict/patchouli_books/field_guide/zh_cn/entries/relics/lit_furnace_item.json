@@ -1,0 +1,13 @@
+{
+  "name": "燃烧中的熔炉",
+  "icon": "relict:lit_furnace_item",
+  "category": "relict:relics",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:lit_furnace_item",
+      "text": "熔炉正面持续点亮，摆件会发光；没有熔炉物品栏，不能冶炼。"
+    }
+  ]
+}

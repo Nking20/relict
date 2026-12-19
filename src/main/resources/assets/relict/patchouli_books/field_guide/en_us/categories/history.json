@@ -1,6 +1,6 @@
 {
-  "name": "Historical Notes",
-  "description": "Check the sources behind the inspirations.",
-  "icon": "minecraft:book",
-  "sortnum": 5
+  "name": "Minecraft Archives",
+  "description": "Keep the historical record separate from Relict's reconstruction.",
+  "icon": "relict:textures/gui/field_guide/stamp_history.png",
+  "sortnum": 8
 }

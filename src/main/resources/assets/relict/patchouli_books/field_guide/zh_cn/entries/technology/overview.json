@@ -1,15 +1,16 @@
 {
-  "name": "工具与技术遗物",
+  "name": "装备与旧器物",
   "icon": "relict:pe_camera",
   "category": "relict:technology",
+  "sortnum": 0,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "PE 相机可拍出「相机照片」。启动相册传送门时，要用「照片」，而非「相机照片」。"
+      "text": "优先备好纸和地图，再按需求找技术遗物。相机记录画面，旧照片则用于点亮$(l:relict:entrance/overview)相册门$(/l)。本章分开介绍两类用途。"
     },
     {
       "type": "patchouli:text",
-      "text": "加热块会融化附近普通和经典版本的冰雪。下界反应核致敬早期携带版的设备，与相册传送门不同。"
+      "text": "风角与蓄跃靴用于移动，加热块用于清雪融冰；反应核会引发战斗，别在住处随手启动。"
     }
   ]
 }

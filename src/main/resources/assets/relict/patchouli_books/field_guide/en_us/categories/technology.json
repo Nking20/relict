@@ -1,6 +1,6 @@
 {
-  "name": "Lost Technology",
-  "description": "Practical uses of recovered devices.",
-  "icon": "relict:pe_camera",
-  "sortnum": 4
+  "name": "Field Equipment",
+  "description": "Maps, cameras, and old things that still do a job.",
+  "icon": "relict:textures/gui/field_guide/stamp_technology.png",
+  "sortnum": 5
 }

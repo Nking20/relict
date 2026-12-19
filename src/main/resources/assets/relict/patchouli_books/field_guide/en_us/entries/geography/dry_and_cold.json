@@ -1,0 +1,16 @@
+{
+  "name": "Dry Ground, Snow & Hills",
+  "icon": "minecraft:cactus",
+  "category": "relict:geography",
+  "sortnum": 60,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Old deserts have cactus and occasional oases or wells. A roof or stone silhouette stands out from far across the sand."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Old snowy plains have sparse trees. In the old mountains, look for a route around the foot of a hill before committing to the climb."
+    }
+  ]
+}

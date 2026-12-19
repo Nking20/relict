@@ -1,0 +1,13 @@
+{
+  "name": "Soul Fire",
+  "icon": "relict:soul_fire_item",
+  "category": "relict:relics",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:soul_fire_item",
+      "text": "This item places actual vanilla soul fire. It is not regular fire merely painted blue."
+    }
+  ]
+}

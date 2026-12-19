@@ -1,0 +1,12 @@
+{
+  "name": "The Display Shelf",
+  "icon": "relict:textures/gui/field_guide/stamp_souvenirs.png",
+  "category": "relict:souvenirs",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Give each object a place. Some are replicas of things too big to carry; others record a creature met along the way.$(br2)$(l:relict:souvenirs/miniatures)Miniatures$(/l)$(br)$(l:relict:souvenirs/moai)Moai$(/l)$(br)$(l:relict:souvenirs/stone_wonders)Stone wonders$(/l)$(br)$(l:relict:souvenirs/specimens)Creature trophies$(/l)"
+    }
+  ]
+}

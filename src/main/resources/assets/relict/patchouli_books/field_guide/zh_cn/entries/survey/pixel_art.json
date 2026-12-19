@@ -1,0 +1,13 @@
+{
+  "name": "地表像素画",
+  "icon": "minecraft:white_wool",
+  "category": "relict:survey",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "旧界所见",
+      "text": "这是 Relict 原创景观。不同颜色的方块在地表拼成图案；从高一些的地方看更好辨认轮廓，缺损像素也是风化设计的一部分。$(br2)$(l:relict:survey/overview)地标地图$(/l)"
+    }
+  ]
+}

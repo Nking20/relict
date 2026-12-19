@@ -1,0 +1,13 @@
+{
+  "name": "熄灭的红石火把",
+  "icon": "relict:unlit_redstone_torch",
+  "category": "relict:relics",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:unlit_redstone_torch",
+      "text": "保留直立和壁挂两种熄灭形态。它会保持熄灭，不是可工作的红石电源。"
+    }
+  ]
+}

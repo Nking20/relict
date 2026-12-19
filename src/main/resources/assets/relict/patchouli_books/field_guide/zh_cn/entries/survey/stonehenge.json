@@ -1,0 +1,40 @@
+{
+  "name": "巨石阵",
+  "icon": "relict:mini_stonehenge",
+  "category": "relict:survey",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "现实原型",
+      "text": "英格兰巨石阵的外围石柱曾支撑一圈连续的横梁石，内侧另有一组巨石。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "旧界所见",
+      "text": "对比旧界遗迹外围断开的石环与内部马蹄形石列。微缩摆件把轮廓做成了装饰。$(br2)$(l:relict:survey/overview)地标地图$(/l)"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "relict:textures/gui/field_guide/survey/stonehenge_template.png"
+      ],
+      "title": "结构模板示意",
+      "text": "由模组的结构模板绘制，非实机截图。色块仅作区分。"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "relict:textures/gui/field_guide/survey/stonehenge.png"
+      ],
+      "title": "地图图例",
+      "text": "沿用游戏里的考察地图图标。"
+    },
+    {
+      "type": "patchouli:link",
+      "url": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/description/",
+      "link_text": "查阅史料",
+      "text": "English Heritage · Description of Stonehenge"
+    }
+  ]
+}

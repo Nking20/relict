@@ -1,0 +1,12 @@
+{
+  "name": "Technical Relics Catalog",
+  "icon": "minecraft:book",
+  "category": "relict:relics",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "These pieces preserve unusual states or appearances. Some are displays, while others place real fire or fluid. Each entry explains which."
+    }
+  ]
+}

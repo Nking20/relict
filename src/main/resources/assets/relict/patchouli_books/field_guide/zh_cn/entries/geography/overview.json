@@ -1,15 +1,24 @@
 {
-  "name": "读懂旧界地貌",
+  "name": "认识旧界地貌",
   "icon": "minecraft:compass",
   "category": "relict:geography",
+  "sortnum": 0,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "经典区块与无限开发版区块让人想起早期地貌。异常区块和远境是特殊地形；探索远处前带上食物和方块，留一条好走的回程路线。"
+      "text": "旧界的大部分地方仍由平原、森林、沙漠、山地、河流和海洋组成。离开常见地形后，可留意经典丛林、Indev 林地和无叶白桦林。"
     },
     {
       "type": "patchouli:text",
-      "text": "古老橡树高过普通树冠。永夜之地只改变当地的天空。边界按外界时间在黄昏至夜间开放；白天可见的条纹标出关闭的边界；不能通行时，等到黄昏再走。"
+      "text": "经典、Infdev 与错误区块都是局部生成的区域，与远境不同。马铃薯地带另见$(l:relict:potato/overview)马铃薯专题$(/l)。"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "relict:textures/gui/field_guide/terrain/old_world_landscape.png"
+      ],
+      "title": "旧界常见地貌",
+      "text": "地形示意：河流、草地和森林。非游戏截图。"
     }
   ]
 }

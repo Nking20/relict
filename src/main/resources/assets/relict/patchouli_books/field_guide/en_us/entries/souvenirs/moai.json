@@ -1,0 +1,23 @@
+{
+  "name": "Moai",
+  "icon": "relict:moai",
+  "category": "relict:souvenirs",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "text": "From afar it is a simple stone figure; up close, its long face and brows stand out.",
+      "item": "relict:moai"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "text": "A moss-covered version that fits in easily among garden plants.",
+      "item": "relict:mossy_moai"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "text": "The red hat makes this one easy to spot. Watch for it among a wanderer’s offers.",
+      "item": "relict:red_hat_moai"
+    }
+  ]
+}

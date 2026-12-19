@@ -1,0 +1,13 @@
+{
+  "name": "Classic Sponge",
+  "icon": "relict:classic_sponge",
+  "category": "relict:relics",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:classic_sponge",
+      "text": "This older-looking sponge has its own place in Relict’s collection. It is listed with the relics but lies outside their random reward pool."
+    }
+  ]
+}

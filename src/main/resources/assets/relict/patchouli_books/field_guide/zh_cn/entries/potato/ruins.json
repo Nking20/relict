@@ -1,0 +1,22 @@
+{
+  "name": "遗迹与薯巨头",
+  "icon": "relict:potato_eye",
+  "category": "relict:potato",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "text": "马铃薯之眼用来寻找角斗场。如果提示附近没有，换一个地点再试。",
+      "recipe": "relict:potato_eye"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "地区遗迹包括村庄、矿井、废弃传送门和角斗场。废弃传送门的基座休眠，不能用来进入独立马铃薯维度。"
+    },
+    {
+      "type": "patchouli:entity",
+      "text": "薯巨头挑战有十波，胜利奖励包括马铃薯大法杖和纪念章。薯蝠、毒马铃薯僵尸、毒鳍和瘟疫鲸同属马铃薯地区生物。",
+      "entity": "relict:mega_spud"
+    }
+  ]
+}

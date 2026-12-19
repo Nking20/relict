@@ -1,6 +1,6 @@
 {
-  "name": "遗迹考察",
-  "description": "用大地图认出各类地表地标。",
-  "icon": "minecraft:filled_map",
+  "name": "遗迹与建筑",
+  "description": "循轮廓辨认遗址，给未知的房间留一点余地。",
+  "icon": "relict:textures/gui/field_guide/stamp_survey.png",
   "sortnum": 2
 }

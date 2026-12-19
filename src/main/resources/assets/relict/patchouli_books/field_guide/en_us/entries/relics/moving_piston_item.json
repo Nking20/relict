@@ -1,0 +1,13 @@
+{
+  "name": "Moving Piston",
+  "icon": "relict:moving_piston_item",
+  "category": "relict:relics",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:moving_piston_item",
+      "text": "This display represents an intermediate state of piston motion. It is not powered and does not continue moving."
+    }
+  ]
+}

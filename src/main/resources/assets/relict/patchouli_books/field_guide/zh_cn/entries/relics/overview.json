@@ -1,0 +1,12 @@
+{
+  "name": "技术遗物目录",
+  "icon": "minecraft:book",
+  "category": "relict:relics",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "这些遗物保存特别的状态与外形。有些只能陈列，有些会放置真实的火或流体；各条目分别注明。"
+    }
+  ]
+}

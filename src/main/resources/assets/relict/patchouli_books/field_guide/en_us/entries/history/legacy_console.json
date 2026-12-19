@@ -1,0 +1,16 @@
+{
+  "name": "Legacy Console",
+  "icon": "minecraft:brick",
+  "category": "relict:history",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Xbox 360 and several PlayStation and Nintendo systems received distinct console editions. $(l:https://www.minecraft.net/tr-tr/article/update-aquatic-coming-legacy-console-editions)Mojang: Legacy Console$(/l)."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Relict’s archaeological notes compare tutorial worlds. The original worlds, community conversion, and new Relict structures are separate works."
+    }
+  ]
+}

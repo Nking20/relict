@@ -1,0 +1,24 @@
+{
+  "name": "永夜之地",
+  "icon": "minecraft:clock",
+  "category": "relict:geography",
+  "sortnum": 30,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "永夜之地天空常暗，树木稀疏。白天的蓝纹表示边界封闭。黄昏至夜间才能进入或离开。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "开关由世界时钟决定，不看永夜内部的天空：每日第 12000 至 22999 刻开放。如果身后的边界关上，等下一个黄昏。"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "relict:textures/gui/field_guide/terrain/eternal_night.png"
+      ],
+      "title": "永夜边界",
+      "text": "机制示意：白天的蓝纹标记封闭边界。"
+    }
+  ]
+}

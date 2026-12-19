@@ -1,0 +1,16 @@
+{
+  "name": "Pocket Edition",
+  "icon": "relict:nether_reactor_core",
+  "category": "relict:history",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Before the mobile game had a Nether dimension, the Nether Reactor gave players a taste of it. $(l:https://www.minecraft.net/en-us/article/block-week-netherrack)Mojang: Netherrack$(/l)."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Relict preserves selected ideas in a modern mod. Its rules are not a version-by-version record of the original mobile game."
+    }
+  ]
+}

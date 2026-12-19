@@ -1,0 +1,13 @@
+{
+  "name": "Inactive End Gateway",
+  "icon": "relict:inactive_end_gateway",
+  "category": "relict:relics",
+  "sortnum": 16,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:inactive_end_gateway",
+      "text": "The gateway looks like its End counterpart, but this display cannot teleport players."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "移动中的活塞",
+  "icon": "relict:moving_piston_item",
+  "category": "relict:relics",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:moving_piston_item",
+      "text": "展示活塞移动途中的状态。它不接受驱动，也不会继续运动。"
+    }
+  ]
+}

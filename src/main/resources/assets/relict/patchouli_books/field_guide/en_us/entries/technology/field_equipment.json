@@ -1,0 +1,23 @@
+{
+  "name": "Field Equipment",
+  "icon": "relict:wind_horn",
+  "category": "relict:technology",
+  "sortnum": 30,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "text": "Use the Wind Horn in hand. Its cooldown is 80 game ticks, about four seconds at normal speed.",
+      "item": "relict:wind_horn"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "text": "Wear Springstep Boots. Hold Jump through a regular jump, keep holding as you land and move, then release to leap. Charging takes at least 5 ticks and caps at 30.",
+      "item": "relict:springstep_boots"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "text": "A Heat Block melts nearby snow and ice, including supported classic variants. Keep decorative ice and snow away from it.",
+      "item": "relict:heat_block"
+    }
+  ]
+}

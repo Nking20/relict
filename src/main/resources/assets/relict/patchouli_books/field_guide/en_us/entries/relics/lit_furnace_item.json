@@ -1,0 +1,13 @@
+{
+  "name": "Lit Furnace",
+  "icon": "relict:lit_furnace_item",
+  "category": "relict:relics",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:lit_furnace_item",
+      "text": "The front stays lit and the display emits light. It does not have a furnace inventory or smelt items."
+    }
+  ]
+}

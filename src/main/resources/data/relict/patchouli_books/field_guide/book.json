@@ -2,7 +2,23 @@
   "name": "patchouli.relict.field_guide.name",
   "landing_text": "patchouli.relict.field_guide.landing",
   "creative_tab": "relict:main",
-  "version": "1",
+  "version": "0",
   "use_resource_pack": true,
-  "show_progress": false
+  "show_progress": false,
+  "subtitle": "patchouli.relict.field_guide.subtitle",
+  "model": "relict:field_guide",
+  "book_texture": "patchouli:textures/gui/book_brown.png",
+  "index_icon": "relict:textures/gui/field_guide/stamp_entrance.png",
+  "text_color": "352C24",
+  "header_color": "443529",
+  "nameplate_color": "E9D5A6",
+  "link_color": "245754",
+  "link_hover_color": "8F4A24",
+  "use_blocky_font": true,
+  "show_toasts": false,
+  "text_overflow_mode": "resize",
+  "macros": {
+    "$(item)": "$(#553E55)",
+    "$(thing)": "$(#375C49)"
+  }
 }

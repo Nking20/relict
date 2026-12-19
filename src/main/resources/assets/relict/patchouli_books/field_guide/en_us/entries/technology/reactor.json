@@ -1,0 +1,21 @@
+{
+  "name": "Nether Reactor",
+  "icon": "relict:nether_reactor_core",
+  "category": "relict:technology",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "text": "The reactor recalls early Pocket Edition; it is not a Nether portal. Build it at a prepared site with a clear escape route.",
+      "recipe": "relict:nether_reactor_core"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Build three 3×3 layers. Bottom: gold corners, cobblestone elsewhere. Middle: core in the center, cobblestone corners, air elsewhere. Top: cobblestone cross, air corners. Use the core with an empty hand."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Once activated, it runs for 180 seconds, tries a mob wave every 6 seconds and attempts to spawn a Wildfire at 60 seconds. Deal with the mobs before checking the rewards."
+    }
+  ]
+}
