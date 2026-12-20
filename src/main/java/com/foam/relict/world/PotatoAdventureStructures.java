@@ -42,7 +42,7 @@ final class PotatoAdventureStructures {
         this.seed = seed;
     }
 
-    static void build(WorldGenLevel level, BoundingBox clip, BlockPos center, PotatoRegionStructure.Kind kind, long seed, boolean groupedMoai) {
+    static void build(WorldGenLevel level, BoundingBox clip, BlockPos center, PotatoRegionStructure.Kind kind, long seed, boolean groupedMoai, boolean workshop) {
         var site = new PotatoAdventureStructures(level, clip, center, seed);
         switch (kind) {
             case MOAI -> PotatoMoaiRuin.build(level, clip, center, seed, groupedMoai);
@@ -52,7 +52,7 @@ final class PotatoAdventureStructures {
             }
             case VILLAGE -> {
                 site.foundation(21, 22);
-                site.village();
+                site.village(workshop);
             }
             case MINE -> {
                 site.foundation(3, 12);
@@ -96,13 +96,14 @@ final class PotatoAdventureStructures {
         }
     }
 
-    private void village() {
+    private void village(boolean workshop) {
         path(0, -17, 0, 21);
         path(-18, 1, 18, 1);
         house(-15, -12, false);
         house(8, -12, true);
         house(-15, 6, false);
         house(8, 6, true);
+        if (workshop) workshop(8, 6);
         fill(-6, 0, 13, 6, 0, 21, stem);
         for (int x = -5; x <= 5; x++) {
             fill(x, 0, 14, x, 0, 20, x == 0 ? Blocks.WATER.defaultBlockState()
@@ -115,6 +116,26 @@ final class PotatoAdventureStructures {
         }
         marker(3, 1, 2, PotatoAdventure.VILLAGE_MARKER.get());
         chest(-12, 1, 10, PotatoAdventure.VILLAGE_LOOT);
+    }
+
+    private void workshop(int x, int z) {
+        // Refit an actual village lot; its roof/foundation and footprint are unchanged.
+        // The southern entrance has a path running outside the adjacent east wall.
+        path(x + 9, 1, x + 9, z + 9);
+        path(x + 3, z + 8, x + 9, z + 8);
+        for (int dx : new int[]{1, 2, 3, 4, 5, 6}) put(x+dx,0,z+1, archiveBlock("expired_baked_potato_bricks", brick));
+        put(x+2,1,z+2,com.foam.relict.potato.PotatoArchiveMachines.FRYING_TABLE.get().defaultBlockState());
+        put(x+5,1,z+3,com.foam.relict.potato.PotatoArchiveMachines.CUTTER.get().defaultBlockState());
+        put(x+1,1,z+4,Blocks.BARREL.defaultBlockState());
+        put(x+6,2,z+1,stem);
+        put(x+6,1,z+1,archiveBlock("potato_fruit", PotatoIslandBlocks.PEELGRASS.get().defaultBlockState()));
+        if ((seed & 3) == 0) put(x+6,1,z+4,com.foam.relict.potato.PotatoArchiveMachines.BATTERY.get().defaultBlockState());
+    }
+
+    private static BlockState archiveBlock(String id, BlockState fallback) {
+        return net.minecraft.core.registries.BuiltInRegistries.BLOCK
+                .getOptional(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("relict", id))
+                .map(Block::defaultBlockState).orElse(fallback);
     }
 
     private void house(int x, int z, boolean secondStyle) {

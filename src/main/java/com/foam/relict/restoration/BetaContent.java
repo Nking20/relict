@@ -35,9 +35,10 @@ public final class BetaContent {
     public static final DeferredHolder<SoundEvent,SoundEvent> SPIDER_DEATH=SOUNDS.register("classic_spider_death",()->SoundEvent.createVariableRangeEvent(id("classic_spider_death")));
     public static final DeferredBlock<Pumpkin> PUMPKIN=BLOCKS.registerBlock("classic_pumpkin",Pumpkin::new,BlockBehaviour.Properties.ofFullCopy(Blocks.PUMPKIN));
     public static final DeferredBlock<Block> MELON=BLOCKS.registerSimpleBlock("classic_melon",BlockBehaviour.Properties.ofFullCopy(Blocks.MELON));
+    public static final DeferredBlock<CarvedMelonBlock> CARVED_MELON=BLOCKS.registerBlock("carved_melon",CarvedMelonBlock::new,BlockBehaviour.Properties.ofFullCopy(Blocks.MELON));
     public static final DeferredBlock<Block> LAPIS=BLOCKS.registerSimpleBlock("classic_lapis_block",BlockBehaviour.Properties.ofFullCopy(Blocks.LAPIS_BLOCK));
     public static final DeferredBlock<VineBlock> VINE=BLOCKS.registerBlock("classic_vine",VineBlock::new,BlockBehaviour.Properties.ofFullCopy(Blocks.VINE));
-    public static final DeferredBlock<SnowLayerBlock> SNOW=BLOCKS.registerBlock("classic_snow",SnowLayerBlock::new,BlockBehaviour.Properties.ofFullCopy(Blocks.SNOW));
+    public static final DeferredBlock<SnowLayerBlock> SNOW=BLOCKS.registerBlock("classic_snow",ClassicSnowLayer::new,BlockBehaviour.Properties.ofFullCopy(Blocks.SNOW));
     public static final DeferredBlock<IceBlock> ICE=BLOCKS.registerBlock("classic_ice",IceBlock::new,BlockBehaviour.Properties.ofFullCopy(Blocks.ICE));
     public static final DeferredItem<Item> BEEF=ITEMS.registerSimpleItem("classic_beef",new Item.Properties().food(Foods.BEEF));
     public static final DeferredItem<Item> COOKED_BEEF=ITEMS.registerSimpleItem("classic_cooked_beef",new Item.Properties().food(Foods.COOKED_BEEF));
@@ -52,11 +53,20 @@ public final class BetaContent {
     public static final DeferredHolder<Feature<?>,GourdPatch> GOURDS=FEATURES.register("old_gourd_patch",GourdPatch::new);
     public static final DeferredHolder<Feature<?>,SnowSurface> SNOW_SURFACE=FEATURES.register("old_snow_surface",SnowSurface::new);
     public static final DeferredHolder<TreeDecoratorType<?>,TreeDecoratorType<Vines>> VINES=DECORATORS.register("old_tree_vines",()->new TreeDecoratorType<>(Vines.CODEC));
-    static{for(var b:java.util.List.of(PUMPKIN,MELON,LAPIS,VINE,SNOW,ICE))ITEMS.registerSimpleBlockItem(b);}
+    static{for(var b:java.util.List.of(PUMPKIN,MELON,CARVED_MELON,LAPIS,VINE,SNOW,ICE))ITEMS.registerSimpleBlockItem(b);}
     public static void register(IEventBus bus){
         BLOCKS.register(bus);ITEMS.register(bus);SOUNDS.register(bus);FEATURES.register(bus);DECORATORS.register(bus);
         bus.addListener((net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent e)->{if(e.getTabKey().equals(ModCreativeTabs.MAIN.getKey()))ITEMS.getEntries().forEach(i->e.accept(i.get()));});
     }
+    /** Full classic snow supports another classic snow layer just as eight vanilla layers do. */
+    private static final class ClassicSnowLayer extends SnowLayerBlock {
+        ClassicSnowLayer(Properties properties) { super(properties); }
+        @Override protected boolean canSurvive(BlockState state, LevelReader level, BlockPos at) {
+            var below=level.getBlockState(at.below());
+            return (below.is(this) && below.getValue(LAYERS)==8) || super.canSurvive(state,level,at);
+        }
+    }
+
     /** Early pumpkins already had a carved face. No modern golem summoning hook. */
     public static final class Pumpkin extends HorizontalDirectionalBlock {
         public Pumpkin(Properties p){super(p);registerDefaultState(stateDefinition.any().setValue(FACING,Direction.NORTH));}

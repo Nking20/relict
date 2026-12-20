@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "relict:block/potato_pedicule",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "relict:block/potato_pedicule"
+    },
+    "axis=z": {
+      "model": "relict:block/potato_pedicule",
+      "x": 90
+    }
+  }
+}

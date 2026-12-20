@@ -200,6 +200,15 @@ public final class ForestersCabinStructure extends Structure {
                     .setValue(DoorBlock.FACING, Direction.SOUTH)
                     .setValue(DoorBlock.HALF, y == 1 ? DoubleBlockHalf.LOWER : DoubleBlockHalf.UPPER));
         }
+        // Work yard behind the wolf positions: three salvageable logs and a shaded growing bed.
+        var piledLog = log.setValue(net.minecraft.world.level.block.RotatedPillarBlock.AXIS, Direction.Axis.Z);
+        blocks.put(new BlockPos(12, 1, 7), piledLog);
+        blocks.put(new BlockPos(12, 1, 8), piledLog);
+        blocks.put(new BlockPos(12, 2, 8), piledLog);
+        for (int z = 9; z <= 10; z++) {
+            blocks.put(new BlockPos(12, 0, z), Blocks.PODZOL.defaultBlockState());
+            blocks.put(new BlockPos(12, 1, z), Blocks.BROWN_MUSHROOM.defaultBlockState());
+        }
         blocks.put(new BlockPos(5, 2, 10), ModBlocks.GLASS.get().defaultBlockState());
         blocks.put(new BlockPos(9, 2, 6), ModBlocks.GLASS.get().defaultBlockState());
         var bed = Blocks.RED_BED.defaultBlockState().setValue(BedBlock.FACING, Direction.NORTH);

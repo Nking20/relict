@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "relict:potato_peels",
+    "relict:orange_potato_peels",
+    "relict:magenta_potato_peels",
+    "relict:light_blue_potato_peels",
+    "relict:yellow_potato_peels",
+    "relict:lime_potato_peels",
+    "relict:pink_potato_peels",
+    "relict:gray_potato_peels",
+    "relict:light_gray_potato_peels",
+    "relict:cyan_potato_peels",
+    "relict:purple_potato_peels",
+    "relict:blue_potato_peels",
+    "relict:brown_potato_peels",
+    "relict:green_potato_peels",
+    "relict:red_potato_peels",
+    "relict:black_potato_peels"
+  ]
+}

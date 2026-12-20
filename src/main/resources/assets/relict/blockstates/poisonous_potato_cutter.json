@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "relict:block/poisonous_potato_cutter",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "relict:block/poisonous_potato_cutter"
+    },
+    "facing=south": {
+      "model": "relict:block/poisonous_potato_cutter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "relict:block/poisonous_potato_cutter",
+      "y": 270
+    }
+  }
+}

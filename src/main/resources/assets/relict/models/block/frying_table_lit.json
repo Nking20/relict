@@ -1,0 +1,6 @@
+{
+  "parent": "relict:block/frying_table",
+  "textures": {
+    "frying_table": "relict:block/potato_archive/frying_table"
+  }
+}

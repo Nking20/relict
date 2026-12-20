@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "relict:block/big_brain",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "relict:block/big_brain"
+    },
+    "facing=south": {
+      "model": "relict:block/big_brain",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "relict:block/big_brain",
+      "y": 270
+    }
+  }
+}

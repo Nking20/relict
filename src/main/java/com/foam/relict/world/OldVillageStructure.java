@@ -62,51 +62,83 @@ public final class OldVillageStructure extends Structure {
 
     @Override
     protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
+        return select(context, false, ignored -> {});
+    }
+
+    // Audit uses the same generator and old large-village criteria, without mutating any chunks.
+    Optional<GenerationStub> select(GenerationContext context, boolean baseline, java.util.function.Consumer<String> outcome) {
         int cx = context.chunkPos().getMiddleBlockX(), cz = context.chunkPos().getMiddleBlockZ();
         int y = ground(context, cx, cz);
         boolean desert = context.biomeSource().getNoiseBiome(cx >> 2, y >> 2, cz >> 2,
                 context.randomState().sampler()).is(ClassicExpansion.id("old_desert"));
         int minimumGround = context.chunkGenerator().getSeaLevel() + (desert ? 1 : 2);
-        int maximumRelief = desert ? 10 : 8;
-        if(y<minimumGround||y>105)return Optional.empty();
-        int min=y,max=y,wet=0;
-        // Dry plains or gentle dunes only: never terrace an ocean or flatten a steep hillside.
-        for (int dx = -32; dx <= 32; dx += 8) for (int dz = -32; dz <= 32; dz += 8) {
-            int height = ground(context, cx + dx, cz + dz);
-            if(height<minimumGround){
-                if(++wet>10||Math.abs(dx)<=8&&Math.abs(dz)<=8)return Optional.empty();
-                continue;
+        if (y < minimumGround || y > 105) { outcome.accept("center_height"); return Optional.empty(); }
+        for (boolean compact : new boolean[] {false, true}) {
+            if (compact && baseline) break;
+            // The compact footprint qualifies on significantly more terrain than the original large village.
+            // Give failed large candidates an independent 1-in-4 fallback so small settlements remain spaced apart.
+            if (compact && RandomSource.create(context.seed() ^ net.minecraft.util.Mth.getSeed(cx, 0, cz)
+                    ^ 0x32ceb219ae709f10L).nextInt(4) != 0) {
+                outcome.accept("compact_density"); break;
             }
-            min = Math.min(min, height); max = Math.max(max, height);
-            if (max - min > maximumRelief || max > 105) return Optional.empty();
-        }
-        int[][] plots = {{2,-28,-14,2},{3,-12,-17,2},{2,-26,6,0},{4,-10,6,0},{5,7,6,0},{6,7,-14,0},{7,20,7,0}};
-        var houses=new java.util.ArrayList<VillagePiece>();
-        for(var plot:plots){
-            int x=cx+plot[1],z=cz+plot[2],w=width(plot[0]),depth=depth(plot[0]);
-            int floor=ground(context,x+w/2,z+depth/2);
-            if(floor<minimumGround||floor>105)continue;
-            boolean safe=true;
-            for(int dx:new int[]{0,w/2,w-1})for(int dz:new int[]{0,depth/2,depth-1}){
-                int h=ground(context,x+dx,z+dz);
-                if(h<minimumGround||h>floor+2||h<floor-4)safe=false;
+            int radius = compact ? 16 : 32;
+            int min = y, max = y, wet = 0;
+            String rejected = null;
+            terrain: for (int dx = -radius; dx <= radius; dx += (compact ? 4 : 8))
+                for (int dz = -radius; dz <= radius; dz += (compact ? 4 : 8)) {
+                    int h = ground(context, cx + dx, cz + dz);
+                    if (h < minimumGround) {
+                        if (++wet > 10 || Math.abs(dx) <= radius / 4 && Math.abs(dz) <= radius / 4) {
+                            rejected = "water"; break terrain;
+                        }
+                        continue;
+                    }
+                    min = Math.min(min, h); max = Math.max(max, h);
+                    if (max - min > (desert ? 10 : compact ? 10 : 8) || max > 105) {
+                        rejected = "relief"; break terrain;
+                    }
+                }
+            String prefix = compact ? "compact_" : "large_";
+            if (rejected != null) { outcome.accept(prefix + rejected); continue; }
+
+            int[][] plots = compact
+                    ? new int[][] {{2,-13,-9,2},{3,5,-12,2},{2,-13,5,0},{5,8,5,0},{6,-6,7,0}}
+                    : new int[][] {{2,-28,-14,2},{3,-12,-17,2},{2,-26,6,0},{4,-10,6,0},{5,7,6,0},{6,7,-14,0},{7,20,7,0}};
+            boolean abandoned = !baseline && new java.util.Random(context.seed() ^ BlockPos.asLong(cx, 0, cz)).nextInt(12) == 0;
+            var houses = new java.util.ArrayList<VillagePiece>();
+            int homes = 0;
+            for (var plot : plots) {
+                int x = cx + plot[1], z = cz + plot[2], w = width(plot[0]), d = depth(plot[0]);
+                int floor = ground(context, x + w / 2, z + d / 2);
+                if (floor < minimumGround || floor > 105) continue;
+                boolean safe = true;
+                for (int dx : new int[]{0,w/2,w-1}) for (int dz : new int[]{0,d/2,d-1}) {
+                    int h = ground(context,x+dx,z+dz);
+                    if (h < minimumGround || h > floor+2 || h < floor-4) safe = false;
+                }
+                if (safe) {
+                    houses.add(new VillagePiece(plot[0],x,floor,z,plot[3],desert,abandoned,!baseline));
+                    if (plot[0] < 6) homes++;
+                }
             }
-            if(safe)houses.add(new VillagePiece(plot[0],x,floor,z,plot[3],desert));
+            if (compact ? homes < 3 : houses.size() < 4) { outcome.accept(prefix + "plots"); continue; }
+            outcome.accept(prefix + (abandoned ? "abandoned" : "accepted"));
+            int roads = compact ? 8 : 0;
+            return Optional.of(new GenerationStub(new BlockPos(cx, y, cz), builder -> {
+                builder.addPiece(new VillagePiece(roads, cx - radius, y, cz - radius, 0, desert,abandoned,!baseline));
+                builder.addPiece(new VillagePiece(1, cx - 3, y, cz - 3, 0, desert,abandoned,!baseline));
+                houses.forEach(builder::addPiece);
+            }));
         }
-        if(houses.size()<4)return Optional.empty();
-        return Optional.of(new GenerationStub(new BlockPos(cx, y, cz), builder -> {
-            builder.addPiece(new VillagePiece(0, cx - 32, y, cz - 32, 0, desert));
-            builder.addPiece(new VillagePiece(1, cx - 3, y, cz - 3, 0, desert));
-            houses.forEach(builder::addPiece);
-        }));
+        return Optional.empty();
     }
 
     private static int ground(GenerationContext context, int x, int z) {
         return context.chunkGenerator().getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG,
                 context.heightAccessor(), context.randomState()) - 1;
     }
-    private static int width(int kind) { return switch(kind){case 0->65;case 1->6;case 2,5->5;case 3->9;case 4->10;default->13;}; }
-    private static int depth(int kind) { return switch(kind){case 0->65;case 1,3->6;case 2->5;case 4->7;default->9;}; }
+    private static int width(int kind) { return switch(kind){case 0->65;case 8->33;case 1->6;case 2,5->5;case 3->9;case 4->10;default->13;}; }
+    private static int depth(int kind) { return switch(kind){case 0->65;case 8->33;case 1,3->6;case 2->5;case 4->7;default->9;}; }
 
     public record Palette(BlockState cobble, BlockState planks, BlockState log, BlockState stairs, BlockState glass,
                           BlockState dirt, BlockState farmland, BlockState wheat, BlockState carrots, BlockState potatoes) {
@@ -130,16 +162,19 @@ public final class OldVillageStructure extends Structure {
 
     public static final class VillagePiece extends StructurePiece {
         private final int kind, floor, turn, originX, originZ;
-        private final boolean desert;
+        private final boolean desert, abandoned, modernLayout;
         private boolean residentAdded,guardianAdded;
         public VillagePiece(int kind, int x, int y, int z, int turn) {
             this(kind, x, y, z, turn, false);
         }
         public VillagePiece(int kind, int x, int y, int z, int turn, boolean desert) {
+            this(kind,x,y,z,turn,desert,false,false);
+        }
+        private VillagePiece(int kind, int x, int y, int z, int turn, boolean desert, boolean abandoned, boolean modernLayout) {
             super(PIECE, 0, new BoundingBox(x - 1, y - 8, z - 1, x + ((turn & 1) == 0 ? width(kind) : depth(kind)),
                     y + 14, z + ((turn & 1) == 0 ? depth(kind) : width(kind))));
             this.kind = kind; this.floor = y; this.turn = turn & 3; this.originX=x; this.originZ=z;
-            this.desert = desert;
+            this.desert = desert; this.abandoned = abandoned; this.modernLayout = modernLayout;
         }
         public VillagePiece(CompoundTag tag) {
             super(PIECE, tag);
@@ -148,6 +183,8 @@ public final class OldVillageStructure extends Structure {
             originZ=tag.contains("OriginZ")?tag.getInt("OriginZ"):boundingBox.minZ();
             residentAdded = tag.getBoolean("ResidentAdded");
             guardianAdded = tag.getBoolean("GuardianAdded");
+            abandoned = tag.getBoolean("Abandoned");
+            modernLayout = tag.getBoolean("ModernLayout");
             desert = tag.getBoolean("Desert"); // Missing in older saves: retain the plains palette.
         }
         @Override
@@ -156,6 +193,8 @@ public final class OldVillageStructure extends Structure {
             tag.putInt("OriginX",originX);tag.putInt("OriginZ",originZ);
             tag.putBoolean("GuardianAdded",guardianAdded);
             tag.putBoolean("Desert",desert);
+            tag.putBoolean("Abandoned",abandoned);
+            tag.putBoolean("ModernLayout",modernLayout);
         }
         public BlockPos world(int x, int y, int z) {
             int w = width(kind), d = depth(kind);
@@ -168,7 +207,7 @@ public final class OldVillageStructure extends Structure {
         @Override
         public void postProcess(WorldGenLevel level, StructureManager manager, ChunkGenerator generator, RandomSource random,
                                 BoundingBox clip, ChunkPos chunk, BlockPos pivot) {
-            if (kind == 0) { roads(level, clip); return; }
+            if (kind == 0 || kind == 8) { roads(level, clip); return; }
             Palette palette = desert ? Palette.desert() : Palette.classic();
             // Solid foundations, capped at eight blocks: no hollow canals or floating house floors.
             for (int x=0; x<width(kind); x++) for(int z=0; z<depth(kind); z++) {
@@ -185,7 +224,19 @@ public final class OldVillageStructure extends Structure {
                 if(clip.isInside(pos)) level.setBlock(pos,state.rotate(rotation()),2);
             }, RandomSource.create((long)boundingBox.minX()*341873128712L ^ (long)boundingBox.minZ()*132897987541L ^ floor ^ kind));
             if(kind==4) createChest(level,clip,random,world(8,1,1),SMITH_LOOT,com.foam.relict.restoration.RestorationContent.CHEST.get().defaultBlockState().rotate(rotation()));
-            if(kind==1&&!guardianAdded){
+            if (abandoned && kind == 1 && !guardianAdded) {
+                BlockPos home = world(1,1,2);
+                if (clip.isInside(home)) {
+                    var guard = com.foam.relict.registry.ModEntities.OLD_ZOMBIE.get().create(level.getLevel());
+                    if (guard != null) {
+                        guard.moveTo(home.getX()+.5,home.getY(),home.getZ()+.5,0,0);
+                        guard.setPersistenceRequired();
+                        guard.restrictTo(home,20);
+                        if(level.noCollision(guard)) guardianAdded=level.addFreshEntity(guard);
+                    }
+                }
+            }
+            if(kind==1&&!abandoned&&!guardianAdded){
                 BlockPos home=world(6,1,3);
                 if(clip.isInside(home)){
                     var golem=com.foam.relict.april.AprilContent.LOVE_GOLEM.get().create(level.getLevel());
@@ -198,7 +249,7 @@ public final class OldVillageStructure extends Structure {
                     }
                 }
             }
-            if(kind>=2 && kind<=5 && !residentAdded) {
+            if(!abandoned && kind>=2 && kind<=5 && !residentAdded) {
                 BlockPos home=world(kind==4?7:2,1,2);
                 if(clip.isInside(home)) {
                     var villager=EntityType.VILLAGER.create(level.getLevel());
@@ -212,9 +263,10 @@ public final class OldVillageStructure extends Structure {
             }
         }
         private void roads(WorldGenLevel level, BoundingBox clip) {
-            int[][] spurs={{6,22,32},{27,20,32},{8,32,38},{29,32,38},{41,32,38},{45,26,32},{58,32,39}};
-            for(int x=0;x<65;x++) for(int z=0;z<65;z++) {
-                boolean road=Math.abs(x-32)<=1 || Math.abs(z-32)<=1;
+            int r = kind == 8 ? 16 : 32;
+            int[][] spurs=kind == 8 ? new int[][]{{5,7,21},{24,10,21}} : new int[][]{{6,22,32},{27,20,32},{8,32,38},{29,32,38},{41,32,38},{45,26,32},{58,32,39}};
+            for(int x=0;x<=2*r;x++) for(int z=0;z<=2*r;z++) {
+                boolean road=(Math.abs(x-r)<=1 && (kind!=8 || z<=22)) || Math.abs(z-r)<=1;
                 for(int[] spur:spurs) if(Math.abs(x-spur[0])<=1 && z>=spur[1] && z<=spur[2]) road=true;
                 if(!road) continue;
                 BlockPos column=world(x,0,z);
@@ -240,9 +292,10 @@ public final class OldVillageStructure extends Structure {
                     if(x==0||x==6||x==12||z==0||z==8) b.put(x,0,z,p.log());
                     else if(x==3||x==9) b.put(x,0,z,Blocks.WATER.defaultBlockState());
                     else {
+                        if(abandoned && random.nextInt(4)!=0) { b.put(x,0,z,p.dirt()); continue; }
                         b.put(x,0,z,p.farmland());
                         BlockState crop=x<6?p.wheat():kind==6?p.carrots():p.potatoes();
-                        b.put(x,1,z,crop.setValue(CropBlock.AGE,3+random.nextInt(5)));
+                        b.put(x,1,z,crop.setValue(CropBlock.AGE,modernLayout && !abandoned && random.nextBoolean() ? 7 : 3+random.nextInt(5)));
                     }
                 }
                 return;
@@ -255,6 +308,12 @@ public final class OldVillageStructure extends Structure {
                 fill(b,0,4,0,5,4,5,p.cobble()); return;
             }
             ClassicVillageBlueprints.emit(kind,p,b,random);
+            if (modernLayout && kind == 2) b.put(1,1,1,abandoned ? p.log() : Blocks.HAY_BLOCK.defaultBlockState());
+            if (abandoned && kind == 2) {
+                // A localized roof and window collapse; the doorway and sheltered space survive.
+                fill(b,0,3,0,1,6,1,Blocks.AIR.defaultBlockState());
+                b.put(0,2,2,Blocks.AIR.defaultBlockState());
+            }
         }
         private static BlockState desertBlock(BlockState state) {
             if (state.is(HistoricalContent.COBBLE_STAIRS.get())) return TempleContent.STAIRS.get().withPropertiesOf(state);

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "inverted=false": {
+      "model": "relict:block/potato_battery"
+    },
+    "inverted=true": {
+      "model": "relict:block/potato_battery_inverted"
+    }
+  }
+}

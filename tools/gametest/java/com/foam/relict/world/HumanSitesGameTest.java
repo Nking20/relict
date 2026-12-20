@@ -96,8 +96,24 @@ public final class HumanSitesGameTest {
             default -> origin.offset(9,1,3);
         };
         var context=StructurePieceSerializationContext.fromLevel(old);
+        var harvested=kind==0?origin.offset(11,1,19):kind==1?origin.offset(27,1,18):origin.offset(0,1,7);
+        var cropAt=kind==0?origin.offset(6,1,19):origin.offset(23,1,18);
+        if(kind<2){
+            // The synthetic piece sits at a fixed altitude in Far Lands terrain. Open the fixture
+            // to the sky before postProcess; the natural site sampler normally chooses a surface.
+            int flags=net.minecraft.world.level.block.Block.UPDATE_CLIENTS
+                    |net.minecraft.world.level.block.Block.UPDATE_KNOWN_SHAPE;
+            for(int dx=-1;dx<=2;dx++)for(int dz=0;dz<=2;dz++){
+                var col=cropAt.offset(dx,0,dz);
+                int top=old.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,col.getX(),col.getZ());
+                for(int y=col.getY();y<top;y++)old.setBlock(col.atY(y),Blocks.AIR.defaultBlockState(),flags);
+            }
+        }
         for (int pass = 0; pass < 2; pass++) {
             if(pass==1){
+                if(kind<2)test.assertTrue(old.getBlockState(cropAt).is(com.foam.relict.registry.ModBlocks.WHEAT.get()),
+                        "Real postProcess places wheat before replay; actual="+old.getBlockState(cropAt)
+                                +", light="+old.getRawBrightness(cropAt,0));
                 var chest=(ChestBlockEntity)old.getBlockEntity(chestAt);
                 test.assertTrue(chest!=null&&chest.getLootTable()!=null
                         &&chest.getLootTable().location().getPath().equals("chests/"+id),"Real chest has its site-specific loot table");
@@ -110,6 +126,9 @@ public final class HumanSitesGameTest {
                 for(int slot=0;slot<chest.getContainerSize();slot++) found|=chest.getItem(slot).is(item);
                 test.assertTrue(found,"Unpacked chest contains its guaranteed reward");
                 old.setBlock(chestAt,Blocks.AIR.defaultBlockState(),2);
+                test.assertTrue(old.getBlockState(harvested).is(kind==2?com.foam.relict.registry.ModBlocks.COAL_ORE.get():Blocks.HAY_BLOCK),
+                        "Generated yards contain accessible physical supplies");
+                old.setBlock(harvested,Blocks.AIR.defaultBlockState(),2);
                 piece=new HumanSites.SitePiece(piece.createTag(context));
             }
             for (int x = box.maxX() >> 4; x >= box.minX() >> 4; x--) {
@@ -122,6 +141,23 @@ public final class HumanSitesGameTest {
                             RandomSource.create(20), clip, chunk, origin);
                 }
             }
+        }
+        test.assertTrue(old.isEmptyBlock(harvested),"Harvested yard supplies do not repopulate when the piece is replayed");
+        if(kind<2){
+            var wheat=old.getBlockState(cropAt);
+            var bed=old.getBlockState(cropAt.below());
+            test.assertTrue(wheat.is(com.foam.relict.registry.ModBlocks.WHEAT.get()),
+                    "Mature wheat is placed and survives replay; actual state="+wheat+" at "+cropAt);
+            test.assertTrue(wheat.getValue(net.minecraft.world.level.block.CropBlock.AGE)==7,
+                    "The yard crop is fully grown, actual state="+wheat);
+            test.assertTrue(bed.is(com.foam.relict.registry.ModBlocks.FARMLAND.get()),
+                    "The wheat is on actual Relict farmland; actual bed="+bed);
+            test.assertTrue(old.getBlockState(cropAt.offset(-1,1,1)).is(Blocks.LANTERN),
+                    "A real lantern is placed to light the whole small field");
+            test.assertTrue(old.getBlockState(cropAt.offset(1,-1,1)).is(Blocks.WATER),"The small field has its own water");
+        }else{
+            test.assertTrue(old.getBlockState(origin.offset(0,1,8)).is(Blocks.RAIL)
+                    &&old.getBlockState(origin.offset(1,1,8)).is(Blocks.RAIL),"The loading rails have two accessible blocks");
         }
         test.assertTrue(old.isEmptyBlock(chestAt),"A looted and removed chest does not respawn after reloading the piece");
         if(kind==0){

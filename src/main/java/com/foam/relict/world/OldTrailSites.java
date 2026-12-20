@@ -116,6 +116,8 @@ final class OldTrailSites extends Feature<NoneFeatureConfiguration> {
         var rail = Blocks.RAIL.defaultBlockState().setValue(RailBlock.SHAPE,
                 axis.getAxis() == Direction.Axis.X ? RailShape.EAST_WEST : RailShape.NORTH_SOUTH);
         for (int i = -1; i <= 0; i++) level.setBlock(cave.relative(side).relative(axis, i), rail, 2);
+        // A small exposed ore seam in the floor, without blocking the cache or interfering with its rails.
+        level.setBlock(cave.below(), ModBlocks.COAL_ORE.get().defaultBlockState(), 2);
         chest(level, cave.relative(axis, -1), side, "trail_miner");
     }
 
@@ -145,6 +147,8 @@ final class OldTrailSites extends Feature<NoneFeatureConfiguration> {
             for (var dir : Direction.Plane.HORIZONTAL) if (!rock(level, cell.relative(dir))) return false;
         }
         for (var cell : cells) level.setBlock(cell, Blocks.WATER.defaultBlockState(), 2);
+        // The tested solid bed remains solid and can be harvested through the shallow spring.
+        level.setBlock(floor.below(), Blocks.CLAY.defaultBlockState(), 2);
         var mossy = ModBlocks.MOSSY_COBBLESTONE.get().defaultBlockState();
         var cobble = ModBlocks.COBBLESTONE.get().defaultBlockState();
         for (var cell : cells) {

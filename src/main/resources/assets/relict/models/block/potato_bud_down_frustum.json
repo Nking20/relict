@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/pointed_dripstone",
+  "textures": {
+    "cross": "relict:block/potato_bud_down_frustum"
+  },
+  "render_type": "minecraft:cutout"
+}

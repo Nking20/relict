@@ -268,5 +268,14 @@
       }
     ],
     "subtitle": "subtitles.relict.entity.plaguewhale.ambient"
+  },
+  "item.potato.chips": {
+    "sounds": [
+      "relict:item/potato_archive/eat_chips_1",
+      "relict:item/potato_archive/eat_chips_2",
+      "relict:item/potato_archive/eat_chips_3",
+      "relict:item/potato_archive/eat_chips_4"
+    ],
+    "subtitle": "subtitles.relict.potato_chips"
   }
 }

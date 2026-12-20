@@ -19,6 +19,9 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -29,6 +32,7 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 
 @EventBusSubscriber(modid = RelictMod.MODID)
@@ -102,6 +106,36 @@ public final class MobTrophy {
 
         public static Data rollGuaranteed(ResourceLocation subject, RandomSource random) {
             return new Data(subject, Grade.roll(random), random.nextInt(100) == 0);
+        }
+    }
+
+    private static final ResourceLocation WORN_ARMOR = AprilContent.id("mob_trophy_armor");
+    private static final ResourceLocation WORN_TOUGHNESS = AprilContent.id("mob_trophy_armor_toughness");
+
+    @SubscribeEvent
+    public static void onArmorAttributes(ItemAttributeModifierEvent event) {
+        var stack = event.getItemStack();
+        if (!stack.is(AprilContent.TROPHY_ITEM.get())) return;
+        var data = displayData(stack);
+        if (data == null || !validSubject(data.subject())) {
+            event.removeModifier(Attributes.ARMOR, WORN_ARMOR);
+            event.removeModifier(Attributes.ARMOR_TOUGHNESS, WORN_TOUGHNESS);
+            return;
+        }
+        double armor = switch (data.grade()) {
+            case GRASS -> 2;
+            case STONE -> 2.5;
+            case GOLD -> 3;
+            case DIAMOND -> 3.5;
+            case NETHERITE -> 4;
+        };
+        event.replaceModifier(Attributes.ARMOR,
+                new AttributeModifier(WORN_ARMOR, armor, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.HEAD);
+        if (data.shiny()) {
+            event.replaceModifier(Attributes.ARMOR_TOUGHNESS,
+                    new AttributeModifier(WORN_TOUGHNESS, 2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.HEAD);
+        } else {
+            event.removeModifier(Attributes.ARMOR_TOUGHNESS, WORN_TOUGHNESS);
         }
     }
 

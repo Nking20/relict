@@ -15,7 +15,6 @@
     "relict:corrupted_potato_moai",
     "relict:baked_potato_moai",
     "relict:golden_potato_moai",
-
     "relict:stone",
     "relict:cobblestone",
     "relict:ancient_cobblestone",
@@ -94,6 +93,12 @@
     "relict:classic_quartz_slab",
     "relict:classic_quartz_stairs",
     "relict:classic_smooth_quartz",
-    "relict:heat_block"
+    "relict:heat_block",
+    "relict:expired_baked_potato_bricks",
+    "relict:expired_baked_potato_brick_slab",
+    "relict:expired_baked_potato_brick_stairs",
+    "relict:expired_baked_potato_brick_wall",
+    "relict:poisonous_potato_cutter",
+    "relict:potato_battery"
   ]
 }

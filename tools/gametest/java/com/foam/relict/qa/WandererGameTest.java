@@ -7,7 +7,6 @@ import com.foam.relict.history.TechnicalRelics;
 import com.foam.relict.potato.LashingPotatoHook;
 import com.foam.relict.potato.PotatoAdventure;
 import com.foam.relict.potato.PotatoMaterials;
-import com.foam.relict.prim.PrimContent;
 import com.foam.relict.registry.ModBlocks;
 import com.foam.relict.world.OldWorldKeys;
 import java.util.ArrayList;
@@ -47,12 +46,12 @@ public final class WandererGameTest {
     public static void travelSuppliesAndOrePrices(GameTestHelper test) {
         var ores = java.util.Map.of(ModBlocks.COAL_ORE.get().asItem(), 4, ModBlocks.IRON_ORE.get().asItem(), 3,
                 ModBlocks.REDSTONE_ORE.get().asItem(), 2, ModBlocks.LAPIS_ORE.get().asItem(), 2);
-        var modelItems = java.util.Set.of(PrimContent.MOAI.get().asItem(), PrimContent.MOSSY_MOAI.get().asItem(),
-                PrimContent.RED_HAT_MOAI.get().asItem(), PrimContent.MINI_MINECART.get().asItem(),
-                PrimContent.MINI_PYRAMID.get().asItem());
+        var tag = net.minecraft.core.registries.BuiltInRegistries.ITEM.getTag(RelictWanderer.SOUVENIRS).orElseThrow();
+        var modelItems = tag.stream().map(holder -> holder.value()).collect(java.util.stream.Collectors.toSet());
+        test.assertTrue(modelItems.size() == 14, "The built-in label contains all fourteen collectible models");
         var seenModels = new java.util.HashSet<net.minecraft.world.item.Item>();
         int books = 0;
-        for (int seed = 0; seed < 64; seed++) {
+        for (int seed = 0; seed < 128; seed++) {
             var trader = HistoricalContent.WANDERER.get().create(test.getLevel());
             trader.setUUID(new java.util.UUID(0, seed));
             var offers = trader.getOffers();
@@ -63,10 +62,13 @@ public final class WandererGameTest {
                     || o.getResult().is(com.foam.relict.registry.ModItems.PHOTOGRAPH_FRAGMENT.get())), "Travel supplies");
             int count = 0;
             int modelCount = 0;
+            var distinctModels = new java.util.HashSet<net.minecraft.world.item.Item>();
             for (var offer : offers) {
                 if (offer.getResult().is(net.minecraft.world.item.Items.ENCHANTED_BOOK)) books++;
                 if (modelItems.contains(offer.getResult().getItem())) {
                     modelCount++;
+                    test.assertTrue(distinctModels.add(offer.getResult().getItem()) && offer.getMaxUses() == 1,
+                            "Each model appears once in a trader and has one use");
                     seenModels.add(offer.getResult().getItem());
                     test.assertTrue(offer.getCostA().is(HistoricalContent.RUBY.get())
                                     && offer.getCostA().getCount() >= 32 && offer.getCostA().getCount() <= 48,
@@ -80,8 +82,8 @@ public final class WandererGameTest {
             test.assertTrue(count >= 2 && count <= 3, "Two or three ore offers");
             test.assertTrue(modelCount >= 1 && modelCount <= 3, "One to three souvenir models are for sale");
         }
-        test.assertTrue(seenModels.size() == 5, "Different wanderers rotate through all five souvenir models");
-        test.assertTrue(books > 0 && books < 64, "Sample includes both kinds of stock");
+        test.assertTrue(seenModels.equals(modelItems), "Deterministic first-time traders cover the whole current tag");
+        test.assertTrue(books > 0 && books < 128, "Sample includes both kinds of stock");
         test.succeed();
     }
 
@@ -116,6 +118,14 @@ public final class WandererGameTest {
         var data = wanderer.saveWithoutId(new CompoundTag());
         var clone = HistoricalContent.WANDERER.get().create(level);
         clone.load(data);
+        test.assertTrue(clone.getOffers().size() == offers.size(), "Loading a complete trader never appends new souvenirs");
+        for (int i = 0; i < offers.size(); i++) {
+            var before = offers.get(i);
+            var after = clone.getOffers().get(i);
+            test.assertTrue(ItemStack.matches(before.getResult(), after.getResult())
+                    && ItemStack.matches(before.getCostA(), after.getCostA())
+                    && before.getUses() == after.getUses(), "Each saved offer, price and use count is preserved");
+        }
         test.assertTrue(clone.appearance() == wanderer.appearance() && clone.getOffers().getFirst().getUses() == 1
                         && ItemStack.matches(first.getResult(), clone.getOffers().getFirst().getResult()),
                 "Skin, selected goods and uses survive serialization");

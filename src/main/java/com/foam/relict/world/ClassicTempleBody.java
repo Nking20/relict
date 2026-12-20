@@ -280,6 +280,13 @@ public void postProcess(
             this.placeBlock(level, Blocks.ORANGE_TERRACOTTA.defaultBlockState(), 10, 0, 13, box);
             this.placeBlock(level, Blocks.BLUE_TERRACOTTA.defaultBlockState(), 10, 0, 10, box);
 
+            // Low blocks in the side aisles, well away from the central floor mosaic and trap.
+            this.placeBlock(level, Blocks.SANDSTONE_SLAB.defaultBlockState(), 5, 1, 15, box);
+            this.placeBlock(level, Blocks.SANDSTONE_SLAB.defaultBlockState(), 15, 1, 15, box);
+            // A scrap of dyed cloth behind each rear column, not another chest or a new item.
+            this.placeBlock(level, Blocks.ORANGE_TERRACOTTA.defaultBlockState(), 3, 1, 15, box);
+            this.placeBlock(level, Blocks.BLUE_TERRACOTTA.defaultBlockState(), 17, 1, 15, box);
+
             for (int l1 = 0; l1 <= this.width - 1; l1 += this.width - 1) {
                 this.placeBlock(level, Blocks.CUT_SANDSTONE.defaultBlockState(), l1, 2, 1, box);
                 this.placeBlock(level, Blocks.ORANGE_TERRACOTTA.defaultBlockState(), l1, 2, 2, box);

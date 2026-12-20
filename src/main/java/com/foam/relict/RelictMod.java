@@ -54,6 +54,8 @@ public class RelictMod {
         com.foam.relict.world.PotatoIslandBlocks.register(modBus);
         com.foam.relict.potato.PotatoAdventure.register(modBus);
         com.foam.relict.potato.PotatoMaterials.register(modBus);
+        com.foam.relict.potato.PotatoArchiveMachines.register(modBus);
+        com.foam.relict.potato.PotatoArchivePlants.register(modBus);
         container.registerConfig(ModConfig.Type.SERVER, com.foam.relict.potato.PotatoAdventure.CONFIG,
                 "relict-potato-server.toml");
         NeoForge.EVENT_BUS.addListener(ClassicMobEvents::onJoin);

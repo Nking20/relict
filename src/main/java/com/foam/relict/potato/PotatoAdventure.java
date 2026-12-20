@@ -106,7 +106,7 @@ public final class PotatoAdventure {
     public static final DeferredBlock<StairBlock> STAIRS = BLOCKS.registerBlock("potato_stairs",
             properties -> new StairBlock(PLANKS.get().defaultBlockState(), properties), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_STAIRS));
     public static final DeferredBlock<PotatoRelics.Pedestal> PEDESTAL =
-            BLOCKS.registerBlock("potato_pedestal", PotatoRelics.Pedestal::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS));
+            BLOCKS.registerBlock("potato_pedestal", PotatoRelics.Pedestal::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS).noOcclusion());
     public static final DeferredBlock<ArenaAnchor> ARENA_MARKER = marker("potato_arena_anchor");
     public static final DeferredBlock<ArenaAnchor> VILLAGE_MARKER = marker("potato_village_anchor");
     public static final DeferredBlock<ArenaAnchor> MINE_MARKER = marker("potato_mine_anchor");

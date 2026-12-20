@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "tag": "relict:baked_potatoes"
+    },
+    "X": {
+      "tag": "relict:poisonous_potatoes"
+    }
+  },
+  "pattern": [
+    "#X",
+    "X#"
+  ],
+  "result": {
+    "count": 4,
+    "id": "relict:expired_baked_potato_bricks"
+  }
+}

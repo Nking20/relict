@@ -75,31 +75,35 @@ public final class HumanSites extends Structure {
         private final int version;
         private int residents;
         private int containers;
+        private int supplies;
         SitePiece(BlockPos p,int kind,long seed){
             super(PIECE,0,new BoundingBox(p.getX(),p.getY()-5,p.getZ(),p.getX()+WIDTH[kind]-1,p.getY()+11,p.getZ()+DEPTH[kind]-1));
-            this.origin=p;this.kind=kind;this.seed=seed;this.version=1;
+            this.origin=p;this.kind=kind;this.seed=seed;this.version=2;
         }
         SitePiece(CompoundTag nbt){
             super(PIECE,nbt);origin=BlockPos.of(nbt.getLong("Origin"));
             kind=Math.clamp(nbt.getInt("Layout"),0,2);seed=nbt.getLong("Seed");residents=nbt.getInt("Residents");
-            version=nbt.getInt("SiteVersion");containers=nbt.getInt("Containers");
+            version=nbt.getInt("SiteVersion");containers=nbt.getInt("Containers");supplies=nbt.getInt("Supplies");
         }
         @Override protected void addAdditionalSaveData(StructurePieceSerializationContext c,CompoundTag nbt){
             nbt.putLong("Origin",origin.asLong());nbt.putInt("Layout",kind);nbt.putLong("Seed",seed);nbt.putInt("Residents",residents);
-            nbt.putInt("SiteVersion",version);nbt.putInt("Containers",containers);
+            nbt.putInt("SiteVersion",version);nbt.putInt("Containers",containers);nbt.putInt("Supplies",supplies);
         }
         private void put(WorldGenLevel level,BoundingBox clip,int x,int y,int z,BlockState state){
             var at=origin.offset(x,y,z);
             if(clip.isInside(at)&&getBoundingBox().isInside(at)&&level.getBlockEntity(at)==null)level.setBlock(at,state,2);
         }
         private void floor(WorldGenLevel level,BoundingBox clip,int x,int z,BlockState state){
+            floor(level,clip,x,z,state,Block.UPDATE_CLIENTS);
+        }
+        private void floor(WorldGenLevel level,BoundingBox clip,int x,int z,BlockState state,int flags){
             var at=origin.offset(x,0,z);if(!clip.isInside(at))return;
             for(int d=1;d<=5;d++){
                 var below=level.getBlockState(at.below(d));
                 if(!below.isAir()&&!below.canBeReplaced()&&below.getFluidState().isEmpty())break;
                 put(level,clip,x,-d,z,ModBlocks.COBBLESTONE.get().defaultBlockState());
             }
-            put(level,clip,x,0,z,state);
+            if(getBoundingBox().isInside(at)&&level.getBlockEntity(at)==null)level.setBlock(at,state,flags);
         }
         @Override public synchronized void postProcess(WorldGenLevel level,StructureManager manager,net.minecraft.world.level.chunk.ChunkGenerator gen,
                            RandomSource rng,BoundingBox clip,ChunkPos chunk,BlockPos pivot){
@@ -126,9 +130,69 @@ public final class HumanSites extends Structure {
             if(kind==0){
                 for(int x=2;x<=26;x++)if(x<mid-1||x>mid+1)put(level,clip,x,1,23,Blocks.OAK_FENCE.defaultBlockState());
                 for(int z=18;z<=23;z++)for(int x:new int[]{2,26})put(level,clip,x,1,z,Blocks.OAK_FENCE.defaultBlockState());
-                for(int x=5;x<=9;x++)for(int z=18;z<=21;z++)floor(level,clip,x,z,ModBlocks.DIRT.get().defaultBlockState());
+                for(int x=5;x<=9;x++)for(int z=18;z<=21;z++)
+                    if(version<2||x<6||x>8||z<19)floor(level,clip,x,z,ModBlocks.DIRT.get().defaultBlockState(),
+                            version<2?Block.UPDATE_CLIENTS:Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
             }
+            if(version>=2)stockYard(level,clip);
             spawn(level,clip);
+        }
+        private boolean stockCell(WorldGenLevel level,BoundingBox clip,int x,int y,int z,int bit){
+            var at=origin.offset(x,y,z);
+            if((supplies&(1<<bit))!=0||!clip.isInside(at)||!getBoundingBox().isInside(at)
+                    ||level.getBlockEntity(at)!=null)return false;
+            supplies|=1<<bit;
+            return true;
+        }
+        private void stockYard(WorldGenLevel level,BoundingBox clip){
+            if(kind<2){
+                int startX=kind==0?6:23,startZ=kind==0?19:18;
+                for(int dx=0;dx<3;dx++)for(int dz=0;dz<3;dz++){
+                    int x=startX+dx,z=startZ+dz;
+                    if(!stockCell(level,clip,x,0,z,dx*3+dz))continue;
+                    // Layout may run before the light engine has built this chunk's light. Prevent neighboring
+                    // unfinished columns from revalidating (and removing) already placed crops as too dark.
+                    int flags=Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE;
+                    for(int y=2;y<=6;y++){
+                        var at=origin.offset(x,y,z);
+                        if(clip.isInside(at)&&level.getBlockEntity(at)==null)
+                            level.setBlock(at,Blocks.AIR.defaultBlockState(),flags);
+                    }
+                    boolean irrigation=dx==1&&dz==1;
+                    floor(level,clip,x,z,irrigation?Blocks.WATER.defaultBlockState()
+                            :ModBlocks.FARMLAND.get().defaultBlockState().setValue(FarmBlock.MOISTURE,7),flags);
+                    var plant=origin.offset(x,1,z);
+                    if(clip.isInside(plant)&&level.getBlockEntity(plant)==null)
+                        level.setBlock(plant,irrigation?Blocks.AIR.defaultBlockState()
+                                :ModBlocks.WHEAT.get().defaultBlockState().setValue(CropBlock.AGE,7),flags);
+                }
+                // Small lamp post lights the entire plot, including under an overhanging tree or slope.
+                int lampX=startX-1,lampZ=startZ+1;
+                if(stockCell(level,clip,lampX,1,lampZ,11)){
+                    int flags=Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE;
+                    floor(level,clip,lampX,lampZ,ModBlocks.DIRT.get().defaultBlockState(),flags);
+                    var post=origin.offset(lampX,1,lampZ);
+                    level.setBlock(post,Blocks.OAK_FENCE.defaultBlockState(),flags);
+                    if(clip.isInside(post.above())&&level.getBlockEntity(post.above())==null)
+                        level.setBlock(post.above(),Blocks.LANTERN.defaultBlockState(),flags);
+                }
+                for(int i=0;i<2;i++){
+                    int x=kind==0?11:27,z=startZ+i;
+                    if(stockCell(level,clip,x,1,z,9+i)){
+                        floor(level,clip,x,z,ModBlocks.DIRT.get().defaultBlockState());
+                        put(level,clip,x,1,z,Blocks.HAY_BLOCK.defaultBlockState());
+                    }
+                }
+            }else{
+                // Short loading rails and exposed seam in a side yard, away from doorway and residents.
+                for(int x=0;x<2;x++)for(int z=7;z<=8;z++){
+                    if(!stockCell(level,clip,x,1,z,x*2+z-7))continue;
+                    floor(level,clip,x,z,ModBlocks.COBBLESTONE.get().defaultBlockState());
+                    put(level,clip,x,1,z,z==7?ModBlocks.COAL_ORE.get().defaultBlockState()
+                            :Blocks.RAIL.defaultBlockState().setValue(RailBlock.SHAPE,
+                                    net.minecraft.world.level.block.state.properties.RailShape.EAST_WEST));
+                }
+            }
         }
         private void build(WorldGenLevel level,BoundingBox clip,House h){
             var stone=ModBlocks.COBBLESTONE.get().defaultBlockState();

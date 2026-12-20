@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "relict:potone"
+    },
+    "I": {
+      "tag": "relict:potato_cutter_input"
+    }
+  },
+  "pattern": [
+    " I ",
+    "###"
+  ],
+  "result": {
+    "count": 1,
+    "id": "relict:poisonous_potato_cutter"
+  }
+}

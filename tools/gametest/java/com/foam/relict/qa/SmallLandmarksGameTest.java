@@ -105,6 +105,10 @@ public final class SmallLandmarksGameTest {
             test.assertTrue(camp.getY() - mine.getY() >= 8 && camp.getY() - mine.getY() <= 40
                     && Math.abs(camp.getX() - mine.getX()) + Math.abs(camp.getZ() - mine.getZ()) == 1,
                     "The miner cache is under the marked campsite");
+            boolean exposedCoal = false;
+            for (var direction : Direction.Plane.HORIZONTAL)
+                exposedCoal |= old.getBlockState(mine.relative(direction).below()).is(ModBlocks.COAL_ORE.get());
+            test.assertTrue(exposedCoal, "The mine shelter has a reachable single coal seam beside the cache");
             camps++;
         }
         System.out.printf("Relict trails: seed=%d center=%s chunks=121 pastures=%d camps=%d%n", old.getSeed(), center, pastures, camps);
@@ -131,11 +135,14 @@ public final class SmallLandmarksGameTest {
             old.setBlock(at, ModBlocks.STONE.get().defaultBlockState(), 2);
         }
         test.assertTrue(config.place(old, generator, RandomSource.create(seed), center), "A sealed cave floor accepts a pool");
-        int water = 0;
+        int water = 0, clay = 0;
         for (var at : BlockPos.betweenClosed(center.offset(-7, -31, -7), center.offset(7, -31, 7))) {
-            if (old.getBlockState(at).is(Blocks.WATER)) water++;
+            if (old.getBlockState(at).is(Blocks.WATER)) {
+                water++;
+                if (old.getBlockState(at.below()).is(Blocks.CLAY)) clay++;
+            }
         }
-        test.assertTrue(water == 3, "Three source blocks form the whole pool");
+        test.assertTrue(water == 3 && clay == 1, "Three source blocks stay sealed, with one harvestable clay block below");
         test.succeed();
     }
 

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.35,
+  "ingredient": {
+    "item": "relict:poisonous_potato_sticks"
+  },
+  "result": {
+    "id": "relict:poisonous_potato_fries"
+  }
+}

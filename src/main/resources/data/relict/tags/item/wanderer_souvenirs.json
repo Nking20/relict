@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "relict:moai",
+    "relict:mossy_moai",
+    "relict:red_hat_moai",
+    "relict:mini_minecart",
+    "relict:mini_pyramid",
+    "relict:mini_obelisk",
+    "relict:mini_stonehenge",
+    "relict:mini_pagoda",
+    "relict:mini_triumphal_arch",
+    "relict:mini_brick_mausoleum",
+    "relict:potato_moai",
+    "relict:corrupted_potato_moai",
+    "relict:baked_potato_moai",
+    "relict:golden_potato_moai"
+  ]
+}

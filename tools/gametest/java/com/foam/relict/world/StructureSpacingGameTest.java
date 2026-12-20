@@ -106,6 +106,159 @@ public final class StructureSpacingGameTest {
         test.succeed();
     }
 
+    @GameTest(template="survival_update",timeoutTicks=600)
+    public static void villagesSurveyAndReload(GameTestHelper test) {
+        var old = test.getLevel().getServer().getLevel(OldWorldKeys.OLD_WORLD);
+        var source = old.getChunkSource();
+        var generator = source.getGenerator();
+        var registry = old.registryAccess();
+        var state = source.getGeneratorState();
+        var biomes = registry.registryOrThrow(Registries.BIOME);
+        var statuses = new java.util.TreeMap<String,Integer>();
+        var keptBiomes = new java.util.TreeMap<String,Integer>();
+        var village = (OldVillageStructure) registry.registryOrThrow(Registries.STRUCTURE)
+                .get(FarmsteadStructure.id("old_village"));
+        var grid = (RandomSpreadStructurePlacement) registry.registryOrThrow(Registries.STRUCTURE_SET)
+                .get(FarmsteadStructure.id("old_villages")).placement();
+        int baseline = 0, legal = 0, kept = 0, abandoned = 0, compact = 0, wrongBiome = 0;
+        OldVillageStructure.VillagePiece abandonedCenter = null;
+        for (int x=-9; x<=9; x++) for (int z=-9; z<=9; z++) {
+            var cp = grid.getPotentialStructureChunk(old.getSeed(),x*grid.spacing(),z*grid.spacing());
+            if (!grid.isStructureChunk(state,cp.x,cp.z)) continue;
+            var ctx = new net.minecraft.world.level.levelgen.structure.Structure.GenerationContext(registry,generator,
+                    generator.getBiomeSource(),source.randomState(),old.getStructureManager(),old.getSeed(),cp,old,village.biomes()::contains);
+            int xx=cp.getMiddleBlockX(), zz=cp.getMiddleBlockZ();
+            int y=generator.getBaseHeight(xx,zz,net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG,
+                    old,source.randomState())-1;
+            var biome=generator.getBiomeSource().getNoiseBiome(xx>>2,y>>2,zz>>2,source.randomState().sampler());
+            if(!village.biomes().contains(biome)){wrongBiome++;continue;}
+            if(village.select(ctx,true,r->statuses.merge("v100_"+r,1,Integer::sum)).isPresent())baseline++;
+            if(village.select(ctx,false,r->statuses.merge("v101_"+r,1,Integer::sum)).isEmpty())continue;
+            legal++;
+            var chunk = new ProtoChunk(cp,UpgradeData.EMPTY,old,biomes,null);
+            generator.createStructures(registry,state,old.structureManager(),chunk,old.getStructureManager());
+            var start = chunk.getStartForStructure(village);
+            if(start==null || !start.isValid()) continue;
+            kept++;
+            keptBiomes.merge(biome.unwrapKey().orElseThrow().location().toString(),1,Integer::sum);
+            boolean newAbandoned=false;
+            for(var p:start.getPieces()) {
+                var tag=p.createTag(null);
+                if(tag.getInt("Kind")==8)compact++;
+                if(tag.getInt("Kind")==1 && tag.getBoolean("Abandoned")) {
+                    newAbandoned=true;
+                    abandonedCenter=(OldVillageStructure.VillagePiece)p;
+                }
+            }
+            if(newAbandoned)abandoned++;
+        }
+        System.out.println("Village seed="+old.getSeed()+" v100 legal="+baseline+" v101 legal="+legal+" v101 retained="+kept
+                +" compact="+compact+" abandoned="+abandoned+" wrong biome="+wrongBiome+" biome="+keptBiomes+" rejects="+statuses);
+        test.assertTrue(legal>baseline && kept>0 && compact>0, "Compact villages expand legal sites and survive structure spacing");
+        // The main square remains a fixed frequency comparison. A rare abandoned variant
+        // need not appear inside that square on every seed, so prove it separately in outer rings.
+        search: for (int radius=10;abandonedCenter==null && radius<=24;radius++) {
+            for(int x=-radius;x<=radius;x++) for(int z=-radius;z<=radius;z++){
+                if(Math.max(Math.abs(x),Math.abs(z))!=radius)continue;
+                var cp=grid.getPotentialStructureChunk(old.getSeed(),x*grid.spacing(),z*grid.spacing());
+                if(!grid.isStructureChunk(state,cp.x,cp.z))continue;
+                var candidate=village.generate(registry,generator,generator.getBiomeSource(),source.randomState(),
+                        old.getStructureManager(),old.getSeed(),cp,0,old,village.biomes()::contains);
+                if(!candidate.isValid()||candidate.getPieces().stream().noneMatch(p->p.createTag(null).getBoolean("Abandoned")))continue;
+                var chunk=new ProtoChunk(cp,UpgradeData.EMPTY,old,biomes,null);
+                generator.createStructures(registry,state,old.structureManager(),chunk,old.getStructureManager());
+                var actual=chunk.getStartForStructure(village);
+                if(actual==null||!actual.isValid())continue;
+                for(var p:actual.getPieces()){
+                    var nbt=p.createTag(null);
+                    if(nbt.getInt("Kind")==1&&nbt.getBoolean("Abandoned")){
+                        abandonedCenter=(OldVillageStructure.VillagePiece)p;
+                        System.out.println("Abandoned start outside comparison window: seed="+old.getSeed()
+                                +" ring="+radius+" candidateChunk="+cp);
+                        break search;
+                    }
+                }
+            }
+        }
+        test.assertTrue(abandonedCenter!=null && abandoned<kept, "Naturally retained normal and abandoned starts");
+        var level=test.getLevel();
+        var home=test.absolutePos(new BlockPos(0,12,0));
+        var tag=abandonedCenter.createTag(null);
+        // Relocate the piece to the safe GameTest fixture before verifying saved guard behavior.
+        int x=home.getX()-1,y=home.getY()-1,z=home.getZ()-2;
+        tag.putInt("OriginX",x);tag.putInt("OriginZ",z);tag.putInt("Floor",y);
+        var piece=new OldVillageStructure.VillagePiece(tag);
+        var box=new BoundingBox(x-1,y-8,z-1,x+7,y+14,z+7);
+        var mobs=new net.minecraft.world.phys.AABB(home).inflate(2);
+        for(int i=0;i<2;i++){
+            piece.postProcess(level,level.structureManager(),level.getChunkSource().getGenerator(),RandomSource.create(12),box,new ChunkPos(home),home);
+            tag=piece.createTag(null);
+            test.assertTrue(tag.getBoolean("GuardianAdded"),"Abandoned guard marker is serialized");
+            piece=new OldVillageStructure.VillagePiece(tag);
+        }
+        var guards=level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,mobs,
+                m->m.getType()==com.foam.relict.registry.ModEntities.OLD_ZOMBIE.get());
+        test.assertTrue(guards.size()==1,"Reload does not duplicate the abandoned guard");
+        guards.forEach(net.minecraft.world.entity.Entity::discard);
+        test.succeed();
+    }
+
+    @GameTest(template="survival_update",timeoutTicks=300)
+    public static void potatoWorkshopFitsExistingVillageLot(GameTestHelper test) {
+        var old=test.getLevel().getServer().getLevel(OldWorldKeys.OLD_WORLD);
+        var source=old.getChunkSource();
+        var registry=old.registryAccess();
+        var biomes=registry.registryOrThrow(Registries.BIOME);
+        var gen=source.getGenerator();
+        var state=source.getGeneratorState();
+        var village=registry.registryOrThrow(Registries.STRUCTURE).get(FarmsteadStructure.id("potato_village"));
+        var grid=(RandomSpreadStructurePlacement)registry.registryOrThrow(Registries.STRUCTURE_SET)
+                .get(FarmsteadStructure.id("potato_village")).placement();
+        int legal=0,kept=0,workshops=0;
+        for(int ix=-1;ix<=1;ix++) for(int iz=-1;iz<=1;iz++){
+            int centerX=Math.floorDiv((ix*PotatoRegion.SPACING+PotatoRegion.SPACING/2)>>4,grid.spacing());
+            int centerZ=Math.floorDiv((iz*PotatoRegion.SPACING+PotatoRegion.SPACING/2)>>4,grid.spacing());
+            for(int x=centerX-4;x<=centerX+4;x++) for(int z=centerZ-4;z<=centerZ+4;z++){
+                var cp=grid.getPotentialStructureChunk(old.getSeed(),x*grid.spacing(),z*grid.spacing());
+                if(!grid.isStructureChunk(state,cp.x,cp.z)) continue;
+                var start=village.generate(registry,gen,gen.getBiomeSource(),source.randomState(),old.getStructureManager(),
+                        old.getSeed(),cp,0,old,village.biomes()::contains);
+                if(!start.isValid()) continue;
+                legal++;
+                var chunk=new ProtoChunk(cp,UpgradeData.EMPTY,old,biomes,null);
+                gen.createStructures(registry,state,old.structureManager(),chunk,old.getStructureManager());
+                var actual=chunk.getStartForStructure(village);
+                if(actual==null || !actual.isValid()) continue;
+                kept++;
+                var saved=actual.getPieces().getFirst().createTag(null);
+                if(saved.getBoolean("Workshop")) {
+                    workshops++;
+                    test.assertTrue(new PotatoRegionStructure.Site(saved).createTag(null).getBoolean("Workshop"),
+                            "Natural workshop selection is persisted on piece reload");
+                }
+            }
+        }
+        System.out.println("Potato village survey: seed="+old.getSeed()+" regions=9, legal="+legal+", retained="+kept+", workshops="+workshops);
+        test.assertTrue(workshops>0,"Actual potato village starts include the workshop without changing the candidate grid");
+        var level=test.getLevel();
+        var origin=test.absolutePos(new BlockPos(112,15,112));
+        for(int x=(origin.getX()-23)>>4;x<=(origin.getX()+23)>>4;x++)
+            for(int z=(origin.getZ()-23)>>4;z<=(origin.getZ()+23)>>4;z++){
+                var cp=level.getChunk(x,z).getPos();
+                var clip=new BoundingBox(cp.getMinBlockX(),level.getMinBuildHeight(),cp.getMinBlockZ(),cp.getMaxBlockX(),level.getMaxBuildHeight()-1,cp.getMaxBlockZ());
+                PotatoAdventureStructures.build(level,clip,origin,PotatoRegionStructure.Kind.VILLAGE,0L,false,true);
+            }
+        var machines=com.foam.relict.potato.PotatoArchiveMachines.FRYING_TABLE.get();
+        test.assertTrue(level.getBlockState(origin.offset(10,1,8)).is(machines),"Frying table really places");
+        test.assertTrue(level.getBlockState(origin.offset(13,1,9)).is(com.foam.relict.potato.PotatoArchiveMachines.CUTTER.get()),"Cutter really places");
+        var battery=origin.offset(14,1,10);
+        test.assertTrue(level.getBlockState(battery).is(com.foam.relict.potato.PotatoArchiveMachines.BATTERY.get())
+                && level.getBlockState(battery).getSignal(level,battery,Direction.UP)==0,"Optional battery begins off");
+        test.assertTrue(level.getBlockState(origin.offset(11,1,12)).is(net.minecraft.world.level.block.Blocks.OAK_DOOR)
+                && level.isEmptyBlock(origin.offset(11,1,13)),"Usable workshop entry and approach");
+        test.succeed();
+    }
+
     @GameTest(template="survival_update",timeoutTicks=400)
     public static void statueLootCaches(GameTestHelper test) {
         var level=test.getLevel();

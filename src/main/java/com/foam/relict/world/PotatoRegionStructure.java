@@ -111,7 +111,7 @@ public final class PotatoRegionStructure extends Structure {
         private final BlockPos center;
         private final Kind kind;
         private final long seed;
-        private final boolean groupedMoai;
+        private final boolean groupedMoai, workshop;
 
         private Site(BlockPos center, Kind kind, long seed) {
             super(PIECE, 0, new BoundingBox(center.getX() - kind.radius, center.getY() - 18, center.getZ() - kind.radius,
@@ -120,14 +120,16 @@ public final class PotatoRegionStructure extends Structure {
             this.kind = kind;
             this.seed = seed;
             this.groupedMoai = kind == Kind.MOAI;
+            this.workshop = kind == Kind.VILLAGE && RandomSource.create(seed ^ 0x57a4deL).nextInt(4) != 0;
         }
 
-        private Site(CompoundTag tag) {
+        Site(CompoundTag tag) {
             super(PIECE, tag);
             center = BlockPos.of(tag.getLong("Center"));
             kind = Kind.valueOf(tag.getString("Kind"));
             seed = tag.getLong("Seed");
             groupedMoai = tag.getBoolean("GroupedMoai");
+            workshop = tag.getBoolean("Workshop");
         }
 
         public BlockPos center() { return center; }
@@ -138,12 +140,13 @@ public final class PotatoRegionStructure extends Structure {
             tag.putString("Kind", kind.name());
             tag.putLong("Seed", seed);
             if(groupedMoai)tag.putBoolean("GroupedMoai",true);
+            if(workshop)tag.putBoolean("Workshop",true);
         }
 
         @Override
         public void postProcess(WorldGenLevel level, StructureManager manager, ChunkGenerator generator,
                                 RandomSource random, BoundingBox clip, ChunkPos chunk, BlockPos pivot) {
-            PotatoAdventureStructures.build(level, clip, center, kind, seed, groupedMoai);
+            PotatoAdventureStructures.build(level, clip, center, kind, seed, groupedMoai, workshop);
         }
     }
 }

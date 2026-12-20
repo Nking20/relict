@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_daylight_detector",
+  "textures": {
+    "side": "relict:block/potato_archive/potato_battery_side",
+    "top": "relict:block/potato_archive/potato_battery_inverted_top"
+  }
+}

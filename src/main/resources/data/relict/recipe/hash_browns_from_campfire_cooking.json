@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.1,
+  "ingredient": {
+    "tag": "relict:fryable_potato_peels"
+  },
+  "result": {
+    "id": "relict:hash_browns"
+  }
+}

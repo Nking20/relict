@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "relict:block/potato_flower"
+  },
+  "render_type": "minecraft:cutout"
+}

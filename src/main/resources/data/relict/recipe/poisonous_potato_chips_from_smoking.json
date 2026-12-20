@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.35,
+  "ingredient": {
+    "item": "relict:poisonous_potato_slices"
+  },
+  "result": {
+    "id": "relict:poisonous_potato_chips"
+  }
+}

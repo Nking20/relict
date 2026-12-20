@@ -3,17 +3,21 @@ package com.foam.relict.historical;
 import com.foam.relict.ecology.EcologyContent;
 import com.foam.relict.history.TechnicalRelics;
 import com.foam.relict.item.Nostalgia;
-import com.foam.relict.prim.PrimContent;
+
 import com.foam.relict.registry.ModBlocks;
 import com.foam.relict.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -21,6 +25,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.item.EnchantedBookItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.trading.ItemCost;
@@ -33,6 +38,8 @@ public final class RelictWanderer extends HistoricalMobs.Human implements Mercha
     public static final int SKIN_COUNT = 3;
     static final int RESTOCK_TICKS = 4800;
     private static final int MIN_OFFERS = 7;
+    public static final TagKey<Item> SOUVENIRS =
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("relict", "wanderer_souvenirs"));
 
     @Nullable private Player customer;
     @Nullable private MerchantOffers offers;
@@ -137,10 +144,11 @@ public final class RelictWanderer extends HistoricalMobs.Human implements Mercha
             int amount = item == ModItems.ANCESTRAL_COAL.get() ? 6 : 2 + range.nextInt(3);
             list.add(sale(1, new ItemStack(item, amount), 4));
         }
-        var models = new ArrayList<>(List.of(PrimContent.MOAI.get().asItem(), PrimContent.MOSSY_MOAI.get().asItem(),
-                PrimContent.RED_HAT_MOAI.get().asItem(), PrimContent.MINI_MINECART.get().asItem(),
-                PrimContent.MINI_PYRAMID.get().asItem()));
-        int modelCount = 1 + range.nextInt(Math.min(3, models.size()));
+        var models = new ArrayList<>(BuiltInRegistries.ITEM.getTag(SOUVENIRS).stream()
+                .flatMap(HolderSet::stream)
+                .map(holder -> holder.value())
+                .sorted(java.util.Comparator.comparing(BuiltInRegistries.ITEM::getKey)).toList());
+        int modelCount = models.isEmpty() ? 0 : 1 + range.nextInt(Math.min(3, models.size()));
         while (modelCount-- > 0) {
             var model = models.remove(range.nextInt(models.size()));
             list.add(sale(32 + range.nextInt(17), new ItemStack(model), 1));
@@ -149,21 +157,16 @@ public final class RelictWanderer extends HistoricalMobs.Human implements Mercha
     }
 
     private void expandSavedOffers(MerchantOffers saved) {
-        var candidates = createOffers();
-        boolean legacyComplete = saved.size() >= MIN_OFFERS;
-        for (var candidate : candidates) {
-            if (legacyComplete && !isModel(candidate.getResult())) continue;
+        if (saved.size() >= MIN_OFFERS) return;
+        boolean hasSouvenir = saved.stream().anyMatch(offer -> isModel(offer.getResult()));
+        for (var candidate : createOffers()) {
+            if (hasSouvenir && isModel(candidate.getResult())) continue;
             if (saved.stream().noneMatch(offer -> offer.getResult().is(candidate.getResult().getItem()))) saved.add(candidate);
         }
     }
 
     private static boolean isModel(ItemStack stack) {
-        var item = stack.getItem();
-        return item == PrimContent.MOAI.get().asItem()
-                || item == PrimContent.MOSSY_MOAI.get().asItem()
-                || item == PrimContent.RED_HAT_MOAI.get().asItem()
-                || item == PrimContent.MINI_MINECART.get().asItem()
-                || item == PrimContent.MINI_PYRAMID.get().asItem();
+        return stack.is(SOUVENIRS);
     }
 
     private static MerchantOffer sale(int ruby, ItemStack output, int maxUses) {
