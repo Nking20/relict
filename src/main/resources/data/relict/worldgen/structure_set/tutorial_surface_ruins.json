@@ -27,13 +27,13 @@
   ],
   "placement": {
     "type": "minecraft:random_spread",
-    "spacing": 8,
-    "separation": 4,
+    "spacing": 6,
+    "separation": 3,
     "frequency": 0.84,
     "salt": 15602471,
     "exclusion_zone": {
       "other_set": "relict:old_villages",
-      "chunk_count": 3
+      "chunk_count": 2
     }
   }
 }

@@ -23,8 +23,10 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GrassColor;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -44,6 +46,7 @@ public final class MobTrophyRenderer implements BlockEntityRenderer<MobTrophyBlo
     private final Map<ResourceLocation, Optional<Entity>> displays = new LinkedHashMap<>(16, 0.75F, true);
     private final EntityRenderDispatcher renderer;
     private ClientLevel cachedLevel;
+    private static MobTrophyRenderer wornRenderer;
 
     public MobTrophyRenderer(BlockEntityRendererProvider.Context context) {
         renderer = context.getEntityRenderer();
@@ -53,7 +56,10 @@ public final class MobTrophyRenderer implements BlockEntityRenderer<MobTrophyBlo
 
     @SubscribeEvent
     public static void register(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(AprilContent.TROPHY_ENTITY.get(), MobTrophyRenderer::new);
+        event.registerBlockEntityRenderer(AprilContent.TROPHY_ENTITY.get(), context -> {
+            wornRenderer = new MobTrophyRenderer(context);
+            return wornRenderer;
+        });
     }
 
     @SubscribeEvent
@@ -103,25 +109,51 @@ public final class MobTrophyRenderer implements BlockEntityRenderer<MobTrophyBlo
     public void render(MobTrophyBlockEntity trophy, float partialTick, PoseStack pose, MultiBufferSource buffers,
                        int light, int overlay) {
         if (!(trophy.getLevel() instanceof ClientLevel level) || trophy.data() == null) return;
+        pose.pushPose();
+        pose.translate(0.5, 0.255, 0.5);
+        pose.mulPose(Axis.YP.rotationDegrees(-trophy.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot()));
+        var pos = trophy.getBlockPos();
+        renderFigure(trophy.data(), level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, pose, buffers, light);
+        pose.popPose();
+    }
+
+    /** Called after vanilla has positioned the head item relative to the animated head. */
+    public static void renderWorn(LivingEntity wearer, ItemStack stack, PoseStack pose, MultiBufferSource buffers, int light) {
+        if (!(wearer.level() instanceof ClientLevel level)) return;
+        pose.pushPose();
+        pose.translate(0, 0.4, 0);
+        pose.mulPose(Axis.YP.rotationDegrees(180));
+        pose.pushPose();
+        pose.translate(0, 0.5, 0);
+        Minecraft.getInstance().getItemRenderer().renderStatic(stack, ItemDisplayContext.NONE, light,
+                OverlayTexture.NO_OVERLAY, pose, buffers, level, wearer.getId());
+        pose.popPose();
+        var data = MobTrophy.displayData(stack);
+        if (data != null && wornRenderer != null) {
+            pose.translate(0, 0.255, 0);
+            wornRenderer.renderFigure(data, level, wearer.getX(), wearer.getY(), wearer.getZ(), pose, buffers, light);
+        }
+        pose.popPose();
+    }
+
+    private void renderFigure(MobTrophy.Data data, ClientLevel level, double x, double y, double z,
+                              PoseStack pose, MultiBufferSource buffers, int light) {
         if (cachedLevel != level) {
             clear();
             cachedLevel = level;
             ACTIVE_RENDERERS.put(this, Boolean.TRUE);
         }
-        MobTrophy.Data data = trophy.data();
         Entity entity = displays.computeIfAbsent(data.subject(), id -> createDisplay(level, id)).orElse(null);
         if (displays.size() > MAX_DISPLAY_TYPES) displays.remove(displays.keySet().iterator().next());
 
         pose.pushPose();
-        pose.translate(0.5, 0.255, 0.5);
-        pose.mulPose(Axis.YP.rotationDegrees(-trophy.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot()));
         if (entity == null) {
             pose.translate(0, 0.3, 0);
             pose.scale(0.45F, 0.45F, 0.45F);
             Minecraft.getInstance().getItemRenderer().renderStatic(Items.BARRIER.getDefaultInstance(), ItemDisplayContext.FIXED,
                     light, OverlayTexture.NO_OVERLAY, pose, buffers, level, 0);
         } else {
-            entity.setPos(trophy.getBlockPos().getX() + 0.5, trophy.getBlockPos().getY(), trophy.getBlockPos().getZ() + 0.5);
+            entity.setPos(x, y, z);
             float scale = Math.min(0.68F / Math.max(0.2F, entity.getBbWidth()),
                     0.7F / Math.max(0.2F, entity.getBbHeight()));
             if (data.subject().getPath().equals("red_dragon")) scale *= 0.7F;

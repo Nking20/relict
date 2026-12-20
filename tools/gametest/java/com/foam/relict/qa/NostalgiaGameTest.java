@@ -116,6 +116,48 @@ public final class NostalgiaGameTest {
     }
 
     @GameTest(template = "survival_update")
+    public static void oldChestAccessoryPool(GameTestHelper test) {
+        var level = test.getLevel();
+        var pos = test.absolutePos(new BlockPos(0, 2, 0));
+        var params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, pos.getCenter())
+                .create(LootContextParamSets.CHEST);
+        var ring = ModItems.GOLD_RING.get();
+        var amulet = ModItems.GOLD_AMULET.get();
+        for (String path : List.of("old_dungeon", "old_desert_temple", "old_stronghold_library")) {
+            var key = ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath("relict", "chests/" + path));
+            var table = level.getServer().reloadableRegistries().getLootTable(key);
+            int rings = 0, amulets = 0;
+            long sampleSeed = 0;
+            for (long seed = 1; seed <= 512; seed++) {
+                var stacks = table.getRandomItems(params, seed);
+                int nr = stacks.stream().filter(stack -> stack.is(ring)).mapToInt(ItemStack::getCount).sum();
+                int na = stacks.stream().filter(stack -> stack.is(amulet)).mapToInt(ItemStack::getCount).sum();
+                test.assertTrue(nr + na <= 1, path + " must never give both accessories");
+                test.assertTrue(stacks.stream().anyMatch(stack -> !stack.is(ring) && !stack.is(amulet)), path + " still gives original loot");
+                rings += nr;
+                amulets += na;
+                if (nr + na > 0) sampleSeed = seed;
+            }
+            test.assertTrue(rings + amulets >= 25 && rings + amulets <= 80 && rings >= 10 && amulets >= 10
+                    && Math.abs(rings - amulets) <= 30,
+                    path + " accessory counts should approximate an equal 10% roll: " + rings + "/" + amulets);
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+            level.setBlock(pos, com.foam.relict.restoration.RestorationContent.CHEST.get().defaultBlockState(), 2);
+            var chest = (net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity) level.getBlockEntity(pos);
+            chest.setLootTable(key, sampleSeed);
+            int accessories = 0, other = 0;
+            for (int i = 0; i < chest.getContainerSize(); i++) {
+                var stack = chest.getItem(i);
+                if (stack.is(ring) || stack.is(amulet)) accessories += stack.getCount();
+                else if (!stack.isEmpty()) other++;
+            }
+            test.assertTrue(accessories == 1 && other > 0, "Bound historical chest unpacks new and existing loot: " + path);
+        }
+        level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+        test.succeed();
+    }
+
+    @GameTest(template = "survival_update")
     public static void miningAndWeaponBonusesStayInTheOldWorld(GameTestHelper test) {
         var old = old(test);
         var outside = test.getLevel();

@@ -141,6 +141,36 @@
       ]
     },
     {"rolls": 2, "entries": [{"type": "minecraft:item", "name": "relict:gold_ingot", "weight": 6, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 6}}]}, {"type": "minecraft:item", "name": "relict:diamond", "weight": 2}, {"type": "minecraft:item", "name": "relict:ruby", "weight": 3}, {"type": "minecraft:item", "name": "relict:golden_apple", "weight": 2}, {"type": "minecraft:item", "name": "relict:classic_gold_helmet"}]},
-    {"rolls": 1, "conditions": [{"condition": "minecraft:random_chance", "chance": 0.18}], "entries": [{"type": "minecraft:item", "name": "relict:mini_pyramid"}]}
+    {"rolls": 1, "conditions": [{"condition": "minecraft:random_chance", "chance": 0.18}], "entries": [{"type": "minecraft:item", "name": "relict:mini_pyramid"}]},
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "relict:gold_ring",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "relict:gold_amulet",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "relict:chests/bonus_grand_treasure"
+        }
+      ]
+    }
   ]
 }

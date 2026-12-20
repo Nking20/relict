@@ -1,7 +1,7 @@
 {
   "placement": {
     "type": "minecraft:random_spread",
-    "frequency": 0.0072,
+    "frequency": 0.0144,
     "frequency_reduction_method": "legacy_type_3",
     "salt": 14357617,
     "separation": 0,

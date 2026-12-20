@@ -27,23 +27,24 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.bus.api.IEventBus;
 import net.minecraft.world.level.saveddata.maps.*;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.item.context.UseOnContext;
+
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 public final class OldWorldMap extends MapItem {
-    public static final int SIZE=128, SCALE=32, WIDTH=SIZE*SCALE;
+    public static final int SIZE=128, SCALE=8, WIDTH=SIZE*SCALE, LEGACY_SCALE=32;
+    private static final int PREVIOUS_SCALE=16, REVEAL_RADIUS=128;
+    private static int storedScale(int scale){return scale==SCALE||scale==PREVIOUS_SCALE?scale:LEGACY_SCALE;}
     private static final int MAX_MARKS=96;
-    public static final int MAX_NAME=32;
     private static final Set<String> PUBLIC=Set.of("old_village","notch_manor","brick_pyramid","old_desert_temple",
             "classic_jungle_temple","old_stone_tower","lumber_mill","rail_depot","coast_light","moai","dolmen",
             "sphinx","shadow_lodge","human_manor","human_hamlet","human_mining_house","gobekli_tepe",
-            "sun_gate","stonehenge","obelisk","tiwanaku_sun_gate");
+            "sun_gate","stonehenge","obelisk","tiwanaku_sun_gate","newgrange","petra","great_zimbabwe","nan_madol");
     private static final DeferredRegister<MapDecorationType> ICONS=DeferredRegister.create(Registries.MAP_DECORATION_TYPE,RelictMod.MODID);
     private static final Map<String,Holder<MapDecorationType>> GLYPHS=new HashMap<>();
     static {
-        for(String kind:List.of("moai","stonehenge","sphinx","manor","album","wonder","lodge","site"))
+        for(String kind:java.util.stream.Stream.concat(PUBLIC.stream(),java.util.stream.Stream.of("album")).sorted().toList())
             GLYPHS.put(kind,ICONS.register("survey_"+kind,()->new MapDecorationType(
                     ResourceLocation.fromNamespaceAndPath(RelictMod.MODID,"survey_"+kind),true,-1,false,false)));
     }
@@ -54,8 +55,8 @@ public final class OldWorldMap extends MapItem {
             MapColor.STONE.getPackedId(MapColor.Brightness.NORMAL),MapColor.GRASS.getPackedId(MapColor.Brightness.NORMAL)};
     public OldWorldMap(Properties properties){super(properties);}
 
-    public static int origin(int coordinate){return Math.floorDiv(coordinate,WIDTH)*WIDTH;}
-    private static int pixel(int base,int position){return Math.floorDiv(position-base,SCALE);}
+    public static int origin(int coordinate){return coordinate-WIDTH/2;}
+
 
     private static Data sheet(ServerPlayer player,ItemStack stack,boolean create){
         if(!stack.is(ModItems.OLD_WORLD_MAP.get()))return null;
@@ -120,13 +121,17 @@ public final class OldWorldMap extends MapItem {
             overworld.setMapData(id,display);
         }
         if(!id.equals(stack.get(DataComponents.MAP_ID)))stack.set(DataComponents.MAP_ID,id);
+        var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
+        if(tag.getInt("SurveyScale")!=data.scale)
+            CustomData.update(DataComponents.CUSTOM_DATA,stack,t->t.putInt("SurveyScale",data.scale));
         data.project(display,level);
         return display;
     }
 
     @Override public void appendHoverText(ItemStack stack,Item.TooltipContext context,List<Component> tooltip,TooltipFlag flag){
-        tooltip.add(Component.translatable("message.relict.survey.size"));
-        if(surveyId(stack)!=null)tooltip.add(Component.translatable("message.relict.survey.marker_usage"));
+        var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
+        int scale=surveyId(stack)!=null?storedScale(tag.getInt("SurveyScale")):SCALE;
+        tooltip.add(Component.translatable("message.relict.survey.size",SIZE*scale,scale));
     }
 
     @Override public void onCraftedPostProcess(ItemStack stack,Level level){
@@ -154,8 +159,8 @@ public final class OldWorldMap extends MapItem {
         view.tickCarriedBy(player,stack);
         if(held&&here){
             var key=player.getName().getString();
-            view.addDecoration(MapDecorationTypes.PLAYER,level,key,(player.getX()-data.x)/SCALE-64,
-                    (player.getZ()-data.z)/SCALE-64,player.getYRot(),null);
+            view.addDecoration(MapDecorationTypes.PLAYER,level,key,(player.getX()-data.x)/data.scale-64,
+                    (player.getZ()-data.z)/data.scale-64,player.getYRot(),null);
             data.displayedPlayers.add(player.getUUID());
         }else if(!sheetHeld&&data.displayedPlayers.remove(player.getUUID()))view.removeDecoration(player.getName().getString());
     }
@@ -179,26 +184,6 @@ public final class OldWorldMap extends MapItem {
         }
     }
 
-    @Override public InteractionResult useOn(UseOnContext context){
-        if(!context.getLevel().dimension().equals(OldWorldKeys.OLD_WORLD)
-                ||!context.getLevel().getBlockState(context.getClickedPos()).is(com.foam.relict.registry.ModBlocks.OLD_ALBUM.get())
-                ||surveyId(context.getItemInHand())==null)return InteractionResult.PASS;
-        if(context.getLevel().isClientSide)return InteractionResult.SUCCESS;
-        if(!(context.getLevel() instanceof ServerLevel level))return InteractionResult.PASS;
-        if(!(context.getPlayer() instanceof ServerPlayer player))return InteractionResult.PASS;
-        var data=sheet(player,context.getItemInHand(),false);
-        if(data==null)return InteractionResult.PASS;
-        var position=context.getClickedPos();
-        var gate=com.foam.relict.block.AlbumGate.openAt(level,position);
-        if(gate!=null)position=gate.base();
-        var custom=context.getItemInHand().get(DataComponents.CUSTOM_NAME);
-        if(data.editAlbum(position.getX()-data.x,position.getZ()-data.z,player.isShiftKeyDown(),custom==null?"":custom.getString())){
-            display(level,context.getItemInHand(),data);
-            return InteractionResult.CONSUME;
-        }
-        return InteractionResult.PASS;
-    }
-
     public static void markGate(ServerPlayer player,ServerLevel level,BlockPos album){
         if(!level.dimension().equals(OldWorldKeys.OLD_WORLD))return;
         // Inventory and offhand only; don't mark maps the player did not actually carry.
@@ -208,79 +193,68 @@ public final class OldWorldMap extends MapItem {
         }
     }
 
-    public record Mark(int x,int z,String kind,String name,int exactX,int exactZ){
-        public Mark(int x,int z,String kind){this(x,z,kind,"",x*SCALE,z*SCALE);}
-    }
-    static String cleanName(String raw){
-        var clean=new StringBuilder();
-        raw.codePoints().filter(c->!Character.isISOControl(c)&&Character.getType(c)!=Character.FORMAT&&c!=0xa7)
-                .limit(MAX_NAME).forEach(clean::appendCodePoint);
-        var value=clean.toString().strip();
-        int end=Math.min(value.length(),MAX_NAME);
-        if(end<value.length()&&Character.isHighSurrogate(value.charAt(end-1)))end--;
-        return value.substring(0,end);
-    }
+    public record Mark(int x,int z,String kind,int exactX,int exactZ){}
     static final class Data extends SavedData{
-        final int x,z;
+        final int x,z,scale;
         MapId displayId;
         private MapItemSavedData projected;
         private List<Mark> lastMarks=List.of();
-        private boolean needsColors=true;
+        private final BitSet changedColors=new BitSet(SIZE*SIZE);
         private final Set<UUID> displayedPlayers=new HashSet<>();
         byte[] colors=new byte[SIZE*SIZE];
         final List<Mark> marks=new ArrayList<>();
-        Data(int x,int z){this.x=x;this.z=z;}
+        Data(int x,int z){this(x,z,SCALE);}
+        Data(int x,int z,int scale){this.x=x;this.z=z;this.scale=scale;}
+        int pixel(int base,int position){return Math.floorDiv(position-base,scale);}
         boolean contains(int x,int z){return x>=0&&z>=0&&x<SIZE&&z<SIZE;}
         void mark(BlockPos at,String kind){
             int px=pixel(x,at.getX()),pz=pixel(z,at.getZ());
-            if(!contains(px,pz)||marks.size()>=MAX_MARKS)return;
-            var entry=new Mark(px,pz,kind,"",at.getX()-x,at.getZ()-z);
+            if(!contains(px,pz)||marks.size()>=MAX_MARKS||!GLYPHS.containsKey(kind))return;
+            var entry=new Mark(px,pz,kind,at.getX()-x,at.getZ()-z);
             if(marks.stream().anyMatch(m->m.exactX==entry.exactX&&m.exactZ==entry.exactZ&&m.kind.equals(kind)))return;
             marks.add(entry);setDirty();
         }
-        boolean editAlbum(int x,int z,boolean delete,String raw){
-            if(!contains(Math.floorDiv(x,SCALE),Math.floorDiv(z,SCALE)))return false;
-            for(int i=0;i<marks.size();i++){
-                var mark=marks.get(i);
-                if(mark.exactX!=x||mark.exactZ!=z||!mark.kind.equals("album"))continue;
-                if(delete)marks.remove(i);
-                else marks.set(i,new Mark(mark.x,mark.z,"album",cleanName(raw),x,z));
-                setDirty();
-                return true;
-            }
-            return false;
-        }
         void project(MapItemSavedData map,ServerLevel level){
-            if(projected!=map){lastMarks=List.of();needsColors=true;projected=map;}
-            if(needsColors){
-                for(int i=0;i<colors.length;i++)map.updateColor(i%SIZE,i/SIZE,PALETTE[colors[i]&7]);
-                needsColors=false;
-            }
+            if(projected!=map){lastMarks=List.of();changedColors.set(0,colors.length);projected=map;}
+            for(int i=changedColors.nextSetBit(0);i>=0;i=changedColors.nextSetBit(i+1))
+                map.updateColor(i%SIZE,i/SIZE,PALETTE[colors[i]&7]);
+            changedColors.clear();
             if(!lastMarks.equals(marks)){
                 for(var mark:lastMarks)map.removeDecoration(markerKey(mark));
-                for(var mark:marks){
-                    String icon=switch(mark.kind){
-                        case "moai","stonehenge","sphinx","album" -> mark.kind;
-                        case "notch_manor","human_manor" -> "manor";
-                        case "gobekli_tepe","sun_gate","tiwanaku_sun_gate","obelisk" -> "wonder";
-                        case "shadow_lodge" -> "lodge";
-                        default -> "site";
-                    };
-                    var name=mark.name.isEmpty()?Component.translatable("survey.relict."+mark.kind):Component.literal(mark.name);
-                    map.addDecoration(GLYPHS.get(icon),level,markerKey(mark),
-                            Math.clamp(mark.exactX/(double)SCALE-64,-63.0,63.0),Math.clamp(mark.exactZ/(double)SCALE-64,-63.0,63.0),0,name);
+                var occupied=new HashSet<Integer>();
+                // Stable order and bounded display offsets only; never alter the saved landmark coordinates.
+                var ordered=marks.stream().sorted(Comparator.comparingInt(Mark::exactX)
+                        .thenComparingInt(Mark::exactZ).thenComparing(Mark::kind)).toList();
+                for(var mark:ordered){
+                    double bx=mark.exactX/(double)scale-64,bz=mark.exactZ/(double)scale-64;
+                    var position=placePin(bx,bz,occupied);
+                    map.addDecoration(GLYPHS.get(mark.kind),level,markerKey(mark),position[0],position[1],0,null);
                 }
                 lastMarks=List.copyOf(marks);
             }
+        }
+        private static final int[][] PIN_OFFSETS={{0,0},{2,0},{0,2},{-2,0},{0,-2},{2,2},{-2,2},{-2,-2},{2,-2}};
+        static double[] placePin(double baseX,double baseZ,Set<Integer> occupied){
+            double x=Math.clamp(baseX,-63,63),z=Math.clamp(baseZ,-63,63);
+            for(var offset:PIN_OFFSETS){
+                double dx=Math.clamp(x+offset[0],-63,63),dz=Math.clamp(z+offset[1],-63,63);
+                // MapItemSavedData rounds virtual positions to signed half-pixel map coordinates.
+                int u=(int)(dx*2+.5),v=(int)(dz*2+.5);
+                if(occupied.add((u+128)*256+v+128))return new double[]{dx,dz};
+            }
+            return new double[]{x,z};
         }
         private static String markerKey(Mark mark){return "relict_survey/"+mark.kind+"/"+mark.exactX+"/"+mark.exactZ;}
         void survey(ServerPlayer player){
             var level=player.serverLevel();var chunks=level.getChunkSource();
             int px=pixel(x,player.getBlockX()),pz=pixel(z,player.getBlockZ());
-            for(int dz=-2;dz<=2;dz++)for(int dx=-2;dx<=2;dx++){
+            var structures=level.registryAccess().registryOrThrow(Registries.STRUCTURE);
+            int radius=REVEAL_RADIUS/scale;
+            for(int dz=-radius;dz<=radius;dz++)for(int dx=-radius;dx<=radius;dx++){
                 int cellX=px+dx,cellZ=pz+dz;
                 if(!contains(cellX,cellZ))continue;
-                int bx=x+cellX*SCALE+SCALE/2,bz=z+cellZ*SCALE+SCALE/2;
+                int bx=x+cellX*scale+scale/2,bz=z+cellZ*scale+scale/2;
+                if(Math.hypot(bx-player.getX(),bz-player.getZ())>REVEAL_RADIUS)continue;
                 var chunk=chunks.getChunkNow(bx>>4,bz>>4);
                 if(chunk==null)continue;
                 var at=new BlockPos(bx,chunk.getHeight(Heightmap.Types.WORLD_SURFACE,bx&15,bz&15),bz);
@@ -290,38 +264,44 @@ public final class OldWorldMap extends MapItem {
                         path.contains("snow")?3:path.contains("forest")||path.contains("jungle")||path.contains("woods")?4:
                         path.contains("eternal_night")||path.contains("endless_night")?5:path.contains("mountain")?6:7);
                 int index=cellX+cellZ*SIZE;
-                if(colors[index]!=color){colors[index]=color;needsColors=true;setDirty();}
+                if(colors[index]!=color){colors[index]=color;changedColors.set(index);setDirty();}
             }
-            var structures=level.registryAccess().registryOrThrow(Registries.STRUCTURE);
-            int cx=player.getBlockX()>>4,cz=player.getBlockZ()>>4;
-            for(int dz=-2;dz<=2;dz++)for(int dx=-2;dx<=2;dx++){
-                var chunk=chunks.getChunkNow(cx+dx,cz+dz);
-                if(chunk==null)continue;
-                chunk.getAllStarts().forEach((s,start)->{
-                    var key=structures.getKey(s);
-                    if(key!=null&&key.getNamespace().equals(RelictMod.MODID)&&PUBLIC.contains(key.getPath())&&start.isValid())
-                        mark(start.getBoundingBox().getCenter(),key.getPath());
-                });
+            for(int cz=(player.getBlockZ()-REVEAL_RADIUS)>>4;cz<=(player.getBlockZ()+REVEAL_RADIUS)>>4;cz++){
+                for(int cx=(player.getBlockX()-REVEAL_RADIUS)>>4;cx<=(player.getBlockX()+REVEAL_RADIUS)>>4;cx++){
+                    double nearestX=Math.clamp(player.getX(),cx*16.0,cx*16.0+16);
+                    double nearestZ=Math.clamp(player.getZ(),cz*16.0,cz*16.0+16);
+                    if(Math.hypot(nearestX-player.getX(),nearestZ-player.getZ())>REVEAL_RADIUS)continue;
+                    var chunk=chunks.getChunkNow(cx,cz);
+                    if(chunk!=null)scanStarts(structures,chunk);
+                }
             }
         }
+        private void scanStarts(Registry<net.minecraft.world.level.levelgen.structure.Structure> structures,
+                net.minecraft.world.level.chunk.ChunkAccess chunk){
+            chunk.getAllStarts().forEach((structure,start)->{
+                var key=structures.getKey(structure);
+                if(key!=null&&key.getNamespace().equals(RelictMod.MODID)&&PUBLIC.contains(key.getPath())&&start.isValid())
+                    mark(start.getBoundingBox().getCenter(),key.getPath());
+            });
+        }
         @Override public CompoundTag save(CompoundTag tag,HolderLookup.Provider ignored){
-            tag.putInt("X",x);tag.putInt("Z",z);tag.putByteArray("Colors",colors);if(displayId!=null)tag.putInt("DisplayId",displayId.id());
+            tag.putInt("Scale",scale);tag.putInt("X",x);tag.putInt("Z",z);tag.putByteArray("Colors",colors);if(displayId!=null)tag.putInt("DisplayId",displayId.id());
             var list=new net.minecraft.nbt.ListTag();
             for(var mark:marks){
-                var n=new CompoundTag();n.putInt("X",mark.x);n.putInt("Z",mark.z);n.putInt("ExactX",mark.exactX);n.putInt("ExactZ",mark.exactZ);n.putString("Kind",mark.kind);if(!mark.name.isEmpty())n.putString("Name",mark.name);list.add(n);
+                var n=new CompoundTag();n.putInt("X",mark.x);n.putInt("Z",mark.z);n.putInt("ExactX",mark.exactX);n.putInt("ExactZ",mark.exactZ);n.putString("Kind",mark.kind);list.add(n);
             }
             tag.put("Marks",list);return tag;
         }
         static Data load(CompoundTag tag,HolderLookup.Provider ignored){
-            var data=new Data(tag.getInt("X"),tag.getInt("Z"));
+            var data=new Data(tag.getInt("X"),tag.getInt("Z"),storedScale(tag.getInt("Scale")));
             if(tag.contains("DisplayId",3))data.displayId=new MapId(tag.getInt("DisplayId"));
             var colors=tag.getByteArray("Colors");
             if(colors.length==SIZE*SIZE)data.colors=colors;
             var list=tag.getList("Marks",10);
             for(int n=0;n<Math.min(MAX_MARKS,list.size());n++){
                 var m=list.getCompound(n);int x=m.getInt("X"),z=m.getInt("Z");String k=m.getString("Kind");
-                int ex=m.contains("ExactX")?m.getInt("ExactX"):x*SCALE,ez=m.contains("ExactZ")?m.getInt("ExactZ"):z*SCALE;
-                if(data.contains(x,z)&&Math.floorDiv(ex,SCALE)==x&&Math.floorDiv(ez,SCALE)==z&&(k.equals("album")||PUBLIC.contains(k)))data.marks.add(new Mark(x,z,k,k.equals("album")?cleanName(m.getString("Name")):"",ex,ez));
+                int ex=m.contains("ExactX")?m.getInt("ExactX"):x*data.scale,ez=m.contains("ExactZ")?m.getInt("ExactZ"):z*data.scale;
+                if(data.contains(x,z)&&Math.floorDiv(ex,data.scale)==x&&Math.floorDiv(ez,data.scale)==z&&(k.equals("album")||PUBLIC.contains(k)))data.marks.add(new Mark(x,z,k,ex,ez));
             }
             return data;
         }

@@ -27,6 +27,7 @@ public final class HistoricalUtilityRenderers {
     public static void register(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(HistoricalUtilities.ICE_BOMB_PROJECTILE.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(HistoricalUtilities.SCATTER_ARROW.get(), ScatterArrowRenderer::new);
+        event.registerBlockEntityRenderer(TechnicalRelics.END_PORTAL_ENTITY.get(), TheEndPortalRenderer::new);
         event.registerBlockEntityRenderer(TechnicalRelics.GATEWAY_ENTITY.get(), context -> new TheEndPortalRenderer<>(context) {
             @Override protected float getOffsetUp() { return 1.0F; }
             @Override protected float getOffsetDown() { return 0.0F; }

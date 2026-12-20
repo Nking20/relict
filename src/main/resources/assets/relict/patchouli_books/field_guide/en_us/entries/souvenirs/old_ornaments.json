@@ -1,0 +1,22 @@
+{
+  "name": "Old Gold Ornaments",
+  "category": "relict:souvenirs",
+  "icon": "relict:gold_ring",
+  "sortnum": 65,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The ring and amulet are occasional finds in old ruins. They are specimens rather than equipment; wearing advantages are not part of this collection."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:gold_ring",
+      "text": "Chambered’s small ring silhouette is preserved here."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:gold_amulet",
+      "text": "The amulet belongs on the same display shelf."
+    }
+  ]
+}

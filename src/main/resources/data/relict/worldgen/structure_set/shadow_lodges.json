@@ -7,12 +7,12 @@
   ],
   "placement": {
     "type": "minecraft:random_spread",
-    "spacing": 26,
-    "separation": 10,
+    "spacing": 17,
+    "separation": 6,
     "salt": 197305421,
     "exclusion_zone": {
       "other_set": "relict:farmsteads",
-      "chunk_count": 2
+      "chunk_count": 1
     }
   }
 }

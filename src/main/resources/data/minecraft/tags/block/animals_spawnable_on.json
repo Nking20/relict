@@ -1,4 +1,4 @@
 {
   "replace": false,
-  "values": ["relict:grass_block"]
+  "values": ["relict:grass_block", "relict:ancient_grass_block"]
 }

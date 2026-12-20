@@ -20,7 +20,16 @@
         {"type":"minecraft:item","name":"relict:apple"}
       ]
     },
-    {"rolls": 2, "entries": [{"type": "minecraft:item", "name": "relict:ancestral_coal", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 5}}]}, {"type": "minecraft:item", "name": "relict:iron_ingot", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]}, {"type": "minecraft:item", "name": "relict:stone_pickaxe", "weight": 2}]}
+    {"rolls": 2, "entries": [{"type": "minecraft:item", "name": "relict:ancestral_coal", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 5}}]}, {"type": "minecraft:item", "name": "relict:iron_ingot", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]}, {"type": "minecraft:item", "name": "relict:stone_pickaxe", "weight": 2}]},
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "relict:chests/bonus_supplies"
+        }
+      ]
+    }
   ],
   "random_sequence": "relict:chests/trail_camp"
 }

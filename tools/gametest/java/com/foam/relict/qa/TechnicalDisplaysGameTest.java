@@ -49,7 +49,7 @@ import net.neoforged.neoforge.event.level.ChunkEvent;
 @GameTestHolder("relict_displays_test")
 @PrefixGameTestTemplate(false)
 public final class TechnicalDisplaysGameTest {
-    private static final List<String> NAMES = List.of("invisible_bedrock", "reserved6", "inactive_end_gateway",
+    private static final List<String> NAMES = List.of("invisible_bedrock", "reserved6", "inactive_end_gateway", "end_portal_item",
             "open_shulker_box", "inverted_daylight_detector", "half_bed", "reserved6_stairs", "reserved6_slab");
 
     @GameTest(template = "survival_update")
@@ -68,8 +68,10 @@ public final class TechnicalDisplaysGameTest {
                     item + " uses normal block placement");
             var state = level.getBlockState(at);
             boolean gateway = NAMES.get(index).equals("inactive_end_gateway");
+            boolean surface = NAMES.get(index).equals("end_portal_item");
             test.assertTrue(state.is(item.getBlock()) && (gateway
-                    ? level.getBlockEntity(at) instanceof TechnicalRelics.GatewayDisplay : level.getBlockEntity(at) == null),
+                    ? level.getBlockEntity(at) instanceof TechnicalRelics.GatewayDisplay
+                    : surface ? level.getBlockEntity(at) instanceof TechnicalRelics.EndPortalSurface : level.getBlockEntity(at) == null),
                     item + " has only the expected display state");
             switch (NAMES.get(index)) {
                 case "invisible_bedrock" -> test.assertTrue(state.getRenderShape() == RenderShape.INVISIBLE
@@ -80,6 +82,20 @@ public final class TechnicalDisplaysGameTest {
                     TechnicalRelics.restoreGatewayDisplays(new ChunkEvent.Load(level.getChunkAt(at), false));
                     test.assertTrue(level.getBlockEntity(at) instanceof TechnicalRelics.GatewayDisplay,
                             "Gateways from pre-renderer saves get a visual-only block entity on load");
+                }
+                case "end_portal_item" -> {
+                    test.assertTrue(state.getCollisionShape(level, at).isEmpty() && state.getRenderShape() == RenderShape.INVISIBLE
+                            && state.getShape(level, at).max(Direction.Axis.Y) == .75, "Surface keeps the original height and collision");
+                    level.removeBlockEntity(at);
+                    TechnicalRelics.restoreGatewayDisplays(new ChunkEvent.Load(level.getChunkAt(at), false));
+                    test.assertTrue(level.getBlockEntity(at) instanceof TechnicalRelics.EndPortalSurface,
+                            "A placed relic from an old save gains its renderer");
+                    var probe = net.minecraft.world.entity.EntityType.PIG.create(level);
+                    probe.setPos(at.getX() + .5, at.getY() + .7, at.getZ() + .5);
+                    state.entityInside(level, at, probe);
+                    test.assertTrue(probe.level() == level && !probe.isRemoved()
+                            && !(state.getBlock() instanceof net.minecraft.world.level.block.EndPortalBlock),
+                            "Contact does not enter vanilla End portal logic");
                 }
                 case "open_shulker_box" -> test.assertTrue(state.getShape(level, at).max(Direction.Axis.Y) == 1.5,
                         "The box outline includes its raised lid");
@@ -137,7 +153,13 @@ public final class TechnicalDisplaysGameTest {
         var creative = ModCreativeTabs.TECHNICAL.get().getDisplayItems().stream().map(ItemStack::getItem).toList();
         test.assertTrue(creative.containsAll(expected) && TechnicalRelics.rewardPool().containsAll(expected),
                 "Every display is in both the creative tab and the shared technical pool");
-        test.assertTrue(creative.contains(RelictExtras.CLASSIC_SPONGE.get().asItem()), "Classic sponge appears in the technical tab");
+        var sponge = RelictExtras.CLASSIC_SPONGE.get().asItem();
+        var main = ModCreativeTabs.MAIN.get();
+        test.assertTrue(creative.stream().filter(item -> item == sponge).count() == 1
+                && main.getDisplayItems().stream().noneMatch(stack -> stack.is(sponge))
+                && ModCreativeTabs.TECHNICAL.get().getSearchTabDisplayItems().stream().anyMatch(stack -> stack.is(sponge))
+                && main.getDisplayItems().stream().anyMatch(stack -> stack.is(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(RelictMod.MODID, "wind_horn")))),
+                "Sponge is listed once in Technical, is searchable, and is absent from Main alongside other unchanged extras");
         var found = new HashSet<Item>();
         for (int index = 0; index < 128; index++) {
             var wanderer = HistoricalContent.WANDERER.get().create(level);
@@ -149,7 +171,7 @@ public final class TechnicalDisplaysGameTest {
             offers.forEach(offer -> found.add(offer.getResult().getItem()));
         }
         test.assertTrue(found.containsAll(expected) && found.contains(ModItems.PHOTOGRAPH_FRAGMENT.get()),
-                "All eight displays and photo fragments can be rolled in actual wanderer offers");
+                "All nine displays and photo fragments can be rolled in actual wanderer offers");
         test.succeed();
     }
 

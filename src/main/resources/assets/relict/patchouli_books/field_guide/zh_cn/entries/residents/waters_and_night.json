@@ -22,7 +22,7 @@
       "type": "patchouli:entity",
       "entity": "relict:old_skeleton",
       "name": "旧骷髅",
-      "text": "用掩体挡住箭。击倒旧骷髅会看到和普通骷髅不同的散架效果。",
+      "text": "先看它手里。带弓的仍会快射，空手的会追上来近打。击倒两种旧骷髅，都能看到原来的散架效果。",
       "scale": 0.65
     }
   ]

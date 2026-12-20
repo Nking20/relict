@@ -43,6 +43,25 @@ public final class SouvenirBlock extends HorizontalDirectionalBlock {
     }
 
     private static final VoxelShape MINI_OBELISK_SHAPE=Shapes.or(box(3,0,3,13,2,13),box(5,2,5,11,4,11),box(6,4,6,10,12,10),box(7,12,7,9,15,9),box(7.5,15,7.5,8.5,16,8.5));
+    private static final VoxelShape MINI_PAGODA_SHAPE = Shapes.or(
+            box(1,0,1,15,1,15), box(4,1,4,12,2.8,12), box(2,2.8,2,14,4,14),
+            box(4.5,4,4.5,11.5,5.4,11.5), box(3,5.4,3,13,6.6,13),
+            box(5,6.6,5,11,8,11), box(4,8,4,12,9.2,12),
+            box(5.5,9.2,5.5,10.5,10.6,10.5), box(5,10.6,5,11,11.8,11),
+            box(6,11.8,6,10,13.2,10), box(5.5,13.2,5.5,10.5,14.2,10.5),
+            box(7.5,14.2,7.5,8.5,16,8.5));
+    private static final VoxelShape[] MINI_TRIUMPHAL_ARCH_SHAPES = turn(Shapes.or(
+            box(1,0,4,15,1.5,12), box(1.5,1.5,4,5.5,2.7,12), box(10.5,1.5,4,14.5,2.7,12),
+            box(2,2.7,4.5,5,8.5,11.5), box(11,2.7,4.5,14,8.5,11.5),
+            box(2,8.5,4,6.5,10,12), box(9.5,8.5,4,14,10,12),
+            box(2,10,4,14,12,12), box(1,12,3.5,15,13,12.5),
+            box(2,13,4,14,15,12), box(1.5,15,3.5,14.5,16,12.5)));
+    private static final VoxelShape[] MINI_BRICK_MAUSOLEUM_SHAPES = turn(Shapes.or(
+            box(1,0,1,15,1,15), box(2,1,2,6,10,14), box(10,1,2,14,10,14),
+            box(6,1,4,10,10,14), box(6,6,2,10,10,4), box(6,5,2,7,6,4), box(9,5,2,10,6,4),
+            box(1.5,10,1.5,14.5,11,14.5), box(3,11,5,13,12.4,11), box(5,11,3,11,12.4,13),
+            box(4,12.4,5,12,13.6,11), box(5,12.4,4,11,13.6,12),
+            box(5.5,13.6,5.5,10.5,14.7,10.5), box(6.5,14.7,6.5,9.5,16,9.5)));
     private static final VoxelShape[] MINI_STONEHENGE_SHAPES=turn(Shapes.or(box(2,0,2,14,1,14),box(3,1,3,5,6,5),box(7,1,2,9,6,4),box(11,1,3,13,6,5),box(2,1,7,4,6,9),box(12,1,7,14,6,9),box(3,1,11,5,6,13),box(11,1,11,13,6,13),box(3,6,3,9,7,5),box(11,6,3,13,7,9),box(2,6,7,4,7,13),box(6,1,6,7,7,8),box(9,1,6,10,7,8),box(6,7,6,10,8,8),box(7,1,12,10,2,13)));
     private static VoxelShape[] turn(VoxelShape shape){
         var results=new VoxelShape[4];
@@ -72,6 +91,9 @@ public final class SouvenirBlock extends HorizontalDirectionalBlock {
         if(this==PrimContent.MINI_PYRAMID.get())return PYRAMID;
         if(this==PrimContent.MINI_OBELISK.get())return MINI_OBELISK_SHAPE;
         if(this==PrimContent.MINI_STONEHENGE.get())return MINI_STONEHENGE_SHAPES[state.getValue(FACING).get2DDataValue()];
+        if(this==PrimContent.MINI_PAGODA.get())return MINI_PAGODA_SHAPE;
+        if(this==PrimContent.MINI_TRIUMPHAL_ARCH.get())return MINI_TRIUMPHAL_ARCH_SHAPES[state.getValue(FACING).get2DDataValue()];
+        if(this==PrimContent.MINI_BRICK_MAUSOLEUM.get())return MINI_BRICK_MAUSOLEUM_SHAPES[state.getValue(FACING).get2DDataValue()];
         if(this==PrimContent.MINI_MINECART.get())return state.getValue(FACING).getAxis()==Direction.Axis.Z
                 ?box(.5,0,3,15.5,9,13):box(3,0,.5,13,9,15.5);
         if (this==PotatoIslandBlocks.POTATO_MOAI.get() || this==PotatoIslandBlocks.CORRUPTED_POTATO_MOAI.get()

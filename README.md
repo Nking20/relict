@@ -28,4 +28,4 @@ NeoForge 1.21.1 / Java 21 初版工程。
 
 项目使用 NeoForge 1.21.1 和 Java 21。贴图、模型、音效及其动画配置均保存在 `src/main/resources/assets/relict` 中，结构模板与生成配置保存在 `src/main/resources/data/relict` 中。普通 `jar`、`build`、`runClient` 和 `exportLocalJar` 均使用这套资源。
 
-`preparePrimHistoricalPack` 与 `prepareDevTutorialRuins` 用于历史资源考据和独立预览。克隆仓库后可直接使用 Gradle wrapper 构建或启动开发客户端。构建后可使用 `python tools/validate_relict_release.py --jar build/libs/relict-0.4.8.jar` 核对源码与 JAR 内的资源。
+`preparePrimHistoricalPack` 与 `prepareDevTutorialRuins` 用于历史资源考据和独立预览。克隆仓库后可直接使用 Gradle wrapper 构建或启动开发客户端。构建后可使用 `python tools/validate_relict_release.py --jar build/libs/relict-0.30.2.jar` 核对源码与 JAR 内的资源，文件名中的版本号以 `gradle.properties` 为准。

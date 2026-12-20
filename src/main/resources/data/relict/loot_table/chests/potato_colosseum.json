@@ -18,6 +18,44 @@
         }
       ]
     },
-    {"rolls": 2, "entries": [{"type": "minecraft:item", "name": "relict:potato_eye"}, {"type": "minecraft:item", "name": "relict:iron_ingot", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 5}}]}, {"type": "minecraft:item", "name": "relict:gold_ingot", "weight": 2}]}
+    {"rolls": 2, "entries": [{"type": "minecraft:item", "name": "relict:potato_eye"}, {"type": "minecraft:item", "name": "relict:iron_ingot", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 5}}]}, {"type": "minecraft:item", "name": "relict:gold_ingot", "weight": 2}]},
+    {"rolls": {"type": "minecraft:uniform","min": 3,"max": 4},"entries": [{"type": "minecraft:item","name": "relict:iron_ingot","weight": 5,"functions": [{"function": "minecraft:set_count","count": {"type": "minecraft:uniform","min": 3,"max": 7}}]},{"type": "minecraft:item","name": "relict:gold_ingot","weight": 4,"functions": [{"function": "minecraft:set_count","count": {"type": "minecraft:uniform","min": 2,"max": 5}}]},{"type": "minecraft:item","name": "relict:ruby","weight": 3,"functions": [{"function": "minecraft:set_count","count": {"type": "minecraft:uniform","min": 1,"max": 3}}]},{"type": "minecraft:item","name": "relict:diamond","weight": 2,"functions": [{"function": "minecraft:set_count","count": {"type": "minecraft:uniform","min": 1,"max": 2}}]}]},
+    {"rolls": 1,"entries": [{"type": "minecraft:item","name": "relict:potato_eye","weight": 4,"functions": [{"function": "minecraft:set_count","count": {"type": "minecraft:uniform","min": 2,"max": 4}}]},{"type": "minecraft:item","name": "relict:temporal_dust","weight": 3,"functions": [{"function": "minecraft:set_count","count": {"type": "minecraft:uniform","min": 2,"max": 4}}]},{"type": "minecraft:item","name": "relict:golden_apple","weight": 1}]},
+    {"rolls": 1,"entries": [{"type": "minecraft:item","name": "relict:iron_shield","weight": 3},{"type": "minecraft:item","name": "relict:iron_sword","weight": 3},{"type": "minecraft:item","name": "relict:golden_apple","weight": 3},{"type": "minecraft:item","name": "relict:diamond_sword","weight": 1}],"conditions": [{"condition": "minecraft:random_chance","chance": 0.18}]},
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "relict:chests/bonus_grand_treasure"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "relict:wind_wand",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "relict:displacement_wand",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "relict:springstep_boots",
+          "weight": 1
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.06
+        }
+      ]
+    }
   ]
 }

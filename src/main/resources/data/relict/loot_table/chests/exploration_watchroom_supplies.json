@@ -37,7 +37,16 @@
         }]
       }]
     },
-    {"rolls": 2, "entries": [{"type": "minecraft:item", "name": "relict:iron_sword"}, {"type": "minecraft:item", "name": "relict:iron_ingot", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 4}}]}, {"type": "minecraft:item", "name": "relict:classic_chainmail_helmet"}]}
+    {"rolls": 2, "entries": [{"type": "minecraft:item", "name": "relict:iron_sword"}, {"type": "minecraft:item", "name": "relict:iron_ingot", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 4}}]}, {"type": "minecraft:item", "name": "relict:classic_chainmail_helmet"}]},
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "relict:chests/bonus_expedition"
+        }
+      ]
+    }
   ],
   "random_sequence": "relict:chests/exploration_watchroom_supplies"
 }

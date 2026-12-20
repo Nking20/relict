@@ -1,6 +1,8 @@
 package com.foam.relict.world;
 
+import com.foam.relict.expansion.ClassicExpansion;
 import com.foam.relict.prim.PrimContent;
+import com.foam.relict.restoration.TempleContent;
 import com.foam.relict.registry.ModBlocks;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
@@ -69,16 +71,36 @@ public final class OldWonders extends Feature<NoneFeatureConfiguration> {
         return build(level,origin,front,kind,rng,origin.getY()<sea,null);
     }
     static boolean build(WorldGenLevel level,BlockPos origin,Direction front,Kind kind,RandomSource rng,boolean drowned,BoundingBox clip){
+        return build(level,origin,front,kind,rng,drowned,clip,false);
+    }
+    static boolean build(WorldGenLevel level,BlockPos origin,Direction front,Kind kind,RandomSource rng,boolean drowned,BoundingBox clip,boolean groupedMoai){
         var plan=new Plan(level,origin,front,rng);
         plan.clip=clip;
         switch(kind){
             case CLASSIC,INFDEV,FAULT -> plan.terrain(kind);
-            case MOAI -> plan.moai(drowned);
+            case MOAI -> plan.moai(drowned,groupedMoai&&clip!=null);
             case QANAT -> plan.qanat();
             case DOLMEN -> plan.dolmen();
             case MOSAIC -> plan.mosaic(rng.nextInt(3),rng.nextInt(5));
         }
         return plan.commit();
+    }
+    record MoaiLayout(int variant,int count) {}
+    static MoaiLayout chooseMoaiLayout(RandomSource random,boolean drowned,boolean grouped){
+        if(!grouped){
+            int variant=drowned?0:random.nextInt(8);
+            return new MoaiLayout(variant,variant==1||variant==6?3:1);
+        }
+        int roll=random.nextInt(100);
+        if(roll<70)return new MoaiLayout(drowned||random.nextBoolean()?1:6,roll<35?2:3);
+        int variant=drowned?0:switch(random.nextInt(5)){
+            case 1->2;
+            case 2->3;
+            case 3->4;
+            case 4->5;
+            default->0;
+        };
+        return new MoaiLayout(variant,1);
     }
     private static final class Plan {
         final WorldGenLevel level;
@@ -114,7 +136,7 @@ public final class OldWonders extends Feature<NoneFeatureConfiguration> {
                 for(var entry:blocks.entrySet()){
                     var p=entry.getKey();
                     if(!clip.isInside(p)||level.isOutsideBuildHeight(p)||level.getBlockEntity(p)!=null||level.getBlockState(p).is(Blocks.BEDROCK))continue;
-                    level.setBlock(p,entry.getValue(),2);
+                    place(p,entry.getValue());
                 }
                 return true;
             }
@@ -123,8 +145,16 @@ public final class OldWonders extends Feature<NoneFeatureConfiguration> {
                 var s=level.getBlockState(p);
                 if(!s.isAir()&&!s.is(Blocks.WATER)&&!natural(s)&&!s.is(Blocks.SHORT_GRASS)&&!s.is(Blocks.SNOW))return false;
             }
-            blocks.forEach((p,s)->level.setBlock(p,s,2));
+            blocks.forEach(this::place);
             return true;
+        }
+        void place(BlockPos pos,BlockState state){
+            level.setBlock(pos,state,2);
+            if(state.is(com.foam.relict.restoration.RestorationContent.CHEST.get())
+                    &&level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity chest){
+                chest.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,
+                        id("chests/statue_cache")),level.getSeed()^pos.asLong());
+            }
         }
         void base(int x,int z,int y,Block block){
             if(clip!=null){
@@ -192,20 +222,22 @@ public final class OldWonders extends Feature<NoneFeatureConfiguration> {
             fill(x,y,z,x,y+4,z,ModBlocks.OAK_LOG.get());
         }
 
-        void moai(boolean drowned){
-            int variant=drowned?0:rng.nextInt(8);
+        void moai(boolean drowned,boolean grouped){
+            var layout=chooseMoaiLayout(rng,drowned,grouped);
+            int variant=layout.variant();
             boolean row=variant==1||variant==6,platform=variant==6,cap=variant==2,fallen=variant==3,quarry=variant==4;
             int y=variant==5?-4:0;
             Block t=Blocks.TUFF,brow=Blocks.POLISHED_TUFF,dark=Blocks.GRAY_TERRACOTTA;
-            int count=row&&clip!=null?3:1;
+            int count=clip!=null?layout.count():1;
             if(platform&&clip!=null){
-                // A long ceremonial platform connects the three statues to one offering place.
-                for(int a=-12;a<=12;a++)for(int b=-3;b<=6;b++){
-                    boolean edge=a==-12||a==12||b==-3||b==6;
+                // A ceremonial platform connects the statues to one offering place.
+                int halfWidth=count==2?8:12;
+                for(int a=-halfWidth;a<=halfWidth;a++)for(int b=-3;b<=6;b++){
+                    boolean edge=a==-halfWidth||a==halfWidth||b==-3||b==6;
                     base(a,b,0,edge?brow:Blocks.TUFF_BRICKS);
                     fill(a,0,b,a,0,b,edge?brow:Blocks.TUFF_BRICKS);
                 }
-                for(int a:new int[]{-12,12}){
+                for(int a:new int[]{-halfWidth,halfWidth}){
                     fill(a,1,5,a,2,5,brow);
                     put(a,3,5,Blocks.CHISELED_RED_SANDSTONE);
                 }
@@ -214,10 +246,10 @@ public final class OldWonders extends Feature<NoneFeatureConfiguration> {
                 put(0,1,5,Blocks.CHISELED_RED_SANDSTONE);
             }
             for(int n=0;n<count;n++){
-                int x=count==1?0:(n-1)*9;
+                int x=count==1?0:count==2?(2*n-1)*4:(n-1)*9;
                 boolean capped=cap;
                 boolean toppled=fallen;
-                if(row&&clip!=null){
+                if(row&&clip!=null&&!drowned){
                     // Every statue in a row rolls its own pose and headwear.
                     int style=rng.nextInt(4);
                     capped=style==1;
@@ -284,15 +316,22 @@ public final class OldWonders extends Feature<NoneFeatureConfiguration> {
                 }
             }
             if(!drowned&&rng.nextInt(3)!=0){
-                int x=4;
-                base(x,2,0,t);
-                put(x,0,2,cap?PrimContent.RED_HAT_MOAI.get():variant==5||fallen?
+                int x=count==2?0:4,z=count==2?4:2;
+                base(x,z,0,t);
+                put(x,0,z,cap?PrimContent.RED_HAT_MOAI.get():variant==5||fallen?
                         PrimContent.MOSSY_MOAI.get():PrimContent.MOAI.get());
+            }
+            // One concealed cache inside a statue, including buried and toppled variants.
+            if(rng.nextInt(4)!=0){
+                int cacheX=count==2?(rng.nextBoolean()?-4:4):0;
+                put(cacheX,y-1,0,Blocks.TUFF_BRICKS);
+                put(cacheX,y,0,com.foam.relict.restoration.RestorationContent.CHEST.get());
+                put(cacheX,y+1,0,Blocks.AIR);
             }
         }
 
         void qanat(){
-            Block lining=Blocks.CUT_SANDSTONE;
+            Block lining=TempleContent.CUT.get();
             // Brick jacket around the water prevents caves or loose sand draining the gallery.
             int length=clip==null?7:12;
             for(int x=-length;x<=length;x++){
@@ -312,13 +351,13 @@ public final class OldWonders extends Feature<NoneFeatureConfiguration> {
                     if(i==0&&k==0)continue;
                     int rim=Math.max(top,ground(x+i,k));
                     fill(x+i,-5,k,x+i,rim-1,k,lining);
-                    if(k!=1)put(x+i,rim,k,Blocks.SANDSTONE_SLAB);
+                    if(k!=1)put(x+i,rim,k,ClassicExpansion.SANDSTONE_SLAB.get());
                 }
                 fill(x,-5,0,x,top,0,Blocks.AIR);
                 if(x==0){
                     for(int y=-5;y<top;y++)blocks.put(pos(x,y,0),Blocks.LADDER.defaultBlockState()
                             .setValue(LadderBlock.FACING,front));
-                }else if(rng.nextBoolean())put(x,-6,1,Blocks.SANDSTONE);
+                }else if(rng.nextBoolean())put(x,-6,1,ClassicExpansion.SANDSTONE.get());
             }
             if(rng.nextBoolean()){
                 fill(-3,-8,2,3,-5,6,lining);

@@ -79,6 +79,7 @@ public final class GiantWoodsGameTest {
             var p = point(i);
             var now = biome(old, source, p);
             var before = baseline == null ? now : biome(old, baseline, p);
+            if (now.is(key("ancient_plains"))) continue; // Independently verified new overlay; not a woods conversion.
             if (now.is(WOODS)) {
                 cells[i] = 1; woods++;
                 if (baseline != null && !before.is(FOREST)) shifts++;

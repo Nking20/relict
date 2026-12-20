@@ -19,12 +19,12 @@
   ],
   "placement": {
     "type": "minecraft:random_spread",
-    "spacing": 16,
-    "separation": 7,
+    "spacing": 10,
+    "separation": 4,
     "salt": 759122,
     "exclusion_zone": {
       "other_set": "relict:notch_manors",
-      "chunk_count": 2
+      "chunk_count": 1
     }
   }
 }

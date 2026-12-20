@@ -63,6 +63,9 @@ public final class PrimContent {
     public static final DeferredBlock<SouvenirBlock> MINI_PYRAMID=souvenir("mini_pyramid");
     public static final DeferredBlock<SouvenirBlock> MINI_OBELISK=souvenir("mini_obelisk");
     public static final DeferredBlock<SouvenirBlock> MINI_STONEHENGE=souvenir("mini_stonehenge");
+    public static final DeferredBlock<SouvenirBlock> MINI_PAGODA=souvenir("mini_pagoda");
+    public static final DeferredBlock<SouvenirBlock> MINI_TRIUMPHAL_ARCH=souvenir("mini_triumphal_arch");
+    public static final DeferredBlock<SouvenirBlock> MINI_BRICK_MAUSOLEUM=souvenir("mini_brick_mausoleum");
     private static DeferredBlock<SouvenirBlock> souvenir(String name){
         var block=BLOCKS.registerBlock(name,SouvenirBlock::new,BlockBehaviour.Properties.of()
                 .mapColor(MapColor.STONE).strength(1.3F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops());
@@ -93,6 +96,9 @@ public final class PrimContent {
                 e.accept(MINI_PYRAMID.get());
                 e.accept(MINI_OBELISK.get());
                 e.accept(MINI_STONEHENGE.get());
+                e.accept(MINI_PAGODA.get());
+                e.accept(MINI_TRIUMPHAL_ARCH.get());
+                e.accept(MINI_BRICK_MAUSOLEUM.get());
 
                 e.accept(QUIVER_ITEM.get());
             }

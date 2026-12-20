@@ -119,7 +119,7 @@ public final class ClassicJungleTemple extends Structure {
             // The stock selector is mutable and shared. Use a per-call selector for parallel chunk placement.
             super.generateBox(level, clip, x0, y0, z0, x1, y1, z1, existingOnly, random, new BlockSelector() {
                 @Override public void next(RandomSource rng, int x, int y, int z, boolean edge) {
-                    next = (rng.nextFloat() < 0.4F ? Blocks.COBBLESTONE : Blocks.MOSSY_COBBLESTONE).defaultBlockState();
+                    next = (rng.nextFloat() < 0.4F ? ModBlocks.COBBLESTONE.get() : ModBlocks.MOSSY_COBBLESTONE.get()).defaultBlockState();
                 }
             });
         }

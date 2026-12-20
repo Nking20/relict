@@ -1,6 +1,8 @@
 package com.foam.relict.world;
 
 import com.foam.relict.RelictMod;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.QuartPos;
@@ -10,8 +12,14 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
@@ -59,6 +67,44 @@ public final class EternalNight {
         if(!(level instanceof ServerLevel server))return null;
         var source=server.getChunkSource();
         return source.getGenerator().getBiomeSource().getNoiseBiome(qx,16,qz,source.randomState().sampler()).is(BIOME);
+    }
+
+    /** Use the same four-block edges as the visible border, on both sides of normal entity collision. */
+    public static List<VoxelShape> boundaryCollisions(Entity entity, Level level, AABB sweep) {
+        if (entity == null || !level.dimension().equals(OldWorldKeys.OLD_WORLD) || open(level.getDayTime())) return List.of();
+        if (!(entity instanceof Player && !entity.isSpectator())
+                && entity.getPassengers().stream().noneMatch(passenger -> passenger instanceof Player && !passenger.isSpectator())) {
+            return List.of();
+        }
+        int minX = QuartPos.fromBlock(net.minecraft.util.Mth.floor(sweep.minX)) - 1;
+        int maxX = QuartPos.fromBlock(net.minecraft.util.Mth.floor(sweep.maxX));
+        int minZ = QuartPos.fromBlock(net.minecraft.util.Mth.floor(sweep.minZ)) - 1;
+        int maxZ = QuartPos.fromBlock(net.minecraft.util.Mth.floor(sweep.maxZ));
+        // Ordinary motion is only a few blocks. The teleport guard handles exceptional long jumps.
+        if (maxX - minX > 66 || maxZ - minZ > 66) return List.of();
+        var walls = new ArrayList<VoxelShape>();
+        double epsilon = 0.001;
+        for (int qx = minX; qx <= maxX; qx++) {
+            for (int qz = minZ; qz <= maxZ; qz++) {
+                int x = QuartPos.toBlock(qx), z = QuartPos.toBlock(qz);
+                var east = new AABB(x + 4 - epsilon, sweep.minY - 1, z,
+                        x + 4 + epsilon, sweep.maxY + 1, z + 4);
+                var south = new AABB(x, sweep.minY - 1, z + 4 - epsilon,
+                        x + 4, sweep.maxY + 1, z + 4 + epsilon);
+                if (!sweep.intersects(east) && !sweep.intersects(south)) continue;
+                Boolean here = column(level, qx, qz);
+                if (here == null) continue;
+                if (sweep.intersects(east)) {
+                    Boolean there = column(level, qx + 1, qz);
+                    if (there != null && !there.equals(here)) walls.add(Shapes.create(east));
+                }
+                if (sweep.intersects(south)) {
+                    Boolean there = column(level, qx, qz + 1);
+                    if (there != null && !there.equals(here)) walls.add(Shapes.create(south));
+                }
+            }
+        }
+        return walls;
     }
     public static boolean allowsPortalTravel(ServerLevel from,Vec3 source,ServerLevel to,Vec3 target) {
         if(from==to)return permitsMovement(from,source,target);

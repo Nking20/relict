@@ -45,7 +45,16 @@
       ]
     },
     {"rolls": 3, "entries": [{"type": "minecraft:item", "name": "relict:iron_ingot", "weight": 6, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 3, "max": 6}}]}, {"type": "minecraft:item", "name": "relict:gold_ingot", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 4}}]}, {"type": "minecraft:item", "name": "relict:iron_pickaxe", "weight": 2}, {"type": "minecraft:item", "name": "relict:diamond"}, {"type": "minecraft:item", "name": "relict:ruby"}]},
-    {"rolls": 1, "conditions": [{"condition": "minecraft:random_chance", "chance": 0.2}], "entries": [{"type": "minecraft:item", "name": "relict:mini_minecart"}]}
+    {"rolls": 1, "conditions": [{"condition": "minecraft:random_chance", "chance": 0.2}], "entries": [{"type": "minecraft:item", "name": "relict:mini_minecart"}]},
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "relict:chests/bonus_expedition"
+        }
+      ]
+    }
   ],
   "random_sequence": "relict:chests/trail_miner"
 }

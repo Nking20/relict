@@ -31,12 +31,28 @@ final class PotatoMoaiRuin {
     }
 
     static void build(WorldGenLevel level, BoundingBox clip, BlockPos origin, long seed) {
+        build(level,clip,origin,seed,false);
+    }
+    static void build(WorldGenLevel level, BoundingBox clip, BlockPos origin, long seed,boolean grouped) {
         var ruin = new PotatoMoaiRuin(level, clip, origin, seed);
-        ruin.generate();
+        ruin.generate(grouped);
     }
 
-    private void generate() {
-        int variant = random.nextInt(6);
+    record Layout(int variant,int count) {}
+    static Layout chooseLayout(RandomSource random,boolean grouped){
+        if(!grouped){
+            int variant=random.nextInt(6);
+            return new Layout(variant,variant==4?3:variant==5?0:1);
+        }
+        int roll=random.nextInt(100);
+        if(roll<60)return new Layout(4,roll<30?2:3);
+        if(roll<85)return new Layout(5,0);
+        return new Layout(random.nextInt(4),1);
+    }
+
+    private void generate(boolean grouped) {
+        var layout=chooseLayout(random,grouped);
+        int variant=layout.variant();
         oldPath();
         switch (variant) {
             case 0 -> upright(0, 0, 0, false);
@@ -49,16 +65,53 @@ final class PotatoMoaiRuin {
             }
             case 3 -> quarry();
             case 4 -> {
-                upright(-8, 0, -2, false);
-                upright(0, 1, -3, true);
-                upright(8, -1, -1, false);
-                rubble(-4, 1);
-                rubble(4, -3);
+                if(layout.count()==2){
+                    upright(-5,0,-2,false);
+                    upright(5,1,-3,true);
+                    rubble(0,1);
+                    rubble(0,-5);
+                }else{
+                    upright(-8, 0, -2, false);
+                    upright(0, 1, -3, true);
+                    upright(8, -1, -1, false);
+                    rubble(-4, 1);
+                    rubble(4, -3);
+                }
             }
             default -> shrine();
         }
         rubble(-5, 4);
         rubble(5, 6);
+        if(random.nextInt(4)!=0){
+            int x=0,y=variant==4?1:0;
+            int z=variant==4?-3:variant==3?-1:variant==5?-2:0;
+            if(layout.count()==2){
+                boolean left=random.nextBoolean();
+                x=left?-5:5;
+                y=left?0:1;
+                z=left?-2:-3;
+            }
+            hiddenCache(x,y,z);
+        }
+    }
+
+    private void hiddenCache(int x,int surface,int z){
+        int y=surface-2;
+        var at=origin.offset(x,y,z);
+        if(level.isOutsideBuildHeight(at))return;
+        // A roof and a one-block opening space lie beneath the visible statue ledge.
+        put(x,y-1,z,masonry);
+        for(var side:Direction.Plane.HORIZONTAL){
+            put(x+side.getStepX(),y,z+side.getStepZ(),masonry);
+            put(x+side.getStepX(),y+1,z+side.getStepZ(),masonry);
+        }
+        put(x,y+1,z,Blocks.AIR.defaultBlockState());
+        if(!clip.isInside(at)||level.getBlockEntity(at)!=null)return;
+        put(x,y,z,com.foam.relict.restoration.RestorationContent.CHEST.get().defaultBlockState());
+        if(level.getBlockEntity(at) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity chest){
+            chest.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,
+                    FarmsteadStructure.id("chests/potato_statue_cache")),level.getSeed()^at.asLong());
+        }
     }
 
     private void upright(int x, int y, int z, boolean redCap) {

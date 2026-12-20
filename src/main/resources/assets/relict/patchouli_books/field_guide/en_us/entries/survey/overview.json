@@ -5,7 +5,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Use a blank Old World Survey in the Old World to bind it. Hold the map in either hand to read it, or place it in an item frame. Each map covers 4,096 by 4,096 blocks; exploration reveals terrain."
+      "text": "Use a blank Old World Survey in the Old World. A new map is centered where you first use it and covers 1,024 × 1,024 blocks. Exploration reveals a circular area around the player. Hold it in either hand or place it in an item frame."
     },
     {
       "type": "patchouli:text",

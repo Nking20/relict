@@ -1,0 +1,115 @@
+{
+  "temperature": 0.8,
+  "downfall": 0.35,
+  "has_precipitation": true,
+  "effects": {
+    "sky_color": 7907327,
+    "fog_color": 12638463,
+    "water_color": 2638591,
+    "water_fog_color": 329011,
+    "grass_color": 9813082,
+    "foliage_color": 4829720,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "creature_spawn_probability": 0.2,
+  "spawners": {
+    "creature": [
+      {
+        "type": "relict:old_sheep",
+        "weight": 12,
+        "minCount": 2,
+        "maxCount": 3
+      },
+      {
+        "type": "relict:old_pig",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 3
+      },
+      {
+        "type": "relict:old_chicken",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 3
+      },
+      {
+        "type": "relict:old_cow",
+        "weight": 8,
+        "minCount": 2,
+        "maxCount": 3
+      }
+    ],
+    "monster": [
+      {
+        "type": "relict:old_zombie",
+        "weight": 95,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "relict:old_skeleton",
+        "weight": 100,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "minecraft:creeper",
+        "weight": 100,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "relict:classic_spider",
+        "weight": 100,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "minecraft:enderman",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ]
+  },
+  "spawn_costs": {
+    "relict:old_sheep": {
+      "energy_budget": 0.75,
+      "charge": 1.0
+    },
+    "relict:old_pig": {
+      "energy_budget": 0.75,
+      "charge": 1.0
+    },
+    "relict:old_chicken": {
+      "energy_budget": 0.75,
+      "charge": 1.0
+    },
+    "relict:old_cow": {
+      "energy_budget": 0.75,
+      "charge": 1.0
+    }
+  },
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "relict:ancient_plains_oak",
+      "relict:ancient_plains_dandelion"
+    ],
+    []
+  ]
+}

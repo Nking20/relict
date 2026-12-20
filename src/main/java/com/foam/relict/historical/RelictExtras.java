@@ -62,7 +62,9 @@ public final class RelictExtras {
         ITEMS.register(bus);
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey().equals(com.foam.relict.registry.ModCreativeTabs.MAIN.getKey())) {
-                ITEMS.getEntries().forEach(item -> event.accept(item.get()));
+                ITEMS.getEntries().stream()
+                        .filter(item -> item.get() != CLASSIC_SPONGE.get().asItem())
+                        .forEach(item -> event.accept(item.get()));
             }
         });
     }

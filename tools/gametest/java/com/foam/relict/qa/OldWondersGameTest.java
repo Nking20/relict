@@ -140,7 +140,8 @@ public final class OldWondersGameTest {
             }
             test.assertTrue(OldWonders.generate(level,p,Direction.NORTH,kind,RandomSource.create(62),p.getY()-1),"Placement "+kind);
             boolean valid=switch(kind){
-                case QANAT -> level.getFluidState(p.below(8)).isSource()&&level.getBlockState(p.below()).is(Blocks.LADDER);
+                case QANAT -> level.getBlockState(p.offset(0,-9,0)).is(com.foam.relict.restoration.TempleContent.CUT.get())
+                        && level.getFluidState(p.below(8)).isSource()&&level.getBlockState(p.below()).is(Blocks.LADDER);
                 case DOLMEN -> !level.isEmptyBlock(p.south(2));
                 case FAULT -> level.isEmptyBlock(p.offset(-1,-1,-1))&&!level.isEmptyBlock(p.offset(-1,4,2));
                 case CLASSIC -> level.getBlockState(p).is(ModBlocks.GRASS_BLOCK.get());

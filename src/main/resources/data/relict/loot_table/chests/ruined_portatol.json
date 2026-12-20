@@ -18,6 +18,15 @@
         }
       ]
     },
-    {"rolls": 2, "entries": [{"type": "minecraft:item", "name": "relict:gold_ingot", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]}, {"type": "minecraft:item", "name": "relict:strong_roots", "weight": 3}, {"type": "minecraft:item", "name": "relict:temporal_dust", "weight": 2}]}
+    {"rolls": 2, "entries": [{"type": "minecraft:item", "name": "relict:gold_ingot", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]}, {"type": "minecraft:item", "name": "relict:strong_roots", "weight": 3}, {"type": "minecraft:item", "name": "relict:temporal_dust", "weight": 2}]},
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "relict:chests/bonus_expedition"
+        }
+      ]
+    }
   ]
 }

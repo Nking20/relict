@@ -28,6 +28,7 @@ public final class ModCreativeTabs {
             "classic_brown_mushroom", "classic_red_mushroom", "old_shrub", "classic_sugar_cane", "short_grass");
     private static final List<String> SOUVENIRS = List.of(
             "moai", "mossy_moai", "red_hat_moai", "mini_minecart", "mini_pyramid", "mini_obelisk", "mini_stonehenge",
+            "mini_pagoda", "mini_triumphal_arch", "mini_brick_mausoleum",
             "potato_moai", "corrupted_potato_moai", "baked_potato_moai", "golden_potato_moai");
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN = TABS.register("main", () -> CreativeModeTab.builder()
@@ -53,6 +54,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.DIRT_SLAB.get());
                 output.accept(ModItems.GRASS_SLAB.get());
                 output.accept(History020Blocks.STONECUTTER_ITEM.get());
+                output.accept(TechnicalRelics.SPIKE_PISTON_ITEM.get());
                 output.accept(ModItems.GRASS_BLOCK.get());
                 output.accept(ModItems.ANCIENT_GRASS_BLOCK.get());
                 output.accept(ModItems.SAND.get());

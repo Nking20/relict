@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "com.foam.relict.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["BeeNectarAccessor", "MiningLootMergeMixin", "MelonGolemSnowMixin", "SpawnStateAccessor", "NaturalSpawnerMixin", "MobCategoryMixin", "HumanNpcSaveMixin", "ProjectileWeaponItemMixin", "PotatoVillagerMigrationMixin", "PotatoVillagerOffersMixin", "OldWorldStartMixin", "ClassicSpongeFlowMixin", "ClassicSpongeBucketMixin", "ClassicSpongeLevelMixin", "GlovePassengerMixin", "GloveBeeMovementMixin", "BoatSubmersionAccessor", "WandWindChargeMixin", "NostalgiaPlayerMixin", "NostalgiaItemStackMixin", "NostalgiaDamageMixin"],
-  "client": ["BlueMoonMixin", "CreatorCapeMixin", "PotatoCloudColorMixin", "PotatoBodyTextureMixin", "PotatoSheepFurMixin", "PotatoVillagerLayersMixin", "GlovePigRendererMixin", "AlbumPortalOverlayMixin", "EternalNightSkyMixin"],
+  "mixins": ["BeeNectarAccessor", "MiningLootMergeMixin", "MelonGolemSnowMixin", "SpawnStateAccessor", "NaturalSpawnerMixin", "MobCategoryMixin", "HumanNpcSaveMixin", "ProjectileWeaponItemMixin", "PotatoVillagerMigrationMixin", "PotatoVillagerOffersMixin", "OldWorldStartMixin", "ClassicSpongeFlowMixin", "ClassicSpongeBucketMixin", "ClassicSpongeLevelMixin", "GlovePassengerMixin", "GloveBeeMovementMixin", "BoatSubmersionAccessor", "WandWindChargeMixin", "NostalgiaPlayerMixin", "NostalgiaItemStackMixin", "NostalgiaDamageMixin", "EternalNightCollisionMixin"],
+  "client": ["BlueMoonMixin", "CreatorCapeMixin", "PotatoCloudColorMixin", "PotatoBodyTextureMixin", "PotatoSheepFurMixin", "PotatoVillagerLayersMixin", "GlovePigRendererMixin", "AlbumPortalOverlayMixin", "EternalNightSkyMixin", "MobTrophyHeadMixin"],
   "injectors": {"defaultRequire": 1}
 }

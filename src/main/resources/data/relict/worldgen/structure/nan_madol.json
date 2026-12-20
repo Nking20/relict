@@ -1,0 +1,13 @@
+{
+  "type": "relict:tutorial_ruin",
+  "template": "relict:nan_madol",
+  "site": "coastal_isle",
+  "foundation_layer": 11,
+  "biomes": [
+    "relict:old_ocean",
+    "relict:old_river"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

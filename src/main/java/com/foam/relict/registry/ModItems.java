@@ -4,6 +4,7 @@ import com.foam.relict.RelictMod;
 import com.foam.relict.item.ClassicSwordItem;
 import com.foam.relict.item.ClassicGoldenAppleItem;
 import com.foam.relict.item.ChamberedShieldItem;
+import com.foam.relict.item.SmallAppleItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -84,8 +85,7 @@ public final class ModItems {
     public static final DeferredItem<ItemNameBlockItem> POTATO = ITEMS.registerItem("potato", props -> new ItemNameBlockItem(ModBlocks.POTATOES.get(), props), new Item.Properties().food(Foods.POTATO));
     public static final DeferredItem<Item> BREAD = ITEMS.registerSimpleItem("bread", new Item.Properties().food(Foods.BREAD));
     public static final DeferredItem<Item> APPLE = ITEMS.registerSimpleItem("apple", new Item.Properties().food(Foods.APPLE));
-    public static final DeferredItem<Item> SMALL_APPLE = ITEMS.registerSimpleItem("small_apple",
-            new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).build()));
+    public static final DeferredItem<SmallAppleItem> SMALL_APPLE = ITEMS.registerItem("small_apple", SmallAppleItem::new);
     public static final DeferredItem<Item> GOLD_AMULET = ITEMS.registerSimpleItem("gold_amulet", new Item.Properties().stacksTo(1));
     public static final DeferredItem<Item> GOLD_RING = ITEMS.registerSimpleItem("gold_ring", new Item.Properties().stacksTo(1));
     public static final DeferredItem<ChamberedShieldItem> IRON_SHIELD = ITEMS.registerItem("iron_shield", ChamberedShieldItem::new,

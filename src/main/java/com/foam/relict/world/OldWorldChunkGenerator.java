@@ -48,6 +48,7 @@ public final class OldWorldChunkGenerator extends NoiseBasedChunkGenerator {
     private final int farLandsStart;
     private final boolean monolithsEnabled;
     private final boolean gentleRelief;
+    private final OldWorldStructureSpacing structureSpacing = new OldWorldStructureSpacing();
     private volatile TerrainState terrain;
     private record TerrainState(LegacyBetaTerrain legacy, InfdevMonoliths monoliths) {
         InfdevMonoliths.Field monolithField(int x, int z) {
@@ -85,9 +86,18 @@ public final class OldWorldChunkGenerator extends NoiseBasedChunkGenerator {
         var region = source.potatoRegion();
         var legacy = new LegacyBetaTerrain(seed,source.landChance,getSeaLevel(),farLandsStart,
                 !gentleRelief ? null : (x,z) -> region == null || region.sample(x,z).kind() == null);
-        terrain = new TerrainState(legacy, monolithsEnabled
+        var initialized = new TerrainState(legacy, monolithsEnabled
                 ? new InfdevMonoliths(seed,getSeaLevel(),coordinateWallRadius,farLandsStart,legacy,source.potatoRegion(),structures,sites)
                 : null);
+        terrain=initialized;
+        source.excludeAncient((x,z)->{
+            var field=initialized.monolithField(x,z);
+            if(field==null)return false;
+            for(int dx=-2;dx<=1;dx++)for(int dz=-2;dz<=1;dz++){
+                if(field.covering(x+dx,z+dz)!=null)return true;
+            }
+            return false;
+        });
     }
     @Override public ChunkGeneratorStructureState createState(HolderLookup<StructureSet> structures,RandomState random,long seed){
         // Native state creation also takes the list of possible biomes.
@@ -102,10 +112,20 @@ public final class OldWorldChunkGenerator extends NoiseBasedChunkGenerator {
         bindSeed(seed,state,sites);
         return state;
     }
+
+    @Override public void createStructures(RegistryAccess registries, ChunkGeneratorStructureState state,
+                                           StructureManager manager, ChunkAccess chunk,
+                                           net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager templates) {
+        var existing = new HashSet<net.minecraft.world.level.levelgen.structure.Structure>();
+        chunk.getAllStarts().forEach((structure,start)->{if(start.isValid())existing.add(structure);});
+        super.createStructures(registries,state,manager,chunk,templates);
+        structureSpacing.removeOverlaps(this,registries,state,chunk,templates,existing);
+    }
     private void reserve(HolderLookup<StructureSet> structures,List<InfdevMonoliths.ReservedSite> sites,String name,int clearance,RandomState random){
         var key=ResourceKey.create(Registries.STRUCTURE_SET,ResourceLocation.fromNamespaceAndPath(RelictMod.MODID,name));
         structures.get(key).ifPresent(holder->sites.add(new InfdevMonoliths.ReservedSite(holder.value().placement(),clearance,(x,z)->{
-            var biome=getBiomeSource().getNoiseBiome((x<<2)+2,getSeaLevel()>>2,(z<<2)+2,random.sampler());
+            // Planned pillars rely on the old structure eligibility, without re-entering the ancient overlay.
+        var biome=((OldWorldBiomeSource)getBiomeSource()).preAncientBiome((x<<2)+2,(z<<2)+2);
             return holder.value().structures().stream().anyMatch(entry->entry.structure().value().biomes().contains(biome));
         })));
     }
@@ -125,14 +145,38 @@ public final class OldWorldChunkGenerator extends NoiseBasedChunkGenerator {
         case AnomalyTerrain.IRON -> ModBlocks.IRON_ORE.get().defaultBlockState();
         default->Blocks.AIR.defaultBlockState();
     };}
+    private AncientPlains.Surface ancientSurface(int x,int z) {
+        var source=(OldWorldBiomeSource)getBiomeSource();
+        return source.ancientAt(x,z)?AncientPlains.surface(source.terrainSeed(),x,z,getSeaLevel()):null;
+    }
+    private BlockState ancientBlock(AncientPlains.Surface surface,int y,int raw,int surfaced) {
+        // The old generator adds its irregular floor in the surface pass, not in raw density.
+        if(surfaced==7)return Blocks.BEDROCK.defaultBlockState();
+        if(y>surface.y())return Blocks.AIR.defaultBlockState();
+        if(y==surface.y()){
+            if(surface.bedrock())return Blocks.BEDROCK.defaultBlockState();
+            if(!surface.bare())return ModBlocks.ANCIENT_GRASS_BLOCK.get().defaultBlockState();
+        }
+        if(y<surface.y()-3 && (raw==0||raw==9))return state(raw);
+        return ModBlocks.ANCIENT_COBBLESTONE.get().defaultBlockState();
+    }
     @Override public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender,RandomState random,StructureManager structures,ChunkAccess chunk){
         var sampler = terrain;
-        byte[] raw=sampler.legacy.raw(chunk.getPos().x,chunk.getPos().z);var p=new BlockPos.MutableBlockPos();
+        byte[] raw=sampler.legacy.raw(chunk.getPos().x,chunk.getPos().z),legacySurface=null;var p=new BlockPos.MutableBlockPos();
         var field=sampler.monolithField(chunk.getPos().getMinBlockX(),chunk.getPos().getMinBlockZ());
         var region=((OldWorldBiomeSource)getBiomeSource()).potatoRegion();
         for(int x=0;x<16;x++)for(int z=0;z<16;z++){
             int bx=chunk.getPos().getMinBlockX()+x,bz=chunk.getPos().getMinBlockZ()+z;
             int offset=(x*16+z)*TERRAIN_HEIGHT;
+            var ancient=ancientSurface(bx,bz);
+            if(ancient!=null){
+                if(legacySurface==null)legacySurface=sampler.legacy.surfaced(chunk.getPos().x,chunk.getPos().z);
+                for(int y=0;y<TERRAIN_HEIGHT;y++){
+                    var material=ancientBlock(ancient,y,raw[offset+y]&255,legacySurface[offset+y]&255);
+                    if(!material.isAir())chunk.setBlockState(p.set(bx,y,bz),material,false);
+                }
+                continue;
+            }
             var monolith=field==null?null:field.covering(bx,bz);
             int depth=monolith==null?-1:monolith.depth(bx,bz);
             var anomaly=depth<0?anomalyColumn(bx,bz,raw,offset):null;
@@ -177,6 +221,7 @@ public final class OldWorldChunkGenerator extends NoiseBasedChunkGenerator {
         var pos=new BlockPos.MutableBlockPos();
         for(int x=0;x<16;x++)for(int z=0;z<16;z++){
             int bx=chunk.getPos().getMinBlockX()+x,bz=chunk.getPos().getMinBlockZ()+z;
+            if(ancientSurface(bx,bz)!=null)continue;
             var sample=region.sample(bx,bz);
             if(sample.kind()==null)continue;
             int top=region.terrainFloor(bx,bz,getSeaLevel(),solidTop(raw,(x*16+z)*TERRAIN_HEIGHT),sample);
@@ -207,7 +252,7 @@ public final class OldWorldChunkGenerator extends NoiseBasedChunkGenerator {
         var p=new BlockPos.MutableBlockPos();
         for(int x=0;x<16;x++)for(int z=0;z<16;z++){
             int bx=chunk.getPos().getBlockX(x),bz=chunk.getPos().getBlockZ(z);
-            if(field!=null && field.covering(bx,bz)!=null)continue;
+            if(ancientSurface(bx,bz)!=null || field!=null && field.covering(bx,bz)!=null)continue;
             if(((OldWorldBiomeSource)getBiomeSource()).anomalyAt(bx,bz)!=null)continue;
             for(int y=0;y<TERRAIN_HEIGHT;y++){
                 int index=(x*16+z)*TERRAIN_HEIGHT+y;
@@ -248,6 +293,8 @@ public final class OldWorldChunkGenerator extends NoiseBasedChunkGenerator {
     @Override public int getBaseHeight(int x,int z,Heightmap.Types type,LevelHeightAccessor height,RandomState random){
         var sampler=terrain;
         var field=sampler.monolithField(x,z);
+        var ancient=ancientSurface(x,z);
+        if(ancient!=null)return ancient.y()+1;
         if(field!=null && field.covering(x,z)!=null)return TERRAIN_HEIGHT;
         byte[] raw=sampler.legacy.raw(x>>4,z>>4);int offset=((x&15)*16+(z&15))*TERRAIN_HEIGHT;
         var anomaly=anomalyColumn(x,z,raw,offset);
@@ -267,7 +314,13 @@ public final class OldWorldChunkGenerator extends NoiseBasedChunkGenerator {
         var field=sampler.monolithField(x,z);
         var monolith=field==null?null:field.covering(x,z);
         int depth=monolith==null?-1:monolith.depth(x,z);
-        if(depth>=0){
+        var ancient=ancientSurface(x,z);
+        if(ancient!=null){
+            byte[] raw=sampler.legacy.raw(x>>4,z>>4);
+            int offset=((x&15)*16+(z&15))*TERRAIN_HEIGHT;
+            byte[] surfaced=sampler.legacy.surfaced(x>>4,z>>4);
+            for(int y=0;y<TERRAIN_HEIGHT;y++)column[y]=ancientBlock(ancient,y,raw[offset+y]&255,surfaced[offset+y]&255);
+        }else if(depth>=0){
             for(int y=0;y<TERRAIN_HEIGHT;y++)column[y]=state(monolith.block(depth,x,z,y));
         }else{
             byte[] raw=sampler.legacy.raw(x>>4,z>>4);int offset=((x&15)*16+(z&15))*TERRAIN_HEIGHT;

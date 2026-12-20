@@ -41,16 +41,19 @@ public final class OldWorldBiomeSource extends BiomeSource {
         var anomalies=List.of("classic_chunk","infdev_chunk","error_chunk").stream()
                 .map(name->(Holder<Biome>)lookup.getOrThrow(ResourceKey.create(Registries.BIOME,
                         ResourceLocation.fromNamespaceAndPath("relict",name)))).toList();
-        return new OldWorldBiomeSource(biomes, chance, potato, woods, grove, anomalies, lookup.get(EternalNight.BIOME).map(holder -> holder));
+        return new OldWorldBiomeSource(biomes, chance, potato, woods, grove, anomalies, lookup.get(EternalNight.BIOME).map(holder -> holder), lookup.get(AncientPlains.BIOME).map(holder -> holder));
     }));
     private final List<Holder<Biome>> anomalies;
-    private final Optional<Holder<Biome>> eternalNight;
+    private final Optional<Holder<Biome>> eternalNight, ancientPlains;
     private final List<Holder<Biome>> biomes;
     private final List<Holder<Biome>> potatoBiomes;
     private final Optional<Holder<Biome>> indevWoods;
     private final Optional<Holder<Biome>> leaflessBirch;
     public final int landChance;
     private volatile Seeded seeded;
+    interface AncientExclusion { boolean contains(int quartCenterX,int quartCenterZ); }
+    private volatile AncientExclusion ancientExclusion=(x,z)->false;
+    void excludeAncient(AncientExclusion exclusion){ancientExclusion=exclusion;}
     public OldWorldBiomeSource(List<Holder<Biome>> biomes,int chance){
         this(biomes,chance,List.of());
     }
@@ -59,10 +62,11 @@ public final class OldWorldBiomeSource extends BiomeSource {
     }
     public OldWorldBiomeSource(List<Holder<Biome>> biomes,int chance,List<Holder<Biome>> potatoBiomes,
                                Optional<Holder<Biome>> indevWoods){
-        this(biomes, chance, potatoBiomes, indevWoods, Optional.empty(),List.of(),Optional.empty());
+        this(biomes, chance, potatoBiomes, indevWoods, Optional.empty(),List.of(),Optional.empty(),Optional.empty());
     }
     private OldWorldBiomeSource(List<Holder<Biome>> biomes, int chance, List<Holder<Biome>> potatoBiomes,
-                                Optional<Holder<Biome>> indevWoods, Optional<Holder<Biome>> leaflessBirch,List<Holder<Biome>> anomalies, Optional<Holder<Biome>> eternalNight) {
+                                Optional<Holder<Biome>> indevWoods, Optional<Holder<Biome>> leaflessBirch,List<Holder<Biome>> anomalies, Optional<Holder<Biome>> eternalNight, Optional<Holder<Biome>> ancientPlains) {
+        this.ancientPlains=ancientPlains;
         this.eternalNight=eternalNight;
         this.anomalies=anomalies;
         this.indevWoods=indevWoods;
@@ -85,7 +89,7 @@ public final class OldWorldBiomeSource extends BiomeSource {
     @Override protected MapCodec<? extends BiomeSource> codec(){return CODEC;}
     @Override protected Stream<Holder<Biome>> collectPossibleBiomes(){
         return Stream.concat(Stream.concat(Stream.concat(biomes.stream(),anomalies.stream()), potatoBiomes.stream()),
-                Stream.concat(Stream.concat(indevWoods.stream(), leaflessBirch.stream()),eternalNight.stream()));
+                Stream.concat(Stream.concat(indevWoods.stream(), leaflessBirch.stream()),Stream.concat(eternalNight.stream(),ancientPlains.stream())));
     }
     PotatoRegion potatoRegion(){return potatoBiomes.isEmpty() ? null : seeded.potato;}
     AnomalyTerrain.Region anomalyAt(int blockX, int blockZ) {
@@ -109,7 +113,18 @@ public final class OldWorldBiomeSource extends BiomeSource {
 
     private static final int[][] LAND_PROBES = {{0, 0}, {-4, 0}, {4, 0}, {0, -4}, {0, 4}};
 
+    long terrainSeed(){return seeded.seed;}
+    boolean ancientAt(int blockX,int blockZ){
+        var state=seeded;
+        if(ancientPlains.isEmpty() || !AncientPlains.region(state.seed,(blockX&~3)+2,(blockZ&~3)+2,state.wallRadius))return false;
+        return getNoiseBiome(blockX>>2,16,blockZ>>2,null).is(AncientPlains.BIOME);
+    }
+
     @Override public Holder<Biome> getNoiseBiome(int x,int y,int z,Climate.Sampler ignored){
+        return selectBiome(x,z,true);
+    }
+    Holder<Biome> preAncientBiome(int x,int z){return selectBiome(x,z,false);}
+    private Holder<Biome> selectBiome(int x,int z,boolean allowAncient){
         int bx=(x<<2)+2,bz=(z<<2)+2;
         var state=seeded;
         // Continuous biome footprint; existing chunks retain their recorded biome palette.
@@ -129,6 +144,11 @@ public final class OldWorldBiomeSource extends BiomeSource {
             else if(indevWoods.isPresent() && state.woodsAt(bx,bz))return indevWoods.get();
         }
         if (id == 5 && leaflessBirch.isPresent() && state.leaflessAt(bx, bz)) return leaflessBirch.get();
+        // Only overlay ordinary terrestrial biomes, not the Far Lands or rare historical forests.
+        boolean farLands=state.farLandsStart>0 && Math.max(Math.abs((long)bx), Math.abs((long)bz))
+                >=Math.max(1,state.farLandsStart-3);
+        if(allowAncient && id>0 && id<7 && !farLands && ancientPlains.isPresent()
+                && AncientPlains.region(state.seed,bx,bz,state.wallRadius) && !ancientExclusion.contains(bx,bz)) return ancientPlains.get();
         return biomes.get(id);
     }
     private static final class Seeded {

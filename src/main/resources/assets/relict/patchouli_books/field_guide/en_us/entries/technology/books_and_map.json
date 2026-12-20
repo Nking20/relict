@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:crafting",
-      "text": "The Old World Map covers 4096×4096 blocks at 32 blocks per pixel. It displays like a vanilla map in either hand or a frame; copies share exploration and markers.",
+      "text": "The Old World Map displays like a vanilla map in either hand or in a frame. New maps cover 1,024 × 1,024 blocks; earlier maps keep their original range. Copies share discoveries.",
       "recipe": "relict:old_world_map"
     },
     {

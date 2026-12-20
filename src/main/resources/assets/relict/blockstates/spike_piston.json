@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "extended=false,facing=north": {
+      "model": "relict:block/spike_piston"
+    },
+    "extended=false,facing=east": {
+      "model": "relict:block/spike_piston",
+      "y": 90
+    },
+    "extended=false,facing=south": {
+      "model": "relict:block/spike_piston",
+      "y": 180
+    },
+    "extended=false,facing=west": {
+      "model": "relict:block/spike_piston",
+      "y": 270
+    },
+    "extended=false,facing=down": {
+      "model": "relict:block/spike_piston",
+      "x": 90
+    },
+    "extended=false,facing=up": {
+      "model": "relict:block/spike_piston",
+      "x": 270
+    },
+    "extended=true,facing=north": {
+      "model": "relict:block/spike_piston_extended"
+    },
+    "extended=true,facing=east": {
+      "model": "relict:block/spike_piston_extended",
+      "y": 90
+    },
+    "extended=true,facing=south": {
+      "model": "relict:block/spike_piston_extended",
+      "y": 180
+    },
+    "extended=true,facing=west": {
+      "model": "relict:block/spike_piston_extended",
+      "y": 270
+    },
+    "extended=true,facing=down": {
+      "model": "relict:block/spike_piston_extended",
+      "x": 90
+    },
+    "extended=true,facing=up": {
+      "model": "relict:block/spike_piston_extended",
+      "x": 270
+    }
+  }
+}

@@ -173,7 +173,16 @@
         }
       ]
     },
-    {"rolls": 2, "entries": [{"type": "minecraft:item", "name": "relict:love_arrow", "weight": 5, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 3, "max": 7}}]}, {"type": "minecraft:item", "name": "relict:golden_apple"}, {"type": "minecraft:item", "name": "relict:classic_poppy", "weight": 2, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]}]}
+    {"rolls": 2, "entries": [{"type": "minecraft:item", "name": "relict:love_arrow", "weight": 5, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 3, "max": 7}}]}, {"type": "minecraft:item", "name": "relict:golden_apple"}, {"type": "minecraft:item", "name": "relict:classic_poppy", "weight": 2, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]}]},
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "relict:chests/bonus_expedition"
+        }
+      ]
+    }
   ],
   "random_sequence": "relict:chests/love_dungeon"
 }

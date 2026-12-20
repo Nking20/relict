@@ -49,6 +49,7 @@ These rules apply to Relict and its pages in the Tidal Research Wiki.
 
 - For every completed content or code update, append an entry to `RELICT_UPDATE_LOG.md` with the local date and time (Asia/Shanghai) and a summary of the changes.
 - Increment the update log's version by 1 each time. Keep the mod's own version unchanged unless the user separately requests a version bump.
+- The unified mod version starts at `0.30.2` as of development log v96. While in development, a major content update increments the middle number and resets the last number to zero; a small update increments the last number. The development log numbering is independent of the mod version. Version `1.0.0` is reserved for the first formal stable release.
 
 \## Current situation
 

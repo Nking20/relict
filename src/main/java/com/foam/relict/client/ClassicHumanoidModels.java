@@ -62,9 +62,11 @@ public final class ClassicHumanoidModels {
         @Override
         public void setupAnim(net.minecraft.world.entity.monster.Skeleton entity, float walk, float amount,
                               float age, float yaw, float pitch) {
-            attackTime = 0;
+            boolean armed = entity.getMainHandItem().is(net.minecraft.world.item.Items.BOW);
+            if (armed) attackTime = 0;
             rightArmPose = leftArmPose = HumanoidModel.ArmPose.EMPTY;
             super.setupAnim(entity, walk, amount, age, yaw, pitch);
+            if (!armed) return; // Keep the melee swing from the vanilla skeleton model.
             // Target acquisition raises both arms immediately; there is no bow-use windup.
             if (entity.isAggressive()) {
                 rightArm.xRot = leftArm.xRot = -Mth.HALF_PI + head.xRot;

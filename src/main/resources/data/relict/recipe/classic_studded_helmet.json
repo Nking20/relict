@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "relict:classic_leather_helmet"
+    },
+    {
+      "item": "relict:iron_ingot"
+    }
+  ],
+  "result": {
+    "id": "relict:classic_studded_helmet",
+    "count": 1
+  }
+}

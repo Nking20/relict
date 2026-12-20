@@ -40,6 +40,11 @@ public final class ClassicExpansion {
         return doorType;
     }
     public static final DeferredBlock<Block> BRICKS=BLOCKS.registerSimpleBlock("classic_bricks",BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS));
+    public static final List<DeferredBlock<Block>> ANCIENT_BRICKS = List.of(
+            BLOCKS.registerSimpleBlock("ancient_bricks_1", BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS)),
+            BLOCKS.registerSimpleBlock("ancient_bricks_2", BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS)),
+            BLOCKS.registerSimpleBlock("ancient_bricks_3", BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS)),
+            BLOCKS.registerSimpleBlock("ancient_bricks_4", BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS)));
     public static final DeferredBlock<Block> SANDSTONE=BLOCKS.registerSimpleBlock("classic_sandstone",BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE));
     public static final DeferredBlock<SlabBlock> SANDSTONE_SLAB=BLOCKS.registerBlock("classic_sandstone_slab",SlabBlock::new,BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE_SLAB));
     public static final DeferredBlock<Block> OBSIDIAN=BLOCKS.registerSimpleBlock("classic_obsidian",BlockBehaviour.Properties.ofFullCopy(Blocks.OBSIDIAN));
@@ -86,15 +91,16 @@ public final class ClassicExpansion {
     public static final Map<String,DeferredItem<ArmorItem>> ARMOR=new LinkedHashMap<>();
     static {
         for(var b:List.of(BRICKS,BIRCH_LOG,BIRCH_LEAVES,BIRCH_SAPLING,SPAWNER,SANDSTONE,SANDSTONE_SLAB,OBSIDIAN,SUGAR_CANE,OLD_SHRUB))ITEMS.registerSimpleBlockItem(b);
+        for (var bricks : ANCIENT_BRICKS) ITEMS.registerSimpleBlockItem(bricks);
         ITEMS.registerSimpleBlockItem(SPRUCE_LOG);
         ITEMS.registerSimpleBlockItem(SPRUCE_LEAVES);
         ITEMS.registerSimpleBlockItem(SPRUCE_SAPLING);
-        String[] names={"leather","chainmail","iron","gold","diamond"};int[][] defense={{1,2,3,1},{1,4,5,2},{2,5,6,2},{1,3,5,2},{3,6,8,3}};
-        int[] durability={5,15,15,7,33},enchant={15,12,9,25,10};
+        String[] names={"leather","studded","chainmail","iron","gold","diamond"};int[][] defense={{1,2,3,1},{1,3,4,2},{1,4,5,2},{2,5,6,2},{1,3,5,2},{3,6,8,3}};
+        int[] durability={5,10,15,15,7,33},enchant={15,13,12,9,25,10};
         for(int i=0;i<names.length;i++){
             final int n=i;String material=names[i];
             var holder=MATERIALS.register("classic_"+material,()->new ArmorMaterial(Map.of(ArmorItem.Type.BOOTS,defense[n][0],ArmorItem.Type.LEGGINGS,defense[n][1],ArmorItem.Type.CHESTPLATE,defense[n][2],ArmorItem.Type.HELMET,defense[n][3]),enchant[n],SoundEvents.ARMOR_EQUIP_GENERIC,
-                    ()->switch(material){case "leather"->Ingredient.of(Items.LEATHER);case "gold"->Ingredient.of(ModItems.GOLD_INGOT.get());case "diamond"->Ingredient.of(ModItems.DIAMOND.get());case "iron"->Ingredient.of(ModItems.IRON_INGOT.get());default->Ingredient.of(Items.IRON_INGOT,ModItems.IRON_INGOT.get());},
+                    ()->switch(material){case "leather"->Ingredient.of(Items.LEATHER);case "studded"->Ingredient.of(Items.LEATHER, ModItems.IRON_INGOT.get());case "gold"->Ingredient.of(ModItems.GOLD_INGOT.get());case "diamond"->Ingredient.of(ModItems.DIAMOND.get());case "iron"->Ingredient.of(ModItems.IRON_INGOT.get());default->Ingredient.of(Items.IRON_INGOT,ModItems.IRON_INGOT.get());},
                     List.of(new ArmorMaterial.Layer(id("classic_"+material))),0,0));
             ARMOR_MATERIALS.put(material,holder);
             for(var type:List.of(ArmorItem.Type.HELMET,ArmorItem.Type.CHESTPLATE,ArmorItem.Type.LEGGINGS,ArmorItem.Type.BOOTS)){

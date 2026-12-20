@@ -84,22 +84,26 @@ public final class WonderStructure extends Structure {
         final Direction front;
         final long seed;
         final boolean drowned;
+        final boolean groupedMoai;
         Piece(BoundingBox box,BlockPos at,int kind,Direction front,long seed,boolean drowned){
             super(PIECE,0,box);
             this.kind=kind;this.at=at;this.front=front;this.seed=seed;this.drowned=drowned;
+            groupedMoai=kind==0;
         }
         Piece(CompoundTag tag){
             super(PIECE,tag);
             at=BlockPos.of(tag.getLong("Anchor"));kind=tag.getInt("Wonder");
             front=Direction.from2DDataValue(tag.getInt("Front"));seed=tag.getLong("Pattern");drowned=tag.getBoolean("Drowned");
+            groupedMoai=tag.getBoolean("GroupedMoai");
         }
         @Override protected void addAdditionalSaveData(StructurePieceSerializationContext c,CompoundTag tag){
             tag.putLong("Anchor",at.asLong());tag.putInt("Wonder",kind);
             tag.putInt("Front",front.get2DDataValue());tag.putLong("Pattern",seed);tag.putBoolean("Drowned",drowned);
+            if(groupedMoai)tag.putBoolean("GroupedMoai",true);
         }
         @Override public void postProcess(WorldGenLevel level,StructureManager manager,ChunkGenerator gen,RandomSource random,
                 BoundingBox clip,ChunkPos chunk,BlockPos pivot){
-            OldWonders.build(level,at,front,TYPES[kind],RandomSource.create(seed),drowned,clip);
+            OldWonders.build(level,at,front,TYPES[kind],RandomSource.create(seed),drowned,clip,groupedMoai);
         }
     }
 }

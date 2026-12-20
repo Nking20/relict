@@ -1,0 +1,22 @@
+{
+  "name": "旧式金饰",
+  "category": "relict:souvenirs",
+  "icon": "relict:gold_ring",
+  "sortnum": 65,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "旧遗迹里偶尔能发现这两件金饰。它们是藏品，不用佩戴，也没有属性加成。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:gold_ring",
+      "text": "保留了 Chambered 原来的小戒指像素轮廓。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:gold_amulet",
+      "text": "徽章也可以放到同一座收藏架上。"
+    }
+  ]
+}

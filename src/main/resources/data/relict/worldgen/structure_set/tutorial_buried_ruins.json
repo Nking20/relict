@@ -15,13 +15,13 @@
   ],
   "placement": {
     "type": "minecraft:random_spread",
-    "spacing": 8,
-    "separation": 4,
+    "spacing": 6,
+    "separation": 3,
     "frequency": 0.7,
     "salt": 15602477,
     "exclusion_zone": {
       "other_set": "relict:tutorial_surface_ruins",
-      "chunk_count": 2
+      "chunk_count": 1
     }
   }
 }

@@ -187,7 +187,7 @@ public final class ClassicMobs {
         @Nullable
         public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
                                             MobSpawnType reason, @Nullable SpawnGroupData group) {
-            setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.BOW));
+            setItemSlot(EquipmentSlot.MAINHAND, getRandom().nextBoolean() ? new ItemStack(Items.BOW) : ItemStack.EMPTY);
             setCanPickUpLoot(false);
             return group;
         }

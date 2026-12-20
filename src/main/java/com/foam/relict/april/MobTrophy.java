@@ -123,8 +123,13 @@ public final class MobTrophy {
         event.getDrops().add(drop);
     }
 
-    public static final class Item extends BlockItem {
+    public static final class Item extends BlockItem implements net.minecraft.world.item.Equipable {
         public Item(MobTrophyBlock block, Properties properties) { super(block, properties); }
+
+        @Override
+        public net.minecraft.world.entity.EquipmentSlot getEquipmentSlot() {
+            return net.minecraft.world.entity.EquipmentSlot.HEAD;
+        }
 
         @Override
         public void inventoryTick(ItemStack stack, Level level, net.minecraft.world.entity.Entity entity, int slot, boolean selected) {
@@ -134,9 +139,18 @@ public final class MobTrophy {
 
         @Override
         public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-            if (!player.isShiftKeyDown() || player.isSpectator()) return super.use(level, player, hand);
-            openTrophyMenu(player, hand);
-            return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide);
+            if (player.isSpectator()) return super.use(level, player, hand);
+            var stack = player.getItemInHand(hand);
+            if (player.isShiftKeyDown()) {
+                openTrophyMenu(player, hand);
+                return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+            }
+            if (player.getItemBySlot(getEquipmentSlot()).isEmpty()) {
+                player.setItemSlot(getEquipmentSlot(), stack.copyWithCount(1));
+                if (!player.getAbilities().instabuild) stack.shrink(1);
+                return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+            }
+            return super.use(level, player, hand);
         }
 
         @Override
@@ -173,6 +187,7 @@ public final class MobTrophy {
             lines.add(entity.<Component>map(EntityType::getDescription).orElseGet(() -> Component.literal(data.subject().toString())));
             lines.add(Component.translatable("tooltip.relict.trophy." + data.grade().getSerializedName()));
             if (data.shiny()) lines.add(Component.translatable("tooltip.relict.trophy.shiny"));
+            lines.add(Component.translatable("tooltip.relict.trophy.wear").withStyle(net.minecraft.ChatFormatting.GRAY));
             lines.add(Component.translatable("tooltip.relict.trophy.journal").withStyle(net.minecraft.ChatFormatting.GRAY));
         }
     }

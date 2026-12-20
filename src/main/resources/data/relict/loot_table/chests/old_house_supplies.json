@@ -140,6 +140,15 @@
         }
       ]
     },
-    {"rolls": 2, "entries": [{"type": "minecraft:item", "name": "relict:apple", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]}, {"type": "minecraft:item", "name": "relict:bread", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]}, {"type": "minecraft:item", "name": "relict:stone_axe", "weight": 2}, {"type": "minecraft:item", "name": "relict:stone_pickaxe", "weight": 2}, {"type": "minecraft:item", "name": "relict:ruby"}]}
+    {"rolls": 2, "entries": [{"type": "minecraft:item", "name": "relict:apple", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]}, {"type": "minecraft:item", "name": "relict:bread", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]}, {"type": "minecraft:item", "name": "relict:stone_axe", "weight": 2}, {"type": "minecraft:item", "name": "relict:stone_pickaxe", "weight": 2}, {"type": "minecraft:item", "name": "relict:ruby"}]},
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "relict:chests/bonus_supplies"
+        }
+      ]
+    }
   ]
 }

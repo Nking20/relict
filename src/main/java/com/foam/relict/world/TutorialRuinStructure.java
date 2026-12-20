@@ -176,7 +176,7 @@ public final class TutorialRuinStructure extends Structure {
         }
         if (site == Site.RIVERBANK && !hasWaterNearby(context, footprint, sea)) return Optional.empty();
 
-        int ground = site == Site.SEABED ? max : min;
+        int ground = site == Site.COASTAL_ISLE ? sea : site == Site.SEABED ? max : min;
         var origin = flatOrigin.atY(ground - 1 - foundationLayer);
         if (origin.getY() <= context.heightAccessor().getMinBuildHeight()
                 || origin.getY() + template.getSize().getY() > context.heightAccessor().getMaxBuildHeight()) {
@@ -272,7 +272,7 @@ public final class TutorialRuinStructure extends Structure {
     }
 
     private enum Site implements StringRepresentable {
-        WOODS("woods", 3), UPLAND_WONDER("upland_wonder", 3), RIVERBANK("riverbank", 2), CELLAR("cellar", 1), SEABED("seabed", 4), HILLSIDE("hillside", 0);
+        WOODS("woods", 3), UPLAND_WONDER("upland_wonder", 3), RIVERBANK("riverbank", 2), CELLAR("cellar", 1), SEABED("seabed", 4), COASTAL_ISLE("coastal_isle", 11), HILLSIDE("hillside", 0);
 
         private final String id;
         private final int maxRelief;
@@ -289,6 +289,7 @@ public final class TutorialRuinStructure extends Structure {
                 case RIVERBANK -> ground >= sea && ground <= sea + 12;
                 case CELLAR -> ground >= sea + 3 && ground <= sea + 32;
                 case SEABED -> ground >= 10 && ground + height + 1 <= sea;
+                case COASTAL_ISLE -> ground >= sea - 11 && ground <= sea;
                 case HILLSIDE -> false;
             };
         }
@@ -312,6 +313,10 @@ public final class TutorialRuinStructure extends Structure {
         private final Rotation rotation;
         private final Optional<TrailMarker> trailMarker;
         private boolean wandererAdded;
+        private boolean guardianAdded;
+        private static final java.util.Map<String,BlockPos> GUARD_POSITIONS=java.util.Map.of(
+                "newgrange",new BlockPos(14,1,13), "petra",new BlockPos(18,2,10),
+                "great_zimbabwe",new BlockPos(17,1,14), "nan_madol",new BlockPos(23,13,7));
 
         RuinPiece(ResourceLocation id, StructureTemplate template, BlockPos origin, Rotation rotation, Optional<TrailMarker> trailMarker) {
             super(PIECE, 0, template.getBoundingBox(settings(rotation), origin));
@@ -334,6 +339,7 @@ public final class TutorialRuinStructure extends Structure {
                             Direction.from2DDataValue(tag.getInt("TrailDirection"))))
                     : Optional.empty();
             this.wandererAdded = tag.getBoolean("WandererAdded");
+            this.guardianAdded = tag.getBoolean("GuardianAdded");
         }
 
         @Override
@@ -346,6 +352,7 @@ public final class TutorialRuinStructure extends Structure {
                 tag.putInt("TrailDirection", marker.toward().get2DDataValue());
             });
             if (wandererAdded) tag.putBoolean("WandererAdded", true);
+            if (guardianAdded) tag.putBoolean("GuardianAdded", true);
         }
 
         @Override
@@ -354,7 +361,9 @@ public final class TutorialRuinStructure extends Structure {
             template.ifPresent(layout -> {
                 var placement = settings(rotation).setBoundingBox(clip);
                 if (!layout.placeInWorld(level, origin, pivot, placement, random, 2)) return;
-                for (var entry : layout.filterBlocks(origin, placement, Blocks.CHEST)) {
+                var chests = java.util.stream.Stream.concat(layout.filterBlocks(origin, placement, Blocks.CHEST).stream(),
+                        layout.filterBlocks(origin, placement, com.foam.relict.restoration.RestorationContent.CHEST.get()).stream()).toList();
+                for (var entry : chests) {
                     if (level.getBlockEntity(entry.pos()) instanceof RandomizableContainerBlockEntity chest
                             && chest.getLootTable() != null && chest.getLootTableSeed() == 0L) {
                         chest.setLootTable(chest.getLootTable(), level.getSeed() ^ entry.pos().asLong());
@@ -367,6 +376,38 @@ public final class TutorialRuinStructure extends Structure {
                 var at = origin.offset(StructureTemplate.transform(new BlockPos(4, 1, 4), Mirror.NONE, rotation, BlockPos.ZERO));
                 if (clip.isInside(at)) populateShelter(level, clip, at);
             }
+            var guard=GUARD_POSITIONS.get(templateId.getPath());
+            if(template.isPresent()&&guard!=null&&templateId.getNamespace().equals(RelictMod.MODID)){
+                var at=origin.offset(StructureTemplate.transform(guard,Mirror.NONE,rotation,BlockPos.ZERO));
+                if(clip.isInside(at))populateGuardian(level,clip,at);
+            }
+            if(template.isPresent()&&templateId.getNamespace().equals(RelictMod.MODID)){
+                var hidden=switch(templateId.getPath()){
+                    case "sphinx"->new BlockPos(10,1,28);
+                    case "obelisk"->new BlockPos(4,1,4);
+                    default->null;
+                };
+                if(hidden!=null){
+                    var at=origin.offset(StructureTemplate.transform(hidden,Mirror.NONE,rotation,BlockPos.ZERO));
+                    if(clip.isInside(at))placeHiddenCache(level,at);
+                }
+            }
+        }
+
+        private void placeHiddenCache(WorldGenLevel level,BlockPos at){
+            if(level.getBlockEntity(at)!=null||level.getBlockEntity(at.above())!=null)return;
+            level.setBlock(at.above(),Blocks.AIR.defaultBlockState(),2);
+            level.setBlock(at,com.foam.relict.restoration.RestorationContent.CHEST.get().defaultBlockState().rotate(rotation),2);
+            if(level.getBlockEntity(at) instanceof RandomizableContainerBlockEntity chest){
+                chest.setLootTable(net.minecraft.resources.ResourceKey.create(Registries.LOOT_TABLE,
+                        ResourceLocation.fromNamespaceAndPath(RelictMod.MODID,templateId.getPath().equals("sphinx")?"chests/historic_landmark":"chests/statue_cache")),
+                        level.getSeed()^at.asLong());
+            }
+        }
+
+        private synchronized void populateGuardian(WorldGenLevel level, BoundingBox clip, BlockPos at) {
+            if(!guardianAdded&&HousePopulation.spawn(level,clip,at,at,HousePopulation.Occupant.ANOMALY,
+                    level.getSeed()^origin.asLong()))guardianAdded=true;
         }
 
         private synchronized void populateShelter(WorldGenLevel level, BoundingBox clip, BlockPos at) {

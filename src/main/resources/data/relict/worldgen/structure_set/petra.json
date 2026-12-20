@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "relict:petra",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 15,
+    "separation": 7,
+    "salt": 81127907
+  }
+}

@@ -35,7 +35,19 @@ public final class EternalNightGameTest {
         test.assertTrue(inner!=null,"Fixed-seed sampling finds a real boundary in the old world's biome source");
         old.getChunk(inner);old.getChunk(outer);
         long oldTime=overworld.getDayTime();
+        var player=test.makeMockServerPlayerInLevel();
         try{
+            double edge=outer.getX(),z=inner.getZ()+2.0;
+            var insideBox=new net.minecraft.world.phys.AABB(edge-.8,250,z-.3,edge-.2,251.8,z+.3);
+            var outsideBox=insideBox.move(1,0,0);
+            overworld.setDayTime(0);
+            var blocked=net.minecraft.world.entity.Entity.collideBoundingBox(player,new Vec3(2,0,.4),insideBox,old,java.util.List.of());
+            test.assertTrue(blocked.x>.15&&blocked.x<.201&&Math.abs(blocked.z-.4)<.001,"Closed wall stops movement while allowing sliding");
+            var reverse=net.minecraft.world.entity.Entity.collideBoundingBox(player,new Vec3(-2,0,0),outsideBox,old,java.util.List.of());
+            test.assertTrue(reverse.x<-.15&&reverse.x>-.201,"Closed wall blocks entry as well");
+            overworld.setDayTime(12000);
+            var allowed=net.minecraft.world.entity.Entity.collideBoundingBox(player,new Vec3(2,0,.4),insideBox,old,java.util.List.of());
+            test.assertTrue(allowed.x==2&&allowed.z==.4,"Open boundary permits ordinary movement");
             for(int time:new int[]{0,11999,12000,22999,23000,23999,24000,36000}){
                 overworld.setDayTime(time);
                 test.assertTrue(old.getDayTime()==time,"The old-world dimension reads the primary real clock");
@@ -50,7 +62,7 @@ public final class EternalNightGameTest {
                     test.assertTrue(EternalNight.allowsPortalTravel(overworld,outside,old,outside),"Outside-to-outside travel must be unaffected");
                 }
             }
-        }finally{overworld.setDayTime(oldTime);}
+        }finally{overworld.setDayTime(oldTime);player.server.getPlayerList().remove(player);}
         test.succeed();
     }
 }

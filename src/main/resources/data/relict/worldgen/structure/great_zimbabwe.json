@@ -1,0 +1,13 @@
+{
+  "type": "relict:tutorial_ruin",
+  "template": "relict:great_zimbabwe",
+  "site": "woods",
+  "foundation_layer": 0,
+  "biomes": [
+    "relict:old_plains",
+    "relict:old_forest"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

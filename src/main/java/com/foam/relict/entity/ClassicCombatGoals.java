@@ -32,6 +32,38 @@ public final class ClassicCombatGoals {
         }
     }
 
+    public static final class SkeletonMelee extends MeleeAttackGoal {
+        public SkeletonMelee(Skeleton skeleton) {
+            super(skeleton, 1.15, true);
+        }
+
+        @Override public boolean canUse() {
+            return !holdsBow((Skeleton) mob) && super.canUse();
+        }
+
+        @Override public boolean canContinueToUse() {
+            return !holdsBow((Skeleton) mob) && super.canContinueToUse();
+        }
+
+        @Override public void start() {
+            super.start();
+            mob.setAggressive(true);
+        }
+
+        @Override public void stop() {
+            super.stop();
+            mob.setAggressive(false);
+        }
+
+        @Override protected void checkAndPerformAttack(LivingEntity target) {
+            if (!holdsBow((Skeleton) mob)) super.checkAndPerformAttack(target);
+        }
+    }
+
+    private static boolean holdsBow(Skeleton skeleton) {
+        return skeleton.getMainHandItem().is(net.minecraft.world.item.Items.BOW);
+    }
+
     public static final class SkeletonInstantShot extends Goal {
         private final Skeleton skeleton;
         private int cooldown;
@@ -44,7 +76,7 @@ public final class ClassicCombatGoals {
         @Override
         public boolean canUse() {
             LivingEntity target = skeleton.getTarget();
-            return target != null && target.isAlive();
+            return holdsBow(skeleton) && target != null && target.isAlive();
         }
 
         @Override
@@ -62,7 +94,7 @@ public final class ClassicCombatGoals {
         @Override
         public void tick() {
             LivingEntity target = skeleton.getTarget();
-            if (target == null) {
+            if (target == null || !holdsBow(skeleton)) {
                 return;
             }
             cooldown = Math.max(0, cooldown - 1);

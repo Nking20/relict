@@ -1,6 +1,7 @@
 package com.foam.relict.history;
 
 import com.foam.relict.RelictMod;
+import com.foam.relict.block.SpikePistonBlock;
 import com.foam.relict.expansion.ClassicFluids;
 import com.foam.relict.historical.RelictExtras;
 import com.mojang.serialization.MapCodec;
@@ -57,6 +58,10 @@ public final class TechnicalRelics {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(RelictMod.MODID);
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, RelictMod.MODID);
 
+    public static final DeferredBlock<SpikePistonBlock> SPIKE_PISTON = BLOCKS.registerBlock("spike_piston", SpikePistonBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.5F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops());
+    public static final DeferredItem<BlockItem> SPIKE_PISTON_ITEM = ITEMS.registerSimpleBlockItem(SPIKE_PISTON);
+
     public static final DeferredBlock<BurntOutTorch> BURNT_TORCH = BLOCKS.registerBlock("burnt_out_torch",
             BurntOutTorch::new, BlockBehaviour.Properties.of().noCollission().instabreak().sound(SoundType.WOOD));
     public static final DeferredItem<BlockItem> BURNT_TORCH_ITEM = ITEMS.registerSimpleBlockItem(BURNT_TORCH);
@@ -77,13 +82,18 @@ public final class TechnicalRelics {
     public static final java.util.function.Supplier<BlockEntityType<GatewayDisplay>> GATEWAY_ENTITY =
             ENTITIES.register("inactive_end_gateway", () -> BlockEntityType.Builder.of(GatewayDisplay::new, GATEWAY.get()).build(null));
 
+    private static final DeferredBlock<EndPortalDisplay> END_PORTAL = BLOCKS.registerBlock("end_portal_item",
+            EndPortalDisplay::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
+                    .noCollission().noOcclusion().strength(0.3F).lightLevel(s -> 15));
+    public static final java.util.function.Supplier<BlockEntityType<EndPortalSurface>> END_PORTAL_ENTITY =
+            ENTITIES.register("end_portal_display", () -> BlockEntityType.Builder.of(EndPortalSurface::new, END_PORTAL.get()).build(null));
+
     private static final List<DeferredItem<? extends Item>> STATE_ITEMS = List.of(
             ITEMS.registerItem("stationary_water_item", p -> new NativeStateItem(Blocks.WATER, p)),
             ITEMS.registerItem("stationary_lava_item", p -> new NativeStateItem(ClassicFluids.BLOCK.get(), p)),
             directional("nether_portal_item", Outline.VERTICAL, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_PURPLE).noCollission().noOcclusion().strength(0.3F).lightLevel(s -> 11)),
-            display("end_portal_item", p -> new EndPortalDisplay(p), BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_BLACK).noCollission().noOcclusion().strength(0.3F).lightLevel(s -> 15)),
+            ITEMS.registerSimpleBlockItem(END_PORTAL),
             display("piston_head_item", p -> new PistonDisplay(p, false), pistonProperties()),
             display("moving_piston_item", p -> new PistonDisplay(p, true), pistonProperties()),
             LIT_FURNACE,
@@ -182,15 +192,17 @@ public final class TechnicalRelics {
     public static void restoreGatewayDisplays(ChunkEvent.Load event) {
         if (!(event.getChunk() instanceof LevelChunk chunk)) return;
         var gateway = GATEWAY.get();
+        var portal = END_PORTAL.get();
         var sections = chunk.getSections();
         var pos = new BlockPos.MutableBlockPos();
         for (int index = 0; index < sections.length; index++) {
             var section = sections[index];
-            if (!section.maybeHas(state -> state.is(gateway))) continue;
+            if (!section.maybeHas(state -> state.is(gateway) || state.is(portal))) continue;
             int minY = chunk.getSectionYFromSectionIndex(index) << 4;
-            // Gateways placed before this display used a baked model and have no saved block entity.
+            // Older saves used baked models for these displays and have no saved block entity.
             for (int x = 0; x < 16; x++) for (int y = 0; y < 16; y++) for (int z = 0; z < 16; z++) {
-                if (section.getBlockState(x, y, z).is(gateway)) {
+                var state = section.getBlockState(x, y, z);
+                if (state.is(gateway) || state.is(portal)) {
                     pos.set(chunk.getPos().getBlockX(x), minY + y, chunk.getPos().getBlockZ(z));
                     chunk.getBlockEntity(pos.immutable(), LevelChunk.EntityCreationType.IMMEDIATE);
                 }
@@ -360,17 +372,26 @@ public final class TechnicalRelics {
         }
     }
 
-    private static final class EndPortalDisplay extends Block {
+    private static final class EndPortalDisplay extends BaseEntityBlock {
         private static final MapCodec<EndPortalDisplay> CODEC = simpleCodec(EndPortalDisplay::new);
         private static final VoxelShape SURFACE = Block.box(0, 11, 0, 16, 12, 16);
 
         private EndPortalDisplay(Properties p) { super(p); }
         @Override protected MapCodec<EndPortalDisplay> codec() { return CODEC; }
 
+        @Override public EndPortalSurface newBlockEntity(BlockPos pos, BlockState state) {
+            return new EndPortalSurface(pos, state);
+        }
+
         @Override
         protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
             return SURFACE;
         }
+    }
+
+    /** The vanilla renderer reads this entity; the block deliberately does not extend EndPortalBlock. */
+    public static final class EndPortalSurface extends TheEndPortalBlockEntity {
+        private EndPortalSurface(BlockPos pos, BlockState state) { super(END_PORTAL_ENTITY.get(), pos, state); }
     }
 
     private static final class UnlitTorch extends TorchBlock {

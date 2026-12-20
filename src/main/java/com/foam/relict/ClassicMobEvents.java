@@ -55,6 +55,7 @@ public final class ClassicMobEvents {
         } else if (event.getEntity() instanceof ClassicMobs.Skeleton skeleton) {
             resetHostileGoals(skeleton);
             skeleton.goalSelector.addGoal(2, new ClassicCombatGoals.SkeletonInstantShot(skeleton));
+            skeleton.goalSelector.addGoal(2, new ClassicCombatGoals.SkeletonMelee(skeleton));
             skeleton.setCanPickUpLoot(false);
             skeleton.stopUsingItem();
             skeleton.setAggressive(false);

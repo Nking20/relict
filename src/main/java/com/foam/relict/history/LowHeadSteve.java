@@ -46,7 +46,7 @@ public final class LowHeadSteve extends PathfinderMob implements com.foam.relict
     }
 
     public static AttributeSupplier.Builder attributes() {
-        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 20)
+        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 30)
                 .add(Attributes.MOVEMENT_SPEED, .30).add(Attributes.FOLLOW_RANGE, 16).add(Attributes.ATTACK_DAMAGE,4);
     }
     private void equipForCombat(){
@@ -55,12 +55,16 @@ public final class LowHeadSteve extends PathfinderMob implements com.foam.relict
         gearReady=true;
         for(var type:net.minecraft.world.item.ArmorItem.Type.values()){
             if(type==net.minecraft.world.item.ArmorItem.Type.BODY)continue;
-            var material=random.nextInt(5)==0?"diamond":"iron";
+            var material=switch(random.nextInt(5)){case 0->"diamond";case 1->"gold";default->"iron";};
             if(getItemBySlot(type.getSlot()).isEmpty())setItemSlot(type.getSlot(),worn(
                     com.foam.relict.expansion.ClassicExpansion.ARMOR.get("classic_"+material+"_"+type.getName()).get()));
         }
         if(getMainHandItem().isEmpty())setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,worn(
-                random.nextInt(4)==0?com.foam.relict.registry.ModItems.DIAMOND_SWORD.get():com.foam.relict.registry.ModItems.IRON_SWORD.get()));
+                switch(random.nextInt(5)){
+                    case 0->com.foam.relict.registry.ModItems.DIAMOND_SWORD.get();
+                    case 1->net.minecraft.world.item.Items.GOLDEN_SWORD;
+                    default->com.foam.relict.registry.ModItems.IRON_SWORD.get();
+                }));
     }
     private net.minecraft.world.item.ItemStack worn(net.minecraft.world.item.Item item){
         var stack=new net.minecraft.world.item.ItemStack(item);
