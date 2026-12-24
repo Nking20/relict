@@ -1,29 +1,13 @@
 {
-  "parent": "relict:block/mob_trophy_grass",
-  "overrides": [
-    {
-      "predicate": {
-        "relict:grade": 1
-      },
-      "model": "relict:block/mob_trophy_stone"
-    },
-    {
-      "predicate": {
-        "relict:grade": 2
-      },
-      "model": "relict:block/mob_trophy_gold"
-    },
-    {
-      "predicate": {
-        "relict:grade": 3
-      },
-      "model": "relict:block/mob_trophy_diamond"
-    },
-    {
-      "predicate": {
-        "relict:grade": 4
-      },
-      "model": "relict:block/mob_trophy_netherite"
-    }
-  ]
+  "parent": "builtin/entity",
+  "gui_light": "front",
+  "display": {
+    "gui": { "scale": [1, 1, 1] },
+    "ground": { "translation": [0, 3, 0], "scale": [0.45, 0.45, 0.45] },
+    "fixed": { "scale": [0.95, 0.95, 0.95] },
+    "thirdperson_righthand": { "rotation": [72, 38, 0], "translation": [0, 2, 0], "scale": [0.45, 0.45, 0.45] },
+    "thirdperson_lefthand": { "rotation": [72, 38, 0], "translation": [0, 2, 0], "scale": [0.45, 0.45, 0.45] },
+    "firstperson_righthand": { "rotation": [8, 34, 0], "translation": [0, 1, 0], "scale": [0.62, 0.62, 0.62] },
+    "firstperson_lefthand": { "rotation": [8, 34, 0], "translation": [0, 1, 0], "scale": [0.62, 0.62, 0.62] }
+  }
 }

@@ -3,8 +3,13 @@ package com.foam.relict.april;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -15,6 +20,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public final class MobTrophyBlockEntity extends BlockEntity {
     private MobTrophy.Data data;
+    private Component customName;
+    private boolean loadedTrophyTag;
     private long lastSound = Long.MIN_VALUE;
 
     public MobTrophyBlockEntity(BlockPos pos, BlockState state) {
@@ -23,11 +30,51 @@ public final class MobTrophyBlockEntity extends BlockEntity {
 
     public MobTrophy.Data data() { return data; }
 
+    ItemStack displayStack() {
+        var stack = data == null ? new ItemStack(AprilContent.TROPHY_ITEM.get()) : MobTrophy.stack(data);
+        if (customName != null) stack.set(DataComponents.CUSTOM_NAME, customName);
+        return stack;
+    }
+
+    void toggleBase() {
+        if (!(level instanceof ServerLevel) || data == null) return;
+        data = new MobTrophy.Data(data.subject(), data.grade(), data.shiny(), !data.showBase());
+        setChanged();
+        updateDisplay();
+    }
+
+    void updateDisplay() {
+        if (!(level instanceof ServerLevel)) return;
+        var state = level.getBlockState(worldPosition);
+        if (!state.is(AprilContent.TROPHY.get())) return;
+        var updated = MobTrophyBlock.displayState(state, data);
+        if (state != updated) level.setBlock(worldPosition, updated, Block.UPDATE_CLIENTS);
+        else level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        scheduleDisplayRepair();
+    }
+
+    private void scheduleDisplayRepair() {
+        if (loadedTrophyTag && level instanceof ServerLevel && getBlockState().is(AprilContent.TROPHY.get())
+                && getBlockState() != MobTrophyBlock.displayState(getBlockState(), data)) {
+            // A structure or migrated block entity can supply its data after the block state.
+            level.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
+        }
+    }
+
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        loadedTrophyTag = true;
         data = tag.contains("Trophy") ? MobTrophy.retainSubject(
                 MobTrophy.Data.CODEC.parse(NbtOps.INSTANCE, tag.get("Trophy")).result().orElse(null)) : null;
+        customName = tag.contains("TrophyName") ? ComponentSerialization.CODEC.parse(
+                registries.createSerializationContext(NbtOps.INSTANCE), tag.get("TrophyName")).result().orElse(null) : null;
+        scheduleDisplayRepair();
     }
 
     @Override
@@ -35,23 +82,25 @@ public final class MobTrophyBlockEntity extends BlockEntity {
         super.saveAdditional(tag, registries);
         if (data != null) MobTrophy.Data.CODEC.encodeStart(NbtOps.INSTANCE, data).result()
                 .ifPresent(value -> tag.put("Trophy", value));
+        if (customName != null) ComponentSerialization.CODEC.encodeStart(
+                registries.createSerializationContext(NbtOps.INSTANCE), customName).result()
+                .ifPresent(value -> tag.put("TrophyName", value));
     }
 
     @Override
     protected void applyImplicitComponents(DataComponentInput components) {
         super.applyImplicitComponents(components);
         data = MobTrophy.retainSubject(components.get(AprilContent.TROPHY_DATA.get()));
+        customName = components.get(DataComponents.CUSTOM_NAME);
         setChanged();
-        if (level != null && !level.isClientSide) {
-            var state = getBlockState();
-            level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
-        }
+        updateDisplay();
     }
 
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
         if (data != null) components.set(AprilContent.TROPHY_DATA.get(), data);
+        if (customName != null) components.set(DataComponents.CUSTOM_NAME, customName);
     }
 
     @Override

@@ -217,8 +217,10 @@ public final class IcePhotoGameTest {
 
     @GameTest(batch="ice_photo_travel",templateNamespace="relict_phase1_test",template="survival_update",timeoutTicks=100)
     public static void albumGateBuildsFallbackPlatform(GameTestHelper t) {
-        var source = t.getLevel();
-        var target = source.getServer().getLevel(OldWorldKeys.OLD_WORLD);
+        // Into old-world now prefers natural land; retain the original corresponding-coordinate
+        // fallback as a regression on the unchanged return-to-modern entry.
+        var target = t.getLevel();
+        var source = target.getServer().getLevel(OldWorldKeys.OLD_WORLD);
         var album = t.absolutePos(new BlockPos(3, 170, 203));
         preload(source, album);
         preload(target, album);
@@ -235,6 +237,7 @@ public final class IcePhotoGameTest {
         }
         var player = player(t, album.north(2));
         try {
+            move(player,source,Vec3.atBottomCenterOf(album.north(2)));
             albums(source,album,Direction.NORTH,2);
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.OLD_PHOTOGRAPH.get()));
             usePhoto(source, album, player);
@@ -242,8 +245,8 @@ public final class IcePhotoGameTest {
             enterPortal(source,player.blockPosition(),player);
             var gate=AlbumGate.openAt(target,album);
             t.assertTrue(gate!=null&&gate.width()==2&&player.serverLevel()==target,"Fallback keeps corresponding coordinates, preserves width and moves player");
-            t.assertTrue(target.getBlockState(album.north(2).below()).is(ModBlocks.COBBLESTONE.get()),
-                    "Fallback provides a solid old-cobblestone landing platform");
+            t.assertTrue(target.getBlockState(album.north(2).below()).is(Blocks.COBBLESTONE),
+                    "Fallback provides a solid modern cobblestone landing platform");
             t.assertTrue(player.position().distanceTo(gate.interior(.5))<.01,"Fallback arrives inside a safe portal aperture");
         } finally {
             source.getServer().getPlayerList().remove(player);

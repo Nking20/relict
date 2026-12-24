@@ -3,6 +3,7 @@ package com.foam.relict.april;
 import com.mojang.serialization.Codec;
 import net.minecraft.advancements.critereon.ItemSubPredicate;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
@@ -58,7 +59,7 @@ public final class TrophyUpgradeRecipe extends CustomRecipe {
             first = data;
         }
         if (first == null || first.grade().ordinal() + 1 >= GRADES.length) return null;
-        return new MobTrophy.Data(first.subject(), GRADES[first.grade().ordinal() + 1], first.shiny());
+        return new MobTrophy.Data(first.subject(), GRADES[first.grade().ordinal() + 1], first.shiny(), first.showBase());
     }
 
     @Override public boolean matches(CraftingInput input, Level level) { return upgrade(input) != null; }
@@ -67,6 +68,16 @@ public final class TrophyUpgradeRecipe extends CustomRecipe {
 
     @Override public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
         var data = upgrade(input);
-        return data == null ? ItemStack.EMPTY : MobTrophy.stack(data);
+        if (data == null) return ItemStack.EMPTY;
+        ItemStack source = ItemStack.EMPTY;
+        for (int i = 0; i < input.size(); i++) {
+            var stack = input.getItem(i);
+            if (stack.isEmpty()) continue;
+            if (source.isEmpty() || (!source.has(DataComponents.CUSTOM_NAME) && stack.has(DataComponents.CUSTOM_NAME)))
+                source = stack;
+        }
+        var result = source.copyWithCount(1);
+        result.set(AprilContent.TROPHY_DATA.get(), data);
+        return result;
     }
 }

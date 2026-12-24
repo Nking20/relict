@@ -1,19 +1,22 @@
 {
   "variants": {
-    "grade=grass": {
+    "grade=grass,show_base=true": {
       "model": "relict:block/mob_trophy_grass"
     },
-    "grade=stone": {
+    "grade=stone,show_base=true": {
       "model": "relict:block/mob_trophy_stone"
     },
-    "grade=gold": {
+    "grade=gold,show_base=true": {
       "model": "relict:block/mob_trophy_gold"
     },
-    "grade=diamond": {
+    "grade=diamond,show_base=true": {
       "model": "relict:block/mob_trophy_diamond"
     },
-    "grade=netherite": {
+    "grade=netherite,show_base=true": {
       "model": "relict:block/mob_trophy_netherite"
+    },
+    "show_base=false": {
+      "model": "relict:block/mob_trophy_hidden"
     }
   }
 }

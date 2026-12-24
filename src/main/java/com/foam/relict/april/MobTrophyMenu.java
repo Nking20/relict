@@ -33,7 +33,9 @@ public final class MobTrophyMenu extends AbstractContainerMenu {
     public MobTrophyMenu(int id, Inventory inventory, InteractionHand hand) {
         super(PrimContent.TROPHY_MENU.get(), id);
         this.hand = hand;
-        held = hand == null ? ItemStack.EMPTY : inventory.player.getItemInHand(hand);
+        // The network constructor lacks the opening hand. Its inventory already carries
+        // the synced item; infer the display preview without changing menu data-slot indices.
+        held = hand == null ? previewStack(inventory.player) : inventory.player.getItemInHand(hand);
         slot = inventory.selected;
         selection.set(3, MobTrophy.creativePlayer(inventory.player) ? 0 : 1);
         if (readOnly() && inventory.player instanceof ServerPlayer player) {
@@ -43,13 +45,20 @@ public final class MobTrophyMenu extends AbstractContainerMenu {
             for (int i = 0; i < subjects.size(); i++) records.set(i, journal.getInt(subjects.get(i).toString()));
         }
         var data = MobTrophy.displayData(held);
-        if (data != null) {
+        if (hand != null && data != null) {
             selection.set(0, Math.max(0, subjects.indexOf(data.subject())));
             selection.set(1, data.grade().ordinal());
             selection.set(2, data.shiny() ? 1 : 0);
         }
         addDataSlots(selection);
         addDataSlots(records);
+    }
+
+    private static ItemStack previewStack(Player player) {
+        var main = player.getMainHandItem();
+        if (main.is(AprilContent.TROPHY_ITEM.get())) return main;
+        var off = player.getOffhandItem();
+        return off.is(AprilContent.TROPHY_ITEM.get()) ? off : ItemStack.EMPTY;
     }
 
     // Two three-bit fields per subject. Zero means unseen, grade indices start at one.
@@ -86,7 +95,10 @@ public final class MobTrophyMenu extends AbstractContainerMenu {
     public MobTrophy.Data data() {
         int index = subjectIndex();
         if (index < 0 || index >= subjects.size()) return null;
-        if (!readOnly()) return new MobTrophy.Data(subjects.get(index), grade(), shiny());
+        if (!readOnly()) {
+            var original = MobTrophy.displayData(held);
+            return new MobTrophy.Data(subjects.get(index), grade(), shiny(), original == null || original.showBase());
+        }
         int rank = best(index);
         return rank == 0 ? null : new MobTrophy.Data(subjects.get(index), GRADES[rank - 1], bestShiny(index) == rank);
     }

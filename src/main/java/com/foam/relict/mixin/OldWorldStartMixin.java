@@ -26,8 +26,10 @@ abstract class OldWorldStartMixin {
             var old = OldWorldStart.startingLevel(server);
             if (old != null) {
                 var spawn = OldWorldStart.findSpawn(old, player);
-                player.moveTo(spawn.getBottomCenter(), old.getSharedSpawnAngle(), 0);
-                return old;
+                if (spawn != null) {
+                    player.moveTo(spawn.getBottomCenter(), old.getSharedSpawnAngle(), 0);
+                    return old;
+                }
             }
         }
         return original.call(server, levelKey);

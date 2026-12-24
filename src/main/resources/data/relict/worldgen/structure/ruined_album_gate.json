@@ -1,0 +1,17 @@
+{
+  "type": "relict:old_exploration_site",
+  "kind": 0,
+  "biomes": [
+    "relict:old_plains",
+    "relict:old_forest",
+    "relict:indev_woods",
+    "relict:old_birch_forest",
+    "relict:leafless_birch_forest",
+    "relict:old_desert",
+    "relict:old_snowy_plains",
+    "relict:ancient_plains"
+  ],
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

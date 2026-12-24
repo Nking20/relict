@@ -1,4 +1,8 @@
 {
+  "survey.relict.ruined_album_gate": "Ruined Album Gate",
+  "survey.relict.black_steve_camp": "Black Steve Camp",
+  "structure.relict.ruined_album_gate": "Ruined Album Gate",
+  "structure.relict.black_steve_camp": "Black Steve Camp",
   "survey.relict.rename": "Save",
   "survey.relict.delete": "Remove",
   "message.relict.eternal_night.closed": "The boundary opens at dusk.",

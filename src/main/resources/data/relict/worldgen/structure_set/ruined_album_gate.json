@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "relict:ruined_album_gate",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 19,
+    "separation": 8,
+    "salt": 194933817
+  }
+}

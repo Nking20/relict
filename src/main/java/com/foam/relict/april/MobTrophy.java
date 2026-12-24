@@ -93,11 +93,16 @@ public final class MobTrophy {
         }
     }
 
-    public record Data(ResourceLocation subject, Grade grade, boolean shiny) {
+    public record Data(ResourceLocation subject, Grade grade, boolean shiny, boolean showBase) {
+        public Data(ResourceLocation subject, Grade grade, boolean shiny) {
+            this(subject, grade, shiny, true);
+        }
+
         public static final Codec<Data> CODEC = RecordCodecBuilder.create(builder -> builder.group(
                 ResourceLocation.CODEC.fieldOf("subject").forGetter(Data::subject),
                 Grade.CODEC.fieldOf("grade").forGetter(Data::grade),
-                Codec.BOOL.optionalFieldOf("shiny", false).forGetter(Data::shiny)
+                Codec.BOOL.optionalFieldOf("shiny", false).forGetter(Data::shiny),
+                Codec.BOOL.optionalFieldOf("show_base", true).forGetter(Data::showBase)
         ).apply(builder, Data::new));
 
         public static Data roll(ResourceLocation subject, RandomSource random) {
@@ -144,12 +149,15 @@ public final class MobTrophy {
         var mob = event.getEntity();
         if(mob instanceof com.foam.relict.prim.ManorKeeper) return;
         var level = mob.level();
-        if (!(event.getSource().getEntity() instanceof ServerPlayer) || !level.dimension().equals(OldWorldKeys.OLD_WORLD)
+        var subject = EntityType.getKey(mob.getType());
+        if (!(event.getSource().getEntity() instanceof ServerPlayer)
                 || !level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT) || !mob.getType().is(SUBJECTS)) return;
-        Data data = Data.roll(EntityType.getKey(mob.getType()), mob.getRandom());
+        if (!subject.getNamespace().equals("minecraft") && !level.dimension().equals(OldWorldKeys.OLD_WORLD)) return;
+        Data data = mob.getType() == EntityType.ENDER_DRAGON || mob.getType() == EntityType.WITHER
+                ? Data.rollGuaranteed(subject, mob.getRandom()) : Data.roll(subject, mob.getRandom());
         if (data == null) return;
         if (!data.shiny() && com.foam.relict.world.OldSky.blue(level) && mob.getRandom().nextInt(33) == 0)
-            data = new Data(data.subject(), data.grade(), true);
+            data = new Data(data.subject(), data.grade(), true, data.showBase());
         var stack = AprilContent.TROPHY_ITEM.get().getDefaultInstance();
         stack.set(AprilContent.TROPHY_DATA.get(), data);
         var drop = new ItemEntity(level, mob.getX(), mob.getY(), mob.getZ(), stack);
