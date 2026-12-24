@@ -1,0 +1,16 @@
+{
+  "name": "Mob Trophy",
+  "icon": "relict:mob_trophy",
+  "category": "relict:souvenirs",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Killing a mob can drop its trophy.$(br)Right-click with a pickaxe to toggle the base.$(br)Higher base tiers are rarer."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use an empty hand on a placed trophy to play the mob sound. The base setting is saved on the item.$(br2)Wear it in the head slot. Grass, stone, gold, diamond and netherite grant 2, 2.5, 3, 3.5 and 4 armor. Shiny trophies add 2 toughness."
+    }
+  ]
+}

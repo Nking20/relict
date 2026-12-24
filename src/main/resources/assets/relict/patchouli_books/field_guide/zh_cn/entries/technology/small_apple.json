@@ -1,17 +1,13 @@
 {
   "name": "小苹果",
-  "category": "relict:technology",
   "icon": "relict:small_apple",
-  "sortnum": 65,
+  "category": "relict:technology",
+  "sortnum": 4,
   "pages": [
-    {
-      "type": "patchouli:text",
-      "text": "旧界的五种树叶偶尔会掉小苹果。时运会提高掉率，仍不容易碰到。"
-    },
     {
       "type": "patchouli:spotlight",
       "item": "relict:small_apple",
-      "text": "主手或副手右键立即回复 3 点生命。没有进食等待，不回饥饿，也无物品冷却。满血时不会消耗。"
+      "text": "砍掉旧界树叶时有概率掉落。时运提高掉率。$(br2)主手或副手右键回复 3 点生命。满血时不会消耗。"
     }
   ]
 }

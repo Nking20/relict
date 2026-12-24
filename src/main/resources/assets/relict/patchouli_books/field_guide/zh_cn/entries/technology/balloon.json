@@ -1,0 +1,17 @@
+{
+  "name": "气球",
+  "icon": "relict:red_balloon",
+  "category": "relict:technology",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "relict:red_balloon",
+      "text": "换染料可合成其他颜色。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "右键系在围栏或陆生生物上。$(br)系在生物上时会带它升空。$(br)用箭射破，或潜行右键气球。"
+    }
+  ]
+}

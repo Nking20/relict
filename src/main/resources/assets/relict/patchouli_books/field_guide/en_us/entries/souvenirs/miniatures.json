@@ -1,18 +1,26 @@
 {
-  "name": "The Old World in Miniature",
+  "name": "Miniatures",
   "icon": "relict:mini_minecart",
   "category": "relict:souvenirs",
-  "sortnum": 10,
+  "sortnum": 1,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "text": "A minecart small enough to display. A wanderer may offer one, but it cannot carry you.",
-      "item": "relict:mini_minecart"
+      "type": "patchouli:text",
+      "text": "Old World wanderers trade for rubies. Some sell miniatures, and stock varies by wanderer."
     },
     {
       "type": "patchouli:spotlight",
-      "text": "Display this tiny pyramid with stones from your travels. Some wanderers offer it.",
-      "item": "relict:mini_pyramid"
+      "item": "relict:mini_minecart",
+      "text": "Decoration."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:mini_pyramid",
+      "text": "Decoration."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l:relict:souvenirs/moai)Moai Miniatures$(/l)$(br)$(l:relict:souvenirs/stone_wonders)Stone Circles and Obelisks$(/l)"
     }
   ]
 }

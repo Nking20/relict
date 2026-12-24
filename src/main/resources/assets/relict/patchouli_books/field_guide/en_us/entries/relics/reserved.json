@@ -1,0 +1,23 @@
+{
+  "name": "Technical Relics: Reserved6",
+  "icon": "relict:reserved6",
+  "category": "relict:souvenirs",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:reserved6",
+      "text": "Keeps the old missing-tile appearance."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:reserved6_slab",
+      "text": "A slab added by Relict."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:reserved6_stairs",
+      "text": "Stairs added by Relict."
+    }
+  ]
+}

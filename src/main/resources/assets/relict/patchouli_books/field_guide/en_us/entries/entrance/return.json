@@ -1,16 +1,16 @@
 {
-  "name": "Finding Your Way Back",
+  "name": "Return to the Overworld",
   "icon": "minecraft:compass",
   "category": "relict:entrance",
-  "sortnum": 20,
+  "sortnum": 2,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Stand in the opening to cross. Travel does not consume photographs. An existing valid link is reused; otherwise the gate looks near matching X/Z coordinates for an available gate, or tries to build a safe return gate."
+      "text": "Walk through the album gate in the Old World to return. A linked gate needs no more photographs.$(br2)Keep both doorways and landings clear."
     },
     {
       "type": "patchouli:text",
-      "text": "Keep both openings and their landings clear. If you carry an Old World Survey covering the area, using a gate can mark it. See $(l:relict:survey/overview)Survey maps$(/l)."
+      "text": "$(l:relict:technology/world_map)Old World Survey Map$(/l)$(br)$(l:relict:survey/ruined_album_gate)Ruined Album Gate$(/l)"
     }
   ]
 }

@@ -1,23 +1,23 @@
 {
-  "name": "From the Potato Orchard",
+  "name": "Potato Groves",
   "icon": "relict:potato_fruit",
-  "category": "relict:potato",
-  "sortnum": 22,
+  "category": "relict:survey",
+  "sortnum": 9,
   "pages": [
     {
       "type": "patchouli:spotlight",
       "item": "relict:potato_fruit",
-      "text": "Fruit grows on its own stem among the potato trees. The pulp glows, but eating it briefly poisons you."
+      "text": "Glowing potato fruit hangs from pedicles. Eating it briefly poisons you."
     },
     {
       "type": "patchouli:spotlight",
       "item": "relict:potato_flower",
-      "text": "Potato flowers grow in the open fields. Buds turn up beside the trees and in caverns; they need a supporting face."
+      "text": "Flowers grow in open ground. Buds attach to blocks near potato trees and inside caves."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "relict:expired_baked_potato_bricks",
-      "text": "Alternate baked and poisonous potatoes for expired brick. A stonecutter shapes this brick into stairs, slabs and walls."
+      "text": "Cut these into slabs, stairs and walls with a stonecutter."
     }
   ]
 }

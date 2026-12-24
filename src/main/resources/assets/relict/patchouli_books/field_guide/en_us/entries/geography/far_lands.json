@@ -1,20 +1,15 @@
 {
-  "name": "The Far Lands",
+  "name": "Far Lands",
   "icon": "minecraft:spyglass",
-  "category": "relict:geography",
-  "sortnum": 20,
+  "category": "relict:survey",
+  "sortnum": 7,
   "pages": [
-    {
-      "type": "patchouli:text",
-      "text": "By default, Far Lands terrain starts when either X or Z reaches 8,192 blocks from zero. Here the old noise forms towering terrain. Plan a safe route and mark where you came from."
-    },
     {
       "type": "patchouli:image",
       "images": [
         "relict:textures/gui/field_guide/terrain/far_lands.png"
       ],
-      "title": "Far Lands terrain",
-      "text": "Terrain sketch: high cliffs and gaps. Not a screenshot."
+      "text": "By default the Far Lands start at X or Z ±8192. Bring blocks to cross the tall terrain."
     }
   ]
 }

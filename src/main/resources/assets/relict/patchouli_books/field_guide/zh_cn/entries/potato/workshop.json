@@ -1,23 +1,23 @@
 {
   "name": "马铃薯作坊",
   "icon": "relict:poisonous_potato_cutter",
-  "category": "relict:potato",
-  "sortnum": 21,
+  "category": "relict:technology",
+  "sortnum": 9,
   "pages": [
     {
       "type": "patchouli:crafting",
       "recipe": "relict:poisonous_potato_cutter",
-      "text": "手持毒马铃薯点切割机的顶面切片，点侧面切条。熔炉、烟熏炉和营火都能烹熟两种原料。"
+      "text": "手持毒马铃薯点顶面切片，点侧面切条。两种原料都能在炉具或营火上烹熟。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "relict:frying_table",
-      "text": "马铃薯村常有作坊。在煎炸台放普通马铃薯可烤熟，未腐化的薯皮可做薯饼。成品会弹出。"
+      "text": "放入普通马铃薯可烤熟。未腐化的薯皮可做薯饼。成品会弹出。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "relict:potato_battery",
-      "text": "电池放下时是关闭的，空手右键开关，开启后输出 15 级信号。通电时当心脚下。"
+      "text": "空手右键开关。开启时输出 15 级信号，踩上去会触电。"
     }
   ]
 }

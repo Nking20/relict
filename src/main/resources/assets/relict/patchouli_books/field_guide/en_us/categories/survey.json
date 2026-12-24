@@ -1,6 +1,6 @@
 {
-  "name": "Ruins & Settlements",
-  "description": "Recognize ruins by their outlines. Leave the unopened rooms a mystery.",
+  "name": "Terrain and Ruins",
+  "description": "Old World biomes, landmarks and ruins.",
   "icon": "relict:textures/gui/field_guide/stamp_survey.png",
-  "sortnum": 2
+  "sortnum": 1
 }

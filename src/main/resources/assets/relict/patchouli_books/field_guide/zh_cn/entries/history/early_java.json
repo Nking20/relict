@@ -1,16 +1,16 @@
 {
-  "name": "早期电脑版与 Java 版",
+  "name": "早期电脑版",
   "icon": "minecraft:grass_block",
   "category": "relict:history",
-  "sortnum": 1,
+  "sortnum": 0,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Mojang 将电脑版初次发布记为 2009 年，正式版发布记为 2011 年。$(l:https://www.minecraft.net/en-us/about-minecraft)Mojang：游戏介绍$(/l)。"
+      "text": "电脑版在 2009 年首次公开。远古平原、经典区块和 Indev 林地取材于早期 Minecraft。"
     },
     {
       "type": "patchouli:text",
-      "text": "官方 Classic 回顾可看到有限的积木选择。Relict 借用那种风貌，不是在运行旧客户端。$(l:https://www.minecraft.net/en-us/15th-anniversary)Mojang：周年回顾$(/l)。"
+      "text": "$(l:https://www.minecraft.net/en-us/about-minecraft)Mojang：游戏介绍$(/l)$(br)$(l:https://www.minecraft.net/en-us/15th-anniversary)Mojang：周年回顾$(/l)"
     }
   ]
 }

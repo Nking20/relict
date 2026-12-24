@@ -2,23 +2,16 @@
   "name": "史前石棚",
   "icon": "minecraft:stone_slab",
   "category": "relict:survey",
-  "sortnum": 4,
+  "sortnum": 27,
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "现实原型",
-      "text": "横置大盖石压在直立石板上，是石棚常见的形制。联合国教科文组织收录的韩国石棚属于史前墓葬遗迹。"
-    },
-    {
-      "type": "patchouli:text",
-      "title": "旧界所见",
-      "text": "旧界借用这种轮廓：草原或林地里的粗重盖石由石块撑起，并不对应某座已发掘遗址。$(br2)$(l:relict:survey/overview)地标地图$(/l)"
+      "text": "草地或林地里有横放的厚盖石，下方由立石支撑。"
     },
     {
       "type": "patchouli:link",
       "url": "https://whc.unesco.org/en/list/977/",
-      "link_text": "查阅史料",
-      "text": "UNESCO · Gochang, Hwasun and Ganghwa"
+      "link_text": "查阅史料"
     }
   ]
 }

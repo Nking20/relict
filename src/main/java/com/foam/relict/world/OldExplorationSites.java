@@ -34,9 +34,9 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 
 @EventBusSubscriber(modid = RelictMod.MODID, bus = EventBusSubscriber.Bus.MOD)
 public final class OldExplorationSites extends Structure {
-    private static final int PORTAL = 0, CAMP = 1;
+    private static final int PORTAL = 0, CAMP = 1, STABLE = 2;
     public static final MapCodec<OldExplorationSites> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            settingsCodec(instance), Codec.intRange(PORTAL, CAMP).fieldOf("kind").forGetter(site -> site.kind)
+            settingsCodec(instance), Codec.intRange(PORTAL, STABLE).fieldOf("kind").forGetter(site -> site.kind)
     ).apply(instance, OldExplorationSites::new));
     private static final StructureType<OldExplorationSites> TYPE = () -> CODEC;
     private static final StructurePieceType PIECE = (context, tag) -> new SitePiece(tag);
@@ -210,6 +210,52 @@ public final class OldExplorationSites extends Structure {
             }
         }
 
+        private void stable(WorldGenLevel level, BoundingBox clip) {
+            var cobble = ModBlocks.COBBLESTONE.get().defaultBlockState();
+            var moss = ModBlocks.MOSSY_COBBLESTONE.get().defaultBlockState();
+            var wood = ModBlocks.OAK_PLANKS.get().defaultBlockState();
+            var log = ModBlocks.OAK_LOG.get().defaultBlockState();
+            var fence = HistoricalContent.OAK_FENCE.get().defaultBlockState();
+            for (int x=3; x<=12; x++) for (int z=4; z<=11; z++) {
+                put(level,clip,x,0,z,(x+z)%4==0 ? moss : cobble);
+                boolean wall = x==3 || x==12 || z==11 || (z==4 && (x<7 || x>9));
+                if (wall) {
+                    put(level,clip,x,1,z,(x+z)%3==0 ? moss : cobble);
+                    if (!(x==12 && z==8)) put(level,clip,x,2,z,wood);
+                }
+                // The damaged southern roof corner is away from the horse stall.
+                if (!(x<=5 && z>=9)) put(level,clip,x,4,z,wood);
+                if (x>=6 && x<=9 && z>=5) put(level,clip,x,5,z,wood);
+            }
+            for (int x : new int[]{3,12}) for (int z : new int[]{4,11}) {
+                for (int y=1;y<=4;y++) put(level,clip,x,y,z,log);
+            }
+            for (int z=5;z<=10;z++) {
+                if (z!=7) put(level,clip,6,1,z,fence);
+                put(level,clip,10,1,z,fence);
+            }
+            for (int[] bale : new int[][]{{4,1,8},{4,1,9},{4,2,9},{5,1,10}})
+                put(level,clip,bale[0],bale[1],bale[2],Blocks.HAY_BLOCK.defaultBlockState());
+            put(level,clip,11,1,8,Blocks.WATER_CAULDRON.defaultBlockState()
+                    .setValue(LayeredCauldronBlock.LEVEL,1));
+            put(level,clip,4,1,11,moss);
+            for (int z=2;z<=4;z++) for (int x=7;x<=9;x++) put(level,clip,x,0,z,ModBlocks.GRAVEL.get().defaultBlockState());
+            for (int x : new int[]{6,10}) for (int z=5;z<=10;z++) {
+                var pos=at(x,1,z);
+                if (clip.isInside(pos) && level.getBlockState(pos).is(fence.getBlock()))
+                    level.setBlock(pos,Block.updateFromNeighbourShapes(level.getBlockState(pos),level,pos),Block.UPDATE_CLIENTS);
+            }
+        }
+
+        private void stableHorse(WorldGenLevel level) {
+            var home = at(8,1,7);
+            var horse = net.minecraft.world.entity.EntityType.ZOMBIE_HORSE.create(level.getLevel());
+            if (horse == null) return;
+            horse.moveTo(home.getX()+.5, home.getY(), home.getZ()+.5, turn*90f, 0f);
+            horse.setPersistenceRequired();
+            level.addFreshEntity(horse);
+        }
+
         private void shelter(WorldGenLevel level, BoundingBox clip, int firstX, BlockState wood,
                              BlockState log, BlockState covering) {
             for (int x = firstX; x < firstX + 4; x++) for (int z = 3; z <= 7; z++) {
@@ -243,8 +289,12 @@ public final class OldExplorationSites extends Structure {
                 // This entire piece is inside its start chunk; build it only once so loot remains persistent.
                 if (!clip.isInside(at(7, 0, 7))) return;
                 prepareGround(level, clip);
-                if (kind == PORTAL) portal(level, clip); else camp(level, clip);
+                if (kind == PORTAL) portal(level, clip);
+                else if (kind == CAMP) camp(level, clip);
+                else stable(level, clip);
+                // A one-shot structure build, not an occupancy check. Never replace a lost or moved horse.
                 built = true;
+                if (kind == STABLE) stableHorse(level);
             }
             if (kind != CAMP) return;
             int count = 1 + (int) (seed & 1);

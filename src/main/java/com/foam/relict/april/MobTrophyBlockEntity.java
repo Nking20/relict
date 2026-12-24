@@ -4,10 +4,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -115,8 +117,44 @@ public final class MobTrophyBlockEntity extends BlockEntity {
 
     public void playSound() {
         if (data == null || level == null || level.getGameTime() < lastSound + 20) return;
-        if (!data.subject().getNamespace().equals("relict")) return;
-        SoundEvent sound = switch (data.subject().getPath()) {
+        var subject = data.subject();
+        SoundEvent sound = switch (subject.getNamespace()) {
+            case "minecraft" -> vanillaSound(subject.getPath());
+            case "relict" -> relictSound(subject.getPath());
+            default -> null;
+        };
+        if (sound != null) {
+            lastSound = level.getGameTime();
+            level.playSound(null, worldPosition, sound, SoundSource.BLOCKS, 0.7F, 1.0F);
+        }
+    }
+
+    private static SoundEvent vanillaSound(String path) {
+        // Some vanilla mobs share sounds or use a sound event other than their own ambient key.
+        return switch (path) {
+            case "allay" -> SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM;
+            case "axolotl" -> SoundEvents.AXOLOTL_IDLE_AIR;
+            case "bee" -> SoundEvents.BEE_LOOP;
+            case "breeze" -> SoundEvents.BREEZE_IDLE_GROUND;
+            case "cave_spider" -> SoundEvents.SPIDER_AMBIENT;
+            case "creeper" -> SoundEvents.CREEPER_PRIMED;
+            case "giant" -> SoundEvents.ZOMBIE_AMBIENT;
+            case "iron_golem" -> SoundEvents.IRON_GOLEM_STEP;
+            case "magma_cube" -> SoundEvents.MAGMA_CUBE_SQUISH;
+            case "mooshroom" -> SoundEvents.COW_AMBIENT;
+            case "pufferfish" -> SoundEvents.PUFFER_FISH_AMBIENT;
+            case "slime" -> SoundEvents.SLIME_SQUISH;
+            case "sniffer" -> SoundEvents.SNIFFER_IDLE;
+            case "tadpole" -> SoundEvents.TADPOLE_FLOP;
+            case "trader_llama" -> SoundEvents.LLAMA_AMBIENT;
+            case "turtle" -> SoundEvents.TURTLE_AMBIENT_LAND;
+            default -> BuiltInRegistries.SOUND_EVENT.getOptional(
+                    ResourceLocation.withDefaultNamespace("entity." + path + ".ambient")).orElse(null);
+        };
+    }
+
+    private static SoundEvent relictSound(String path) {
+        return switch (path) {
             case "old_zombie", "giant" -> SoundEvents.ZOMBIE_AMBIENT;
             case "mega_spud" -> com.foam.relict.potato.PotatoAdventure.SPUD_IDLE.get();
             case "old_skeleton" -> SoundEvents.SKELETON_AMBIENT;
@@ -143,9 +181,5 @@ public final class MobTrophyBlockEntity extends BlockEntity {
             case "wildfire" -> SoundEvents.BLAZE_AMBIENT;
             default -> null;
         };
-        if (sound != null) {
-            lastSound = level.getGameTime();
-            level.playSound(null, worldPosition, sound, SoundSource.BLOCKS, 0.7F, 1.0F);
-        }
     }
 }

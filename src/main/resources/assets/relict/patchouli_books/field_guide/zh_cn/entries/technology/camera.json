@@ -2,20 +2,16 @@
   "name": "PE 相机",
   "icon": "relict:pe_camera",
   "category": "relict:technology",
-  "sortnum": 10,
+  "sortnum": 1,
   "pages": [
     {
       "type": "patchouli:spotlight",
-      "text": "对着坚实方块顶面右键放相机。手持原版纸或旧界纸，再对相机右键开始倒计时；创造模式不耗纸。",
-      "item": "relict:pe_camera"
+      "item": "relict:pe_camera",
+      "text": "把相机放在坚实方块上。手持纸右键相机，开始拍照倒计时。"
     },
     {
       "type": "patchouli:text",
-      "text": "手持相机，对空气右键切换宽屏、方形；潜行右键切换分辨率。四档为 256×144、256×256、512×288、512×512。"
-    },
-    {
-      "type": "patchouli:text",
-      "text": "启用照片归档时，成品成功交付才扣一张纸；拒绝入队、取消或断线不会预扣。相机照片不能点亮相册门。"
+      "text": "手持相机对空气右键切换宽屏和方形，潜行右键切换低清和标清。成品成功交付才消耗纸。"
     }
   ]
 }

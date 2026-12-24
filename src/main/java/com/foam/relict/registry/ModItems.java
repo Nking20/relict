@@ -5,6 +5,7 @@ import com.foam.relict.item.ClassicSwordItem;
 import com.foam.relict.item.ClassicGoldenAppleItem;
 import com.foam.relict.item.ChamberedShieldItem;
 import com.foam.relict.item.SmallAppleItem;
+import com.foam.relict.item.RapidFertilizerItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -80,6 +81,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> GLASS = ITEMS.registerSimpleBlockItem(ModBlocks.GLASS);
     public static final DeferredItem<BlockItem> FARMLAND = ITEMS.registerSimpleBlockItem(ModBlocks.FARMLAND);
     public static final DeferredItem<ItemNameBlockItem> WHEAT_SEEDS = ITEMS.registerItem("wheat_seeds", props -> new ItemNameBlockItem(ModBlocks.WHEAT.get(), props));
+    public static final DeferredItem<RapidFertilizerItem> RAPID_FERTILIZER = ITEMS.registerItem("rapid_fertilizer", RapidFertilizerItem::new);
     public static final DeferredItem<Item> WHEAT = ITEMS.registerSimpleItem("wheat");
     public static final DeferredItem<ItemNameBlockItem> CARROT = ITEMS.registerItem("carrot", props -> new ItemNameBlockItem(ModBlocks.CARROTS.get(), props), new Item.Properties().food(Foods.CARROT));
     public static final DeferredItem<ItemNameBlockItem> POTATO = ITEMS.registerItem("potato", props -> new ItemNameBlockItem(ModBlocks.POTATOES.get(), props), new Item.Properties().food(Foods.POTATO));

@@ -1,6 +1,6 @@
 {
-  "name": "初入旧界",
-  "description": "从照片碎片到相册门。",
+  "name": "进入旧界",
+  "description": "旧照片、相册门和回程。",
   "icon": "relict:textures/gui/field_guide/stamp_entrance.png",
   "sortnum": 0
 }

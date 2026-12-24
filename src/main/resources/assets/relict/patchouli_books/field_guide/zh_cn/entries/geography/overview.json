@@ -1,24 +1,16 @@
 {
-  "name": "认识旧界地貌",
+  "name": "旧界地形",
   "icon": "minecraft:compass",
-  "category": "relict:geography",
+  "category": "relict:survey",
   "sortnum": 0,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "旧界的大部分地方仍由平原、森林、沙漠、山地、河流和海洋组成。离开常见地形后，可留意经典丛林、Indev 林地和无叶白桦林。"
+      "text": "$(l:relict:geography/ancient_plains)远古平原$(/l)$(br)$(l:relict:geography/chunks)特殊区块$(/l)$(br)$(l:relict:geography/eternal_night)永夜之地$(/l)$(br)$(l:relict:geography/far_lands)远境$(/l)$(br)$(l:relict:potato/overview)马铃薯地区$(/l)"
     },
     {
       "type": "patchouli:text",
-      "text": "经典、Infdev 与错误区块都是局部生成的区域，与远境不同。马铃薯地带另见$(l:relict:potato/overview)马铃薯专题$(/l)。"
-    },
-    {
-      "type": "patchouli:image",
-      "images": [
-        "relict:textures/gui/field_guide/terrain/old_world_landscape.png"
-      ],
-      "title": "旧界常见地貌",
-      "text": "地形示意：河流、草地和森林。非游戏截图。"
+      "text": "$(l:relict:geography/woodlands)林地$(/l)$(br)$(l:relict:geography/dry_and_cold)沙漠、雪原和山地$(/l)$(br)$(l:relict:geography/water_and_coast)河流与海岸$(/l)"
     }
   ]
 }

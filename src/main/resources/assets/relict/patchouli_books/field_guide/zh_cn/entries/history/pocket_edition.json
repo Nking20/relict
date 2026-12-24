@@ -2,15 +2,15 @@
   "name": "早期携带版",
   "icon": "relict:nether_reactor_core",
   "category": "relict:history",
-  "sortnum": 3,
+  "sortnum": 1,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "在携带版开放下界维度之前，下界反应器让玩家体验部分下界内容。$(l:https://www.minecraft.net/en-us/article/block-week-netherrack)Mojang：下界岩$(/l)。"
+      "text": "携带版开放下界前，玩家可通过下界反应器获得部分下界内容。Relict 也保留了 PE 相机这一主题。"
     },
     {
       "type": "patchouli:text",
-      "text": "Relict 在现代版本中重现部分想法。玩法与细节不能当作原携带版的逐版本记录。"
+      "text": "$(l:https://www.minecraft.net/en-us/article/block-week-netherrack)Mojang：下界岩$(/l)"
     }
   ]
 }

@@ -1,13 +1,12 @@
 {
-  "name": "Old Villages",
+  "name": "Old Village",
   "icon": "minecraft:oak_door",
   "category": "relict:survey",
-  "sortnum": 10,
+  "sortnum": 11,
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "In the Old World",
-      "text": "These Relict settlements evoke early Minecraft villages. Follow paths between buildings in plains, desert and snowy plains; compare how familiar village forms read in different terrain.$(br2)$(l:relict:survey/overview)Survey Map$(/l)"
+      "text": "Look for old villages in plains, deserts and snowy plains. They come in large, small and abandoned layouts."
     }
   ]
 }

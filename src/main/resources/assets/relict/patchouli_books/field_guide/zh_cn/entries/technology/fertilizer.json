@@ -1,0 +1,13 @@
+{
+  "name": "超级肥料",
+  "icon": "relict:rapid_fertilizer",
+  "category": "relict:technology",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "relict:rapid_fertilizer",
+      "text": "右键未成熟的小麦、胡萝卜或马铃薯，一次催熟。支持相应的 Relict 作物。"
+    }
+  ]
+}

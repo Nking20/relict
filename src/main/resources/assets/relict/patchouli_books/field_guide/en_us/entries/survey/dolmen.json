@@ -2,23 +2,16 @@
   "name": "Dolmen",
   "icon": "minecraft:stone_slab",
   "category": "relict:survey",
-  "sortnum": 4,
+  "sortnum": 27,
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "Historical Inspiration",
-      "text": "A heavy capstone over upright slabs is a common dolmen form. UNESCO’s Korean examples are prehistoric funerary monuments."
-    },
-    {
-      "type": "patchouli:text",
-      "title": "In the Old World",
-      "text": "The Old World borrows the silhouette: look for a heavy lid resting on stone supports in plains or woodland. It depicts no specific excavated site.$(br2)$(l:relict:survey/overview)Survey Map$(/l)"
+      "text": "A wide capstone rests on upright stones in grassland or woods."
     },
     {
       "type": "patchouli:link",
       "url": "https://whc.unesco.org/en/list/977/",
-      "link_text": "Visit source",
-      "text": "UNESCO · Gochang, Hwasun and Ganghwa"
+      "link_text": "Visit source"
     }
   ]
 }

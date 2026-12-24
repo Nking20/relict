@@ -1,0 +1,23 @@
+{
+  "name": "Technical Relics: Portals",
+  "icon": "relict:end_portal_item",
+  "category": "relict:souvenirs",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:end_portal_item",
+      "text": "A display of an End portal surface."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:inactive_end_gateway",
+      "text": "An End gateway display. It does not teleport."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:nether_portal_item",
+      "text": "A Nether portal display. It does not teleport."
+    }
+  ]
+}

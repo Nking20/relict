@@ -2,31 +2,19 @@
   "name": "哥贝克力石阵",
   "icon": "minecraft:chiseled_tuff",
   "category": "relict:survey",
-  "sortnum": 7,
+  "sortnum": 22,
   "pages": [
-    {
-      "type": "patchouli:text",
-      "title": "现实原型",
-      "text": "今天土耳其境内的哥贝克力石阵以带巨型 T 形石柱的围合建筑闻名。"
-    },
-    {
-      "type": "patchouli:text",
-      "title": "旧界所见",
-      "text": "Relict 用两个下沉围合空间演绎这一形制。可留意外围石列之间成对的中央石柱。$(br2)$(l:relict:survey/overview)地标地图$(/l)"
-    },
     {
       "type": "patchouli:image",
       "images": [
         "relict:textures/gui/field_guide/survey/gobekli_tepe_template.png"
       ],
-      "title": "结构模板示意",
-      "text": "由模组的结构模板绘制，非实机截图。色块仅作区分。"
+      "text": "两个下沉的石圈里有成对的 T 形石柱。"
     },
     {
       "type": "patchouli:link",
       "url": "https://whc.unesco.org/en/list/1572/",
-      "link_text": "查阅史料",
-      "text": "UNESCO · Göbekli Tepe"
+      "link_text": "查阅史料"
     }
   ]
 }

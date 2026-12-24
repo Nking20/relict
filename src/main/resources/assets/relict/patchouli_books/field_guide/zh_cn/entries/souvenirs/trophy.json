@@ -1,0 +1,16 @@
+{
+  "name": "生物奖杯",
+  "icon": "relict:mob_trophy",
+  "category": "relict:souvenirs",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "击杀生物有概率掉落对应的生物奖杯$(br)用镐子右键切换底座状态$(br)底座等级越高越稀有"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "放置后空手右键播放生物声音。底座状态随物品保存。$(br2)奖杯可以戴在头上。草、石、金、钻石、下界合金级分别提供 2、2.5、3、3.5、4 点护甲，闪光额外提供 2 点韧性。"
+    }
+  ]
+}

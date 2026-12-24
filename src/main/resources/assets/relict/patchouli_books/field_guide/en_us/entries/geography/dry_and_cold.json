@@ -1,16 +1,12 @@
 {
-  "name": "Dry Ground, Snow & Hills",
+  "name": "Desert, Snow and Mountains",
   "icon": "minecraft:cactus",
-  "category": "relict:geography",
-  "sortnum": 60,
+  "category": "relict:survey",
+  "sortnum": 3,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Old deserts have cactus and occasional oases or wells. A roof or stone silhouette stands out from far across the sand."
-    },
-    {
-      "type": "patchouli:text",
-      "text": "Old snowy plains have sparse trees. In the old mountains, look for a route around the foot of a hill before committing to the climb."
+      "text": "Old deserts have cacti, oases and wells. Old snowy plains have few trees. Old mountains have steep slopes."
     }
   ]
 }

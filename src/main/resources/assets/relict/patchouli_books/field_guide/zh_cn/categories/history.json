@@ -1,6 +1,6 @@
 {
   "name": "历史档案",
-  "description": "把原版的旧记录与旧界的再演分开放。",
+  "description": "旧版内容和现实建筑的出处。",
   "icon": "relict:textures/gui/field_guide/stamp_history.png",
-  "sortnum": 8
+  "sortnum": 4
 }

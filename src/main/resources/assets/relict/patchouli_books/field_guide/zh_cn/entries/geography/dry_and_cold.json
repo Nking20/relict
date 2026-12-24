@@ -1,16 +1,12 @@
 {
-  "name": "旱地、雪原与旧山",
+  "name": "沙漠、雪原和山地",
   "icon": "minecraft:cactus",
-  "category": "relict:geography",
-  "sortnum": 60,
+  "category": "relict:survey",
+  "sortnum": 3,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "旧沙漠可以找到仙人掌，也偶有绿洲与沙井。沙地上的建筑轮廓从远处容易辨认。"
-    },
-    {
-      "type": "patchouli:text",
-      "text": "旧雪原的树长得稀疏；旧山地不总有好走的路。先看山脚能不能绕行，再决定爬多高。"
+      "text": "旧沙漠有仙人掌、绿洲和沙井。旧雪原树木稀疏，旧山地坡陡。"
     }
   ]
 }

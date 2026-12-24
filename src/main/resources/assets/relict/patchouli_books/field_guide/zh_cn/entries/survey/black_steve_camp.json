@@ -1,0 +1,12 @@
+{
+  "name": "黑史蒂夫营地",
+  "icon": "minecraft:campfire",
+  "category": "relict:survey",
+  "sortnum": 14,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "在旧界陆地上找围栏和两座棚屋。营地有营火和补给箱。$(br2)里面有 1～2 名带装备的黑史蒂夫。"
+    }
+  ]
+}

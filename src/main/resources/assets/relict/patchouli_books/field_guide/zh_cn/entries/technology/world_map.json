@@ -1,0 +1,17 @@
+{
+  "name": "旧界地标地图",
+  "icon": "relict:old_world_map",
+  "category": "relict:technology",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "relict:old_world_map",
+      "text": "在旧界右键空白地图。地图以使用处为中心，覆盖 1024×1024 格。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "探索时揭开身边的圆形区域，附近地标会显示图标。可用主手、副手或展示框查看。复制的地图共享探索记录。"
+    }
+  ]
+}

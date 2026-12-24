@@ -1,23 +1,23 @@
 {
-  "name": "A Cook’s Workshop",
+  "name": "Potato Workshop",
   "icon": "relict:poisonous_potato_cutter",
-  "category": "relict:potato",
-  "sortnum": 21,
+  "category": "relict:technology",
+  "sortnum": 9,
   "pages": [
     {
       "type": "patchouli:crafting",
       "recipe": "relict:poisonous_potato_cutter",
-      "text": "Use a poisonous potato on top to make slices, or on a side to make sticks. A furnace, smoker or campfire cooks either cut."
+      "text": "Use a poisonous potato on the top to cut slices or on the side to cut sticks. Both can be cooked in a furnace, smoker or campfire."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "relict:frying_table",
-      "text": "Workshops in potato villages often have a hot plate. Fry ordinary potatoes or any uncorrupted peel; the finished food drops beside the table."
+      "text": "Use an ordinary potato to bake it or uncorrupted peels to make hash browns. The finished item is ejected."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "relict:potato_battery",
-      "text": "The potato battery starts off. Right-click to switch on its level-15 signal. Mind your feet when it is running."
+      "text": "Toggle with an empty hand. While on, it emits signal strength 15 and shocks mobs standing on it."
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "name": "技术遗物 · 传送门",
+  "icon": "relict:end_portal_item",
+  "category": "relict:souvenirs",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:end_portal_item",
+      "text": "只展示末地传送门表面。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:inactive_end_gateway",
+      "text": "只能展示折跃门外观，不能传送。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:nether_portal_item",
+      "text": "只能展示下界门外观，不能传送。"
+    }
+  ]
+}

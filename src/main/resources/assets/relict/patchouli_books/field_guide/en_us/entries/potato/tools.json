@@ -1,18 +1,18 @@
 {
-  "name": "Fields and Tools",
+  "name": "Potato Tools",
   "icon": "relict:potato_peeler",
-  "category": "relict:potato",
-  "sortnum": 10,
+  "category": "relict:technology",
+  "sortnum": 8,
   "pages": [
     {
       "type": "patchouli:crafting",
-      "text": "Use a Potato Peeler on peelgrass, corrupted peelgrass and peel blocks. A hoe can make poison farmland; gather crops in fields or villages.",
-      "recipe": "relict:potato_peeler"
+      "recipe": "relict:potato_peeler",
+      "text": "The peeler works on peelgrass, corrupted peelgrass and peel blocks. Use a hoe to till poisonous potato farmland."
     },
     {
       "type": "patchouli:crafting",
-      "text": "The Lashing Potato is regional equipment; see its recipe here. Look underground for potato ores and geodes.",
-      "recipe": "relict:lashing_potato"
+      "recipe": "relict:lashing_potato",
+      "text": "Lashing Potato."
     }
   ]
 }

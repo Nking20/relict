@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Xbox 360 以及数款 PlayStation、任天堂主机有各自的旧主机版。$(l:https://www.minecraft.net/tr-tr/article/update-aquatic-coming-legacy-console-editions)Mojang：旧主机版更新$(/l)。"
+      "text": "部分遗迹的建造参考了旧主机版教程世界。"
     },
     {
       "type": "patchouli:text",
-      "text": "Relict 的考据参考了主机版教程世界。官方存档、社区转换与 Relict 新建的遗迹是三层不同的资料。"
+      "text": "$(l:https://www.minecraft.net/tr-tr/article/update-aquatic-coming-legacy-console-editions)Mojang：旧主机版更新$(/l)"
     }
   ]
 }

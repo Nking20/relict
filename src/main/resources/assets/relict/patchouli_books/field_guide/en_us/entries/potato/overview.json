@@ -1,16 +1,16 @@
 {
-  "name": "Potato Regions",
+  "name": "Potato Region",
   "icon": "relict:potato_eye",
-  "category": "relict:potato",
-  "sortnum": 0,
+  "category": "relict:survey",
+  "sortnum": 8,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "This is a set of regions in the Old World, not a separate dimension. Look for Potato Fields, Potato Arboretum, Potato Corruption, Potato Hash and Potato Wasteland."
+      "text": "The Old World contains poisonous potato fields, arboretums, corrupted areas, hash lands and potato wastelands."
     },
     {
       "type": "patchouli:text",
-      "text": "These ideas come from the 2024 April Fools potato snapshot, adapted for Relict’s Old World. See $(l:relict:history/overview)History$(/l) for context."
+      "text": "$(l:relict:potato/orchard)Potato Groves$(/l)$(br)$(l:relict:potato/ruins)Potato Ruins$(/l)$(br)$(l:relict:potato/workshop)Potato Workshop$(/l)$(br)$(l:relict:potato/tools)Potato Tools$(/l)"
     }
   ]
 }

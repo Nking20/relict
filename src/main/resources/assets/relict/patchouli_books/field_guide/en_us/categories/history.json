@@ -1,6 +1,6 @@
 {
-  "name": "Minecraft Archives",
-  "description": "Keep the historical record separate from Relict's reconstruction.",
+  "name": "Historical Archive",
+  "description": "Sources from earlier versions and real-world sites.",
   "icon": "relict:textures/gui/field_guide/stamp_history.png",
-  "sortnum": 8
+  "sortnum": 4
 }

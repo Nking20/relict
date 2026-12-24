@@ -1,16 +1,20 @@
 {
-  "name": "出处与创作灵感",
+  "name": "现实建筑",
   "icon": "minecraft:book",
   "category": "relict:history",
-  "sortnum": 0,
+  "sortnum": 5,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Relict 参考不同版本的《我的世界》和真实遗迹。本章是导读，不为每种图块标注年代。"
+      "text": "狮身人面像、摩艾和巨石阵都有现实原型。遗迹条目末尾有相关史料链接。"
     },
     {
       "type": "patchouli:text",
-      "text": "模组奇观为再创作。联合国教科文组织：$(l:https://whc.unesco.org/en/list/1572/)哥贝克力石阵$(/l)、$(l:https://whc.unesco.org/en/list/567/)蒂瓦纳库$(/l)、$(l:https://whc.unesco.org/en/list/373/)巨石阵$(/l)。"
+      "text": "$(l:relict:survey/sphinx)狮身人面像$(/l)$(br)$(l:relict:survey/moai)摩艾石像$(/l)$(br)$(l:relict:survey/stonehenge)巨石阵$(/l)"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l:https://whc.unesco.org/en/list/1572/)哥贝克力石阵$(/l)$(br)$(l:https://whc.unesco.org/en/list/567/)蒂瓦纳库$(/l)$(br)$(l:https://whc.unesco.org/en/list/373/)巨石阵$(/l)"
     }
   ]
 }

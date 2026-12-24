@@ -2,16 +2,14 @@
   "name": "石阵与方尖碑",
   "icon": "relict:mini_stonehenge",
   "category": "relict:souvenirs",
-  "sortnum": 30,
+  "sortnum": 3,
   "pages": [
     {
       "type": "patchouli:spotlight",
-      "text": "仔细看石柱上架起的横石，再看看环心。留一处空位，陈列时更容易看清轮廓。",
       "item": "relict:mini_stonehenge"
     },
     {
       "type": "patchouli:spotlight",
-      "text": "方尖碑从宽底逐渐收窄，适合放在陈列架的尽头。",
       "item": "relict:mini_obelisk"
     }
   ]

@@ -1,6 +1,6 @@
 {
-  "name": "遗迹与建筑",
-  "description": "循轮廓辨认遗址，给未知的房间留一点余地。",
+  "name": "地形与遗迹",
+  "description": "旧界群系、地标和废弃建筑。",
   "icon": "relict:textures/gui/field_guide/stamp_survey.png",
-  "sortnum": 2
+  "sortnum": 1
 }

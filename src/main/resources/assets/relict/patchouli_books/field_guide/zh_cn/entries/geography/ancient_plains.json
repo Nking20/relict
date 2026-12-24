@@ -1,17 +1,12 @@
 {
   "name": "远古平原",
-  "category": "relict:geography",
   "icon": "relict:ancient_grass_block",
-  "sortnum": 25,
+  "category": "relict:survey",
+  "sortnum": 1,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "早期世界的模样只零星留在这些开阔缓坡上。浅坑能看到下方的远古圆石，偶尔还有一小块露出的基岩。"
-    },
-    {
-      "type": "patchouli:spotlight",
-      "item": "relict:ancient_grass_block",
-      "text": "这里只有稀疏的普通橡木和蒲公英。大片草地是留白。已经生成的旧区块不会改成远古平原。"
+      "text": "地表是远古草方块，浅坑中可见远古圆石。草地上只有少量橡树和蒲公英。"
     }
   ]
 }

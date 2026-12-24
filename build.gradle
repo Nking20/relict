@@ -88,6 +88,9 @@ neoForge {
         if (jungleGameTest) {
             jungleTest {
                 type = 'gameTestServer'
+                if (providers.gradleProperty('relictNaturalStableTest').isPresent()) {
+                    systemProperty 'relict.qa.enableNaturalStable', 'true'
+                }
                 gameDirectory = providers.gradleProperty('primGameTestDir').isPresent()
                         ? file(providers.gradleProperty('primGameTestDir').get())
                         : layout.buildDirectory.dir('jungle-gametest').get().asFile

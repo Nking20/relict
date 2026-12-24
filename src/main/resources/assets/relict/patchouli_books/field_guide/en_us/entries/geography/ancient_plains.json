@@ -1,17 +1,12 @@
 {
   "name": "Ancient Plains",
-  "category": "relict:geography",
   "icon": "relict:ancient_grass_block",
-  "sortnum": 25,
+  "category": "relict:survey",
+  "sortnum": 1,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "A rare patch of bare, rolling green preserves the look of the earliest worlds. Shallow breaks show the ancient cobble beneath; some patches expose a little bedrock."
-    },
-    {
-      "type": "patchouli:spotlight",
-      "item": "relict:ancient_grass_block",
-      "text": "You may see a few ordinary oaks and dandelions. Most of the ground stays bare. Old terrain already explored will not become Ancient Plains."
+      "text": "Ancient grass covers the surface. Shallow pits expose ancient cobblestone. Oaks and dandelions are sparse."
     }
   ]
 }

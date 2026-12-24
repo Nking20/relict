@@ -1,6 +1,6 @@
 {
-  "name": "设备与装备",
-  "description": "带上地图、相机和真正用得着的旧物。",
+  "name": "物品与设备",
+  "description": "物品配方、工具用法和机器操作。",
   "icon": "relict:textures/gui/field_guide/stamp_technology.png",
-  "sortnum": 5
+  "sortnum": 2
 }

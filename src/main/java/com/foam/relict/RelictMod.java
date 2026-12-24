@@ -34,6 +34,7 @@ public class RelictMod {
         com.foam.relict.restoration.RestorationContent.register(modBus);
         com.foam.relict.restoration.BetaContent.register(modBus);
         com.foam.relict.addition.AdditionContent.register(modBus);
+        com.foam.relict.addition.balloon.RelictBalloons.register(modBus);
         com.foam.relict.history.utility.HistoricalUtilities.register(modBus);
         com.foam.relict.earth.EarthMobs.register(modBus);
         com.foam.relict.restoration.LegacyWoodContent.register(modBus);

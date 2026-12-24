@@ -1,0 +1,58 @@
+{
+  "name": "Technical Relics: Displays",
+  "icon": "relict:burnt_out_torch",
+  "category": "relict:souvenirs",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:burnt_out_torch",
+      "text": "A display item. Regular torches do not burn down into it."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:classic_sponge",
+      "text": "Classic sponge is outside the common random relic pool."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:half_bed",
+      "text": "Only the foot of a bed. It cannot be slept in."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:inverted_daylight_detector",
+      "text": "Displays the inverted detector without a time-varying signal."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:invisible_bedrock",
+      "text": "Invisible surface with solid collision."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:lit_furnace_item",
+      "text": "Emits light. Has no inventory and cannot smelt."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:moving_piston_item",
+      "text": "A display that does not move when powered."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:open_shulker_box",
+      "text": "Displays an open shulker box without storage."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:piston_head_item",
+      "text": "A placeable piston head that does not push blocks."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:unlit_redstone_torch",
+      "text": "Stands upright or mounts on a wall. It emits no redstone signal."
+    }
+  ]
+}

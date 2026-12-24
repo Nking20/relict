@@ -69,6 +69,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.OAK_STAIRS.get());
                 output.accept(ModItems.GLASS.get());
                 output.accept(ModItems.FARMLAND.get());
+                output.accept(ModItems.RAPID_FERTILIZER.get());
                 output.accept(ModItems.WHEAT_SEEDS.get());
                 output.accept(ModItems.WHEAT.get());
                 output.accept(ModItems.CARROT.get());

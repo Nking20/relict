@@ -1,16 +1,19 @@
 {
-  "name": "照片与碎片",
+  "name": "旧照片与相册",
   "icon": "relict:photograph_fragment",
   "category": "relict:entrance",
-  "sortnum": 10,
+  "sortnum": 1,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "纸、墨囊、末影珍珠无序合成一张照片。也可把四片照片碎片按 2×2 摆放。碎片可在遗址等探索宝箱中找到。"
+      "type": "patchouli:crafting",
+      "recipe": "relict:old_photograph",
+      "recipe2": "relict:old_photograph_from_fragments",
+      "text": "旧照片用来打开相册门。"
     },
     {
-      "type": "patchouli:text",
-      "text": "合成相册需要三块木板、一本书和一块玻璃板。书放中央，木板放上、左、右，玻璃板放下。原版和旧界的木板、玻璃板都可用。"
+      "type": "patchouli:crafting",
+      "recipe": "relict:old_album",
+      "text": "照片碎片可在遗迹宝箱里找到。"
     }
   ]
 }

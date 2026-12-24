@@ -1,0 +1,4 @@
+{
+  "structures": [{"structure": "relict:abandoned_stable", "weight": 1}],
+  "placement": {"type": "minecraft:random_spread", "spacing": 16, "separation": 7, "salt": 194933857}
+}

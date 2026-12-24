@@ -1,16 +1,20 @@
 {
-  "name": "Sources and Inspiration",
+  "name": "Real-World Buildings",
   "icon": "minecraft:book",
   "category": "relict:history",
-  "sortnum": 0,
+  "sortnum": 5,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Relict draws on several Minecraft editions and real monuments. Treat this chapter as a reading list, not a timeline for every block."
+      "text": "The Sphinx, moai and Stonehenge have real-world counterparts. See the ruin entries for source links."
     },
     {
       "type": "patchouli:text",
-      "text": "Relict’s wonders are interpretations. UNESCO: $(l:https://whc.unesco.org/en/list/1572/)Göbekli Tepe$(/l), $(l:https://whc.unesco.org/en/list/567/)Tiwanaku$(/l), $(l:https://whc.unesco.org/en/list/373/)Stonehenge$(/l)."
+      "text": "$(l:relict:survey/sphinx)Sphinx$(/l)$(br)$(l:relict:survey/moai)Moai$(/l)$(br)$(l:relict:survey/stonehenge)Stonehenge$(/l)"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l:https://whc.unesco.org/en/list/1572/)Source 1$(/l)$(br)$(l:https://whc.unesco.org/en/list/567/)Source 2$(/l)$(br)$(l:https://whc.unesco.org/en/list/373/)Source 3$(/l)"
     }
   ]
 }

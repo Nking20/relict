@@ -1,24 +1,18 @@
 {
-  "name": "Land of Eternal Night",
+  "name": "Eternal Night",
   "icon": "minecraft:clock",
-  "category": "relict:geography",
-  "sortnum": 30,
+  "category": "relict:survey",
+  "sortnum": 6,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Within the region the sky stays dark and trees are sparse. Blue stripes mark the closed boundary by day. Entry and exit both open at dusk and through the night."
-    },
-    {
-      "type": "patchouli:text",
-      "text": "The boundary follows the world clock, not the sky inside: ticks 12,000 through 22,999. If it closes behind you, wait inside for the next dusk."
+      "text": "The border opens from dusk through night, between ticks 12000 and 22999 each day. Blue markings show that it is closed."
     },
     {
       "type": "patchouli:image",
       "images": [
         "relict:textures/gui/field_guide/terrain/eternal_night.png"
-      ],
-      "title": "Eternal Night boundary",
-      "text": "Mechanic diagram: blue stripes mark the boundary while closed by day."
+      ]
     }
   ]
 }

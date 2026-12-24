@@ -2,31 +2,19 @@
   "name": "Göbekli Tepe",
   "icon": "minecraft:chiseled_tuff",
   "category": "relict:survey",
-  "sortnum": 7,
+  "sortnum": 22,
   "pages": [
-    {
-      "type": "patchouli:text",
-      "title": "Historical Inspiration",
-      "text": "Göbekli Tepe in present-day Türkiye is known for enclosures with monumental T-shaped pillars."
-    },
-    {
-      "type": "patchouli:text",
-      "title": "In the Old World",
-      "text": "Relict interprets that form with two recessed enclosures. Look for the paired central pillars between the surrounding stones.$(br2)$(l:relict:survey/overview)Survey Map$(/l)"
-    },
     {
       "type": "patchouli:image",
       "images": [
         "relict:textures/gui/field_guide/survey/gobekli_tepe_template.png"
       ],
-      "title": "Structure Template",
-      "text": "Diagram from Relict’s structure template, not a game screenshot. Colors are illustrative."
+      "text": "Two sunken enclosures hold pairs of T-shaped stones."
     },
     {
       "type": "patchouli:link",
       "url": "https://whc.unesco.org/en/list/1572/",
-      "link_text": "Visit source",
-      "text": "UNESCO · Göbekli Tepe"
+      "link_text": "Visit source"
     }
   ]
 }

@@ -2,12 +2,11 @@
   "name": "旧村庄",
   "icon": "minecraft:oak_door",
   "category": "relict:survey",
-  "sortnum": 10,
+  "sortnum": 11,
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "旧界所见",
-      "text": "这些聚落是 Relict 对早期 Minecraft 村庄的演绎。在平原、沙漠和雪原沿建筑间的道路走一圈，可以比较相似的村庄形态怎样适应不同地貌。$(br2)$(l:relict:survey/overview)地标地图$(/l)"
+      "text": "在平原、沙漠和雪原能找到旧村庄。有大村、小村和废弃布局。"
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "name": "破损相册传送门",
+  "icon": "relict:old_album",
+  "category": "relict:survey",
+  "sortnum": 15,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "旧界地表可见残缺的发光黑曜石门框。用旧照片右键相册即可修复并开启。$(br2)附近的宝箱里有旧照片。"
+    }
+  ]
+}

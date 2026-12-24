@@ -1,22 +1,17 @@
 {
-  "name": "Ruins and Mega Spud",
+  "name": "Potato Ruins",
   "icon": "relict:potato_eye",
-  "category": "relict:potato",
-  "sortnum": 20,
+  "category": "relict:survey",
+  "sortnum": 10,
   "pages": [
     {
       "type": "patchouli:crafting",
-      "text": "Use the Potato Eye to locate a colosseum. If none is found nearby, try again from another location.",
-      "recipe": "relict:potato_eye"
+      "recipe": "relict:potato_eye",
+      "text": "Use a potato eye to find the colosseum."
     },
     {
       "type": "patchouli:text",
-      "text": "Sites include villages, mineshafts, ruined portals and colosseums. The ruined portatol has a dormant pedestal, not an entrance to a separate potato dimension."
-    },
-    {
-      "type": "patchouli:entity",
-      "text": "Mega Spud’s challenge has ten waves; victory rewards include the Potato Staff and a medal. Batatoes, Poisonous Potato Zombies, Toxifins and Plaguewhales are also part of the region’s roster.",
-      "entity": "relict:mega_spud"
+      "text": "The region has villages, mineshafts and ruined portals. Their pedestals are dormant.$(br2)The colosseum has ten waves. Win to get the potato staff and a medal."
     }
   ]
 }

@@ -1,17 +1,13 @@
 {
   "name": "Small Apple",
-  "category": "relict:technology",
   "icon": "relict:small_apple",
-  "sortnum": 65,
+  "category": "relict:technology",
+  "sortnum": 4,
   "pages": [
-    {
-      "type": "patchouli:text",
-      "text": "Five kinds of Relict leaves can occasionally drop a small apple. Fortune improves the chance, but they remain uncommon."
-    },
     {
       "type": "patchouli:spotlight",
       "item": "relict:small_apple",
-      "text": "Right-click from either hand to restore 3 health instantly. There is no eating wait, hunger gain, or item cooldown. Full health does not spend one."
+      "text": "Old World leaves can drop one when broken. Fortune raises the chance.$(br2)Use in either hand to restore 3 health. It is not consumed at full health."
     }
   ]
 }

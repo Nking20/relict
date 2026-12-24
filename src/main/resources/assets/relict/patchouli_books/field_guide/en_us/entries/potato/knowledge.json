@@ -1,18 +1,18 @@
 {
-  "name": "The Brain’s Harvest",
+  "name": "Big Brain and Potato of Knowledge",
   "icon": "relict:big_brain",
-  "category": "relict:potato",
-  "sortnum": 23,
+  "category": "relict:technology",
+  "sortnum": 10,
   "pages": [
     {
       "type": "patchouli:crafting",
       "recipe": "relict:big_brain",
-      "text": "Build a brain around a zombie head. It draws in nearby experience orbs; at 1,000 points it sheds a potato. Breaking it drops the rest."
+      "text": "Absorbs nearby experience orbs. When it fills to 1,000 XP or is broken, stored XP drops in a Potato of Knowledge."
     },
     {
       "type": "patchouli:spotlight",
       "item": "relict:potato_of_knowledge",
-      "text": "Eat one to recover the experience on its tooltip. It does not fill the hunger bar."
+      "text": "Eat it to recover the XP listed on the item. It does not restore hunger."
     }
   ]
 }

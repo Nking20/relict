@@ -1,16 +1,12 @@
 {
-  "name": "内部状态与缺失图块",
+  "name": "方块内部状态",
   "icon": "minecraft:piston",
   "category": "relict:history",
   "sortnum": 4,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "熔炉点亮后仍是熔炉，活塞移动时也可能用到特殊方块。有这些形态，不代表原版把它们当成独立收藏。"
-    },
-    {
-      "type": "patchouli:text",
-      "text": "Relict 有意把部分形态做成物品。看起来空白或残缺的贴图，不能证明原版曾删除某个功能；参见技术遗物章节。"
+      "text": "燃烧的熔炉、移动的活塞等形态来自原版方块的内部状态。Relict 将其中一部分做成了可摆放的收藏品。"
     }
   ]
 }

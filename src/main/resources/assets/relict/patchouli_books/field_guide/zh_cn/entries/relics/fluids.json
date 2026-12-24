@@ -1,0 +1,28 @@
+{
+  "name": "技术遗物 · 火与流体",
+  "icon": "relict:fire_item",
+  "category": "relict:souvenirs",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:fire_item",
+      "text": "放置真实的原版火。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:soul_fire_item",
+      "text": "放置真实的原版灵魂火。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:stationary_lava_item",
+      "text": "放置会流动的经典岩浆。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:stationary_water_item",
+      "text": "放置原版水，水可以流动。"
+    }
+  ]
+}

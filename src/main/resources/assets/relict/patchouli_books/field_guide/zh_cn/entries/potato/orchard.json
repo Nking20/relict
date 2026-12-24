@@ -1,23 +1,23 @@
 {
-  "name": "薯树林纪事",
+  "name": "薯树林",
   "icon": "relict:potato_fruit",
-  "category": "relict:potato",
-  "sortnum": 22,
+  "category": "relict:survey",
+  "sortnum": 9,
   "pages": [
     {
       "type": "patchouli:spotlight",
       "item": "relict:potato_fruit",
-      "text": "果实长在薯树间的果柄上。它会发光，吃下会短暂中毒。"
+      "text": "果实从薯树果柄长出，会发光。吃下会短暂中毒。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "relict:potato_flower",
-      "text": "马铃薯花长在开阔地，芽尖常在薯树旁和洞里遇到，需要附着在方块上。"
+      "text": "花长在开阔地。芽尖在薯树附近和洞里，需要附着在方块上。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "relict:expired_baked_potato_bricks",
-      "text": "用烤马铃薯和毒马铃薯交错合成过期砖；也可以用切石机做台阶、楼梯和墙。"
+      "text": "用切石机可做台阶、楼梯和墙。"
     }
   ]
 }

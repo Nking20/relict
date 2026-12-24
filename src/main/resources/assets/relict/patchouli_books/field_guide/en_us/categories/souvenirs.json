@@ -1,6 +1,6 @@
 {
-  "name": "Souvenirs",
-  "description": "A place for the small things you bring home.",
+  "name": "Collections",
+  "description": "Mob trophies, miniatures and technical relics.",
   "icon": "relict:textures/gui/field_guide/stamp_souvenirs.png",
-  "sortnum": 6
+  "sortnum": 3
 }

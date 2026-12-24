@@ -1,0 +1,12 @@
+{
+  "name": "Black Steve Camp",
+  "icon": "minecraft:campfire",
+  "category": "relict:survey",
+  "sortnum": 14,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Look for a fence and two shelters on Old World land. The camp has a fire and a supply chest.$(br2)One or two armed Black Steves guard it."
+    }
+  ]
+}

@@ -1,18 +1,18 @@
 {
-  "name": "大脑的收成",
+  "name": "大脑与知识之薯",
   "icon": "relict:big_brain",
-  "category": "relict:potato",
-  "sortnum": 23,
+  "category": "relict:technology",
+  "sortnum": 10,
   "pages": [
     {
       "type": "patchouli:crafting",
       "recipe": "relict:big_brain",
-      "text": "用毒马铃薯围住僵尸头颅合成大脑。它会吸引附近经验球，存到 1,000 点就掉下一枚薯；拆除后余量也会掉出。"
+      "text": "吸收附近经验球。存满 1,000 点或拆除时，经验会存入掉落的知识之薯。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "relict:potato_of_knowledge",
-      "text": "吃下一枚，就能取回说明中的经验；不会填饱饥饿条。"
+      "text": "吃下后返还物品说明中的经验。不回复饥饿。"
     }
   ]
 }

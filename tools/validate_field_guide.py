@@ -59,7 +59,8 @@ def main():
     catalogs={l:(values(l,"categories"),values(l,"entries")) for l in ("en_us","zh_cn")}
     en= catalogs["en_us"]; zh=catalogs["zh_cn"]
     assert en[0].keys()==zh[0].keys() and en[1].keys()==zh[1].keys()
-    assert len(en[0])==9 and len({x["sortnum"] for x in en[0].values()})==9
+    assert en[0].keys()=={"entrance","survey","technology","souvenirs","history"}
+    assert {x["sortnum"] for x in en[0].values()}==set(range(len(en[0])))
     for k,x in en[0].items():
         assert signature(x).keys()==signature(zh[0][k]).keys()
         assert x["icon"]==zh[0][k]["icon"] and x["sortnum"]==zh[0][k]["sortnum"]

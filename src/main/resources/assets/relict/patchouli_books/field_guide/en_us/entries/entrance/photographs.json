@@ -1,16 +1,19 @@
 {
-  "name": "Photographs and Fragments",
+  "name": "Old Photograph and Album",
   "icon": "relict:photograph_fragment",
   "category": "relict:entrance",
-  "sortnum": 10,
+  "sortnum": 1,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Combine paper, an ink sac and an ender pearl in any order to craft one photograph. Or arrange four photograph fragments in a 2 × 2 square. Look for fragments in chests at heritage sites and other ruins."
+      "type": "patchouli:crafting",
+      "recipe": "relict:old_photograph",
+      "recipe2": "relict:old_photograph_from_fragments",
+      "text": "Use an old photograph to open an album gate."
     },
     {
-      "type": "patchouli:text",
-      "text": "Craft an album with three planks, a book and a glass pane: plank above the book, one on each side, glass below. Both vanilla and Relict planks and glass panes are accepted."
+      "type": "patchouli:crafting",
+      "recipe": "relict:old_album",
+      "text": "Photograph fragments can be found in ruin chests."
     }
   ]
 }

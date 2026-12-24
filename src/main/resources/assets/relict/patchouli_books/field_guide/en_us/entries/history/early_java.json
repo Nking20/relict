@@ -1,16 +1,16 @@
 {
-  "name": "Early PC and Java",
+  "name": "Early PC Edition",
   "icon": "minecraft:grass_block",
   "category": "relict:history",
-  "sortnum": 1,
+  "sortnum": 0,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Mojang dates the first PC release to 2009 and the full release to 2011. $(l:https://www.minecraft.net/en-us/about-minecraft)Mojang: About Minecraft$(/l)."
+      "text": "The PC edition first went public in 2009. The Ancient Plains, Classic Chunks and Indev Woods draw on early Minecraft."
     },
     {
       "type": "patchouli:text",
-      "text": "The official Classic tribute showcases a small block palette. Relict adapts that feeling; it does not load the old client. $(l:https://www.minecraft.net/en-us/15th-anniversary)Mojang: Anniversary$(/l)."
+      "text": "$(l:https://www.minecraft.net/en-us/about-minecraft)Source 1$(/l)$(br)$(l:https://www.minecraft.net/en-us/15th-anniversary)Source 2$(/l)"
     }
   ]
 }

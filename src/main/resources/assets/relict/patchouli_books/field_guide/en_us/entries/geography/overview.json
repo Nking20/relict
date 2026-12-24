@@ -1,24 +1,16 @@
 {
-  "name": "Reading the Landscape",
+  "name": "Old World Terrain",
   "icon": "minecraft:compass",
-  "category": "relict:geography",
+  "category": "relict:survey",
   "sortnum": 0,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Most of the Old World is familiar: plains, forests, desert, mountains, rivers and seas. Look out for classic jungles, Indev woods and leafless birches when heading away from ordinary terrain."
+      "text": "$(l:relict:geography/ancient_plains)Ancient Plains$(/l)$(br)$(l:relict:geography/chunks)Unusual Chunks$(/l)$(br)$(l:relict:geography/eternal_night)Eternal Night$(/l)$(br)$(l:relict:geography/far_lands)Far Lands$(/l)$(br)$(l:relict:potato/overview)Potato Region$(/l)"
     },
     {
       "type": "patchouli:text",
-      "text": "Classic, Infdev and Error Chunks are generated patches, not the same thing as the Far Lands. For the unusual potato country, see $(l:relict:potato/overview)Potato regions$(/l)."
-    },
-    {
-      "type": "patchouli:image",
-      "images": [
-        "relict:textures/gui/field_guide/terrain/old_world_landscape.png"
-      ],
-      "title": "Common Old World terrain",
-      "text": "Terrain sketch: river, grassland and forest. Not a screenshot."
+      "text": "$(l:relict:geography/woodlands)Woodlands$(/l)$(br)$(l:relict:geography/dry_and_cold)Desert, Snow and Mountains$(/l)$(br)$(l:relict:geography/water_and_coast)Rivers and Coast$(/l)"
     }
   ]
 }

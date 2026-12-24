@@ -1,0 +1,58 @@
+{
+  "name": "技术遗物 · 装饰",
+  "icon": "relict:burnt_out_torch",
+  "category": "relict:souvenirs",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:burnt_out_torch",
+      "text": "独立摆件。普通火把燃烧后不会变成这种火把。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:classic_sponge",
+      "text": "经典海绵不在通用随机遗物池里。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:half_bed",
+      "text": "只能摆放床尾，不能睡觉。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:inverted_daylight_detector",
+      "text": "展示反向探测器的外观，不输出随时间变化的信号。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:invisible_bedrock",
+      "text": "没有可见表面，仍有碰撞。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:lit_furnace_item",
+      "text": "会发光，没有物品栏，不能冶炼。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:moving_piston_item",
+      "text": "摆件，接红石也不会动。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:open_shulker_box",
+      "text": "只能展示打开的外观，不能储物。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:piston_head_item",
+      "text": "可摆放的活塞头，不推动方块。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:unlit_redstone_torch",
+      "text": "有直立和壁挂形态，不输出红石信号。"
+    }
+  ]
+}

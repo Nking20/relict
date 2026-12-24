@@ -1,0 +1,12 @@
+{
+  "name": "Abandoned Stable",
+  "icon": "minecraft:saddle",
+  "category": "relict:survey",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Found in old plains, old forests and birch groves.$(br2)Each stable has one vanilla zombie horse. It does not respawn if it leaves or dies."
+    }
+  ]
+}

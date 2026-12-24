@@ -1,0 +1,13 @@
+{
+  "name": "Super Fertilizer",
+  "icon": "relict:rapid_fertilizer",
+  "category": "relict:technology",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "relict:rapid_fertilizer",
+      "text": "Use on immature wheat, carrots or potatoes to ripen them at once. Works on the corresponding Relict crops."
+    }
+  ]
+}

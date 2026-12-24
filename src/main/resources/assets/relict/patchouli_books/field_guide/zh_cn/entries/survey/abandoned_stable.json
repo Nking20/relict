@@ -1,0 +1,12 @@
+{
+  "name": "废弃马厩",
+  "icon": "minecraft:saddle",
+  "category": "relict:survey",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "生成于旧平原、旧森林和白桦林。$(br2)每座马厩有一匹原版僵尸马，马离开或死亡后不会补刷。"
+    }
+  ]
+}

@@ -2,23 +2,16 @@
   "name": "Persian Qanat",
   "icon": "minecraft:water_bucket",
   "category": "relict:survey",
-  "sortnum": 3,
+  "sortnum": 26,
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "Historical Inspiration",
-      "text": "A qanat carries water down a gently sloping underground tunnel by gravity. Vertical shafts allow access along its course."
-    },
-    {
-      "type": "patchouli:text",
-      "title": "In the Old World",
-      "text": "The Old World’s desert waterwork uses a series of surface shafts to suggest a route beneath the sand. Consider how the shafts relate to the channel.$(br2)$(l:relict:survey/overview)Survey Map$(/l) · $(l:relict:technology/overview)Old World Technology$(/l)"
+      "text": "Look for a line of shafts in the Old World desert. The water channel runs beneath them."
     },
     {
       "type": "patchouli:link",
       "url": "https://whc.unesco.org/en/list/1506/",
-      "link_text": "Visit source",
-      "text": "UNESCO · The Persian Qanat"
+      "link_text": "Visit source"
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "name": "技术遗物 · 缺失图块",
+  "icon": "relict:reserved6",
+  "category": "relict:souvenirs",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:reserved6",
+      "text": "保留旧图块的缺失外观。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:reserved6_slab",
+      "text": "由 Relict 补做的台阶。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:reserved6_stairs",
+      "text": "由 Relict 补做的楼梯。"
+    }
+  ]
+}

@@ -1,32 +1,20 @@
 {
-  "name": "Tiwanaku Sun Gate",
+  "name": "Sun Gate of Tiwanaku",
   "icon": "minecraft:polished_tuff",
   "category": "relict:survey",
-  "sortnum": 8,
+  "sortnum": 25,
   "pages": [
-    {
-      "type": "patchouli:text",
-      "title": "Historical Inspiration",
-      "text": "The Sun Gate is a sculpted stone monument at Tiwanaku in Bolivia, with carved figures across its upper face."
-    },
-    {
-      "type": "patchouli:text",
-      "title": "In the Old World",
-      "text": "In Relict, the gate rises from a low terrace. The patterned lintel is a block-built interpretation; the opening is not a portal.$(br2)$(l:relict:survey/overview)Survey Map$(/l)"
-    },
     {
       "type": "patchouli:image",
       "images": [
         "relict:textures/gui/field_guide/survey/tiwanaku_sun_gate_template.png"
       ],
-      "title": "Structure Template",
-      "text": "Diagram from Relict’s structure template, not a game screenshot. Colors are illustrative."
+      "text": "A stone gate sits on a low platform with a patterned lintel."
     },
     {
       "type": "patchouli:link",
       "url": "https://tiwanaku.gob.bo/sitio-arqueologico/",
-      "link_text": "Visit source",
-      "text": "Tiwanaku Site Authority"
+      "link_text": "Visit source"
     }
   ]
 }

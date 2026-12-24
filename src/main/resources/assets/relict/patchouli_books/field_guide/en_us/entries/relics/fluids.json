@@ -1,0 +1,28 @@
+{
+  "name": "Technical Relics: Fire and Fluids",
+  "icon": "relict:fire_item",
+  "category": "relict:souvenirs",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:fire_item",
+      "text": "Places vanilla fire."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:soul_fire_item",
+      "text": "Places vanilla soul fire."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:stationary_lava_item",
+      "text": "Places classic lava that can flow."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:stationary_water_item",
+      "text": "Places vanilla water that can flow."
+    }
+  ]
+}

@@ -1,18 +1,26 @@
 {
-  "name": "掌上的旧界",
+  "name": "微缩模型",
   "icon": "relict:mini_minecart",
   "category": "relict:souvenirs",
-  "sortnum": 10,
+  "sortnum": 1,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "text": "把矿车缩到桌面大小。旅人也许会卖这件纪念品，但它不能载人。",
-      "item": "relict:mini_minecart"
+      "type": "patchouli:text",
+      "text": "旧界旅人用红宝石交易，有时出售微缩模型。不同旅人的货单不同。"
     },
     {
       "type": "patchouli:spotlight",
-      "text": "小金字塔适合和旅途中捡来的石块摆在一起。有些旅人会出售它。",
-      "item": "relict:mini_pyramid"
+      "item": "relict:mini_minecart",
+      "text": "摆件。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "relict:mini_pyramid",
+      "text": "摆件。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l:relict:souvenirs/moai)摩艾摆件$(/l)$(br)$(l:relict:souvenirs/stone_wonders)石阵与方尖碑$(/l)"
     }
   ]
 }

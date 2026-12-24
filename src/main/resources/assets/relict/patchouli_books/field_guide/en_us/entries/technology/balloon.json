@@ -1,0 +1,17 @@
+{
+  "name": "Balloon",
+  "icon": "relict:red_balloon",
+  "category": "relict:technology",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "relict:red_balloon",
+      "text": "Use a different dye to craft another color."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use on a fence or land mob.$(br)A balloon tied to a mob lifts it.$(br)Shoot it with an arrow or sneak and right-click to pop it."
+    }
+  ]
+}

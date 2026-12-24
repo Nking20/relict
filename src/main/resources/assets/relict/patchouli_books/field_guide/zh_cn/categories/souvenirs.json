@@ -1,6 +1,6 @@
 {
-  "name": "藏品与纪念",
-  "description": "给旅途中带回来的小物留一个位置。",
+  "name": "收藏",
+  "description": "生物奖杯、微缩模型和技术遗物。",
   "icon": "relict:textures/gui/field_guide/stamp_souvenirs.png",
-  "sortnum": 6
+  "sortnum": 3
 }

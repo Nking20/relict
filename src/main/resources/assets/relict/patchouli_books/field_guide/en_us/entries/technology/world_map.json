@@ -1,0 +1,17 @@
+{
+  "name": "Old World Survey Map",
+  "icon": "relict:old_world_map",
+  "category": "relict:technology",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "relict:old_world_map",
+      "text": "Use a blank map in the Old World. It covers 1024×1024 blocks centered on where you use it."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Exploring reveals a circle around you and marks nearby landmarks. View the map in either hand or an item frame. Copies share discovery progress."
+    }
+  ]
+}

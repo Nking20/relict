@@ -1,6 +1,6 @@
 {
-  "name": "Field Equipment",
-  "description": "Maps, cameras, and old things that still do a job.",
+  "name": "Items and Equipment",
+  "description": "Recipes, tools and machines.",
   "icon": "relict:textures/gui/field_guide/stamp_technology.png",
-  "sortnum": 5
+  "sortnum": 2
 }

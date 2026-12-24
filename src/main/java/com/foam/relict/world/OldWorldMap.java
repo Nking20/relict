@@ -41,7 +41,7 @@ public final class OldWorldMap extends MapItem {
             "classic_jungle_temple","old_stone_tower","lumber_mill","rail_depot","coast_light","moai","dolmen",
             "sphinx","shadow_lodge","human_manor","human_hamlet","human_mining_house","gobekli_tepe",
             "sun_gate","stonehenge","obelisk","tiwanaku_sun_gate","newgrange","petra","great_zimbabwe","nan_madol",
-            "ruined_album_gate","black_steve_camp");
+            "ruined_album_gate","black_steve_camp","abandoned_stable");
     private static final DeferredRegister<MapDecorationType> ICONS=DeferredRegister.create(Registries.MAP_DECORATION_TYPE,RelictMod.MODID);
     private static final Map<String,Holder<MapDecorationType>> GLYPHS=new HashMap<>();
     static {

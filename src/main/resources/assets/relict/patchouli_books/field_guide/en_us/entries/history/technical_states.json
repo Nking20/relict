@@ -1,16 +1,12 @@
 {
-  "name": "Technical States",
+  "name": "Internal Block States",
   "icon": "minecraft:piston",
   "category": "relict:history",
   "sortnum": 4,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "A furnace can be lit without being a second kind of furnace. Likewise, a moving piston can use a special block state. Such appearances are not usually separate collectibles."
-    },
-    {
-      "type": "patchouli:text",
-      "text": "Relict deliberately turns some forms into objects. Blank or broken-looking surfaces do not prove that a feature was cut. See the Technical Relics catalog."
+      "text": "Lit furnaces, moving pistons and similar forms are internal vanilla block states. Relict makes some of them placeable collectibles."
     }
   ]
 }

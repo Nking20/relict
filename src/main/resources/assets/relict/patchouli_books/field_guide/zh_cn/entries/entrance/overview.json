@@ -1,18 +1,17 @@
 {
-  "name": "第一次进入旧界",
+  "name": "相册门",
   "icon": "relict:old_album",
   "category": "relict:entrance",
   "sortnum": 0,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "先准备一本相册和一张照片。把相册放在平地，两侧留空，上方留三格。手持照片右键相册；空间足够就会自动搭出发光黑曜石门框。"
+      "text": "在平地放相册。两侧各留一格，上方留三格。$(br2)手持旧照片右键相册，门框会自动搭好。走进门洞进入旧界。"
     },
     {
       "type": "patchouli:multiblock",
       "name": "1 本相册 · 3×4",
       "enable_visualize": false,
-      "text": "这是激活后的样子。底排相册同向，中间两层是通道。",
       "multiblock": {
         "pattern": [
           [
@@ -39,47 +38,6 @@
         "mapping": {
           "G": "relict:glowing_obsidian",
           "0": "relict:old_album[facing=north]",
-          "U": "relict:album_portal[facing=north,half=upper,framed=true]",
-          "L": "relict:album_portal[facing=north,half=lower,framed=true]"
-        }
-      }
-    },
-    {
-      "type": "patchouli:multiblock",
-      "name": "2 本相册 · 4×4",
-      "enable_visualize": false,
-      "text": "这是激活后的样子。底排相册同向，中间两层是通道。",
-      "multiblock": {
-        "pattern": [
-          [
-            "G",
-            "G",
-            "G",
-            "G"
-          ],
-          [
-            "G",
-            "U",
-            "U",
-            "G"
-          ],
-          [
-            "G",
-            "L",
-            "L",
-            "G"
-          ],
-          [
-            "G",
-            "0",
-            "A",
-            "G"
-          ]
-        ],
-        "mapping": {
-          "G": "relict:glowing_obsidian",
-          "0": "relict:old_album[facing=north]",
-          "A": "relict:old_album[facing=north]",
           "U": "relict:album_portal[facing=north,half=upper,framed=true]",
           "L": "relict:album_portal[facing=north,half=lower,framed=true]"
         }
@@ -87,7 +45,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "可将 1 至 4 本相册同向并排。门框总宽是相册数量加二，高度始终为四格。只有成功开门才消耗一张照片。"
+      "text": "相册可以同向并排放 1～4 本。门框宽度是相册数量加二，高四格。成功开门才会消耗旧照片。"
     }
   ]
 }

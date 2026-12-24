@@ -1,22 +1,17 @@
 {
-  "name": "Maps, Books and Nostalgia",
+  "name": "Infinite Book Box and Nostalgia",
   "icon": "relict:old_world_map",
   "category": "relict:technology",
-  "sortnum": 40,
+  "sortnum": 6,
   "pages": [
     {
       "type": "patchouli:crafting",
-      "text": "The Old World Map displays like a vanilla map in either hand or in a frame. New maps cover 1,024 × 1,024 blocks; earlier maps keep their original range. Copies share discoveries.",
-      "recipe": "relict:old_world_map"
-    },
-    {
-      "type": "patchouli:crafting",
-      "text": "Use an Infinite Books Box to eject a book and pick it up. If the front is obstructed, the book can come out of the side you click.",
-      "recipe": "relict:infinite_books_box"
+      "recipe": "relict:infinite_books_box",
+      "text": "Right-click the box to eject a book."
     },
     {
       "type": "patchouli:text",
-      "text": "Nostalgia has ranks I and II and works only in the Old World. It restores some classic behavior to eligible gear; changes to ordinary attack timing do not remove the target’s hit immunity."
+      "text": "Nostalgia has two levels. Equipment with it recovers certain old mechanics in the Old World."
     }
   ]
 }

@@ -2,20 +2,14 @@
   "name": "旧界庄园",
   "icon": "minecraft:bookshelf",
   "category": "relict:survey",
-  "sortnum": 11,
+  "sortnum": 12,
   "pages": [
-    {
-      "type": "patchouli:text",
-      "title": "旧界所见",
-      "text": "这座两层宅邸是 Relict 原创建筑。可从房间布局和陈设观察旧界居民如何生活与工作。地图记录的是建筑，不追踪人。$(br2)$(l:relict:survey/overview)地标地图$(/l)"
-    },
     {
       "type": "patchouli:image",
       "images": [
         "relict:textures/gui/field_guide/survey/human_manor.png"
       ],
-      "title": "地图图例",
-      "text": "沿用游戏里的考察地图图标。"
+      "text": "普通人类住在这类庄园，也可能住在农舍、聚落或矿工居所。"
     }
   ]
 }

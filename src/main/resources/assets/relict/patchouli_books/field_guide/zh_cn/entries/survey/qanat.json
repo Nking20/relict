@@ -2,23 +2,16 @@
   "name": "波斯地下水渠",
   "icon": "minecraft:water_bucket",
   "category": "relict:survey",
-  "sortnum": 3,
+  "sortnum": 26,
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "现实原型",
-      "text": "坎儿井（qanat）借助重力让水流经略有坡度的地下渠；沿线竖井可供出入。"
-    },
-    {
-      "type": "patchouli:text",
-      "title": "旧界所见",
-      "text": "旧界沙漠水渠用一列地表竖井提示沙地下方的水路。可观察竖井与水道之间的关系。$(br2)$(l:relict:survey/overview)地标地图$(/l) · $(l:relict:technology/overview)旧界技术$(/l)"
+      "text": "在旧界沙漠找成列的竖井，井下是水渠。"
     },
     {
       "type": "patchouli:link",
       "url": "https://whc.unesco.org/en/list/1506/",
-      "link_text": "查阅史料",
-      "text": "UNESCO · The Persian Qanat"
+      "link_text": "查阅史料"
     }
   ]
 }

@@ -2,39 +2,19 @@
   "name": "Sphinx",
   "icon": "minecraft:chiseled_sandstone",
   "category": "relict:survey",
-  "sortnum": 2,
+  "sortnum": 20,
   "pages": [
-    {
-      "type": "patchouli:text",
-      "title": "Historical Inspiration",
-      "text": "The Great Sphinx at Giza combines a human head and a lion’s body. It belongs to the Egyptian monument landscape around the pyramids."
-    },
-    {
-      "type": "patchouli:text",
-      "title": "In the Old World",
-      "text": "In the Old World, look for a reclining figure built in sandstone. Its block-built silhouette is Relict’s interpretation, not a scale replica.$(br2)$(l:relict:survey/overview)Survey Map$(/l)"
-    },
     {
       "type": "patchouli:image",
       "images": [
         "relict:textures/gui/field_guide/survey/sphinx_template.png"
       ],
-      "title": "Structure Template",
-      "text": "Diagram from Relict’s structure template, not a game screenshot. Colors are illustrative."
-    },
-    {
-      "type": "patchouli:image",
-      "images": [
-        "relict:textures/gui/field_guide/survey/sphinx.png"
-      ],
-      "title": "Map Symbol",
-      "text": "The same symbol used on the in-game survey map."
+      "text": "Look for a reclining sandstone figure in the Old World desert. It has a human head and a lion’s body."
     },
     {
       "type": "patchouli:link",
       "url": "https://egymonuments.gov.eg/en/monuments/the-great-sphinx/",
-      "link_text": "Visit source",
-      "text": "Egyptian Ministry of Tourism and Antiquities"
+      "link_text": "Visit source"
     }
   ]
 }
